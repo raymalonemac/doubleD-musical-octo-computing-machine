@@ -56,7 +56,7 @@ import { roomRadio } from './room-radio.js';
 import { HAND, HEADSET2, QUEST } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 
-const VERSION = 8, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
+const VERSION = 9, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION; document.documentElement.classList.toggle('quest', QUEST);
 
 /* ---- the picture ---- */
@@ -145,7 +145,7 @@ $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the d
 /* the way out: everything goes quiet, and the first page is back */
 const leave = () => { if (!armed) return; let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $(QUEST ? 'vr' : 'in').focus({ preventScroll: true }); }; $('out').onclick = leave;
 $('in').onclick = enter; $('vr').onclick = $('vr2').onclick = goVR;
-document.addEventListener('visibilitychange', () => { if (!document.hidden && armed) space.wake(); });
+document.addEventListener('visibilitychange', () => { if (!armed) return; if (!document.hidden) space.wake(); else if (QUEST && !inVR()) space.hush(); });   /* on a headset a page left behind makes no sound */
 
 size(); await document.fonts.ready;
 space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave() {}, patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); home(); renderer.shadowMap.needsUpdate = true;
