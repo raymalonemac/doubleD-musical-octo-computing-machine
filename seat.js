@@ -5,6 +5,7 @@
    and the machines are all in view and in reach of the hand's ray.
    On a flat screen only the rails are seen: the seat would stand in the way.
    --------------------------------------------------------------------------- */
+import { exitTex } from './town-rooms.js';
 import { roomLight } from './photo.js';
 import { HEADSET2 } from './lean.js';
 export const EYE = 1.5, AWAY = 1.62;
@@ -31,9 +32,12 @@ export function makeSeat(THREE, scene, { z, min, max }) {
   { const g = new THREE.SphereGeometry(1, S * 2, S), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), q = p.getZ(i), k = (x ** 4 + y ** 4 + q ** 4) ** -.25; p.setXYZ(i, x * k * .22, y * k * .14, q * k * .034 - (x * k * .22) ** 2 * 1.5); } g.computeVertexNormals(); const o = add(seat, g, hide, 0, TOP + .29, .29); o.rotation.x = .12; }
   tube([[0, TOP - .08, .1], [0, TOP - .09, .27], [0, TOP + .02, .325], [0, TOP + .27, .325]], .013, steel);
   { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), q = g.createRadialGradient(32, 32, 4, 32, 32, 32); q.addColorStop(0, 'rgba(0,0,0,.55)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); add(seat, new THREE.PlaneGeometry(.8, .8).rotateX(-P / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }), 0, .0165, .04); }
+  /* the way out, always at your left hand: a lit plate on an arm of the seat */
+  tube([[-.2, TOP - .07, .06], [-.36, TOP - .05, .02], [-.44, TOP + .08, -.12], [-.45, TOP + .16, -.2]], .011, steel); { const o = add(seat, pad(.2, .075, .02, .012, .006), dark, -.45, TOP + .2, -.215); o.rotation.set(-.55, .5, 0, 'YXZ'); }
+  const exit = new THREE.Mesh(new THREE.PlaneGeometry(.19, .064), new THREE.MeshBasicMaterial({ map: exitTex(THREE), toneMapped: false })); exit.position.set(-.45, TOP + .2, -.215); exit.rotation.set(-.55, .5, 0, 'YXZ'); exit.translateZ(.0135); seat.add(exit);
   scene.add(fixed, seat); seat.position.z = z; seat.visible = false;
 
-  const st = { x: 0, v: 0, away: 0, wait: 0, off: new THREE.Vector3(), group: seat }, h = new THREE.Vector3(), d = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  const st = { x: 0, v: 0, away: 0, wait: 0, off: new THREE.Vector3(), group: seat, exit }, h = new THREE.Vector3(), d = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   st.to = x => { const was = st.x; st.x = Math.max(min, Math.min(max, x)); if (st.x !== x) st.v = 0; seat.position.x = st.x; for (const w of wheels) w.rotation.z -= (st.x - was) / .029; return st.x; };
   /* where the head is now becomes the place on the seat, facing the wall */
   st.sit = (rig, camera) => { h.copy(camera.position); d.set(0, 0, -1).applyQuaternion(camera.quaternion); const yaw = Math.hypot(d.x, d.z) > .2 ? Math.atan2(-d.x, -d.z) : 0; rig.rotation.y = -yaw; h.applyAxisAngle(UP, -yaw); st.off.set(-h.x, EYE - h.y, z - h.z); st.away = 0; st.v = 0; };

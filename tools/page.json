@@ -340,5 +340,14 @@
   "ru": "На экране",
   "pl": "Na ekranie",
   "tr": "Ekranda"
+ },
+ "SORTIE": {
+  "en": "EXIT",
+  "es": "SALIDA",
+  "zh": "出口",
+  "ja": "出口",
+  "ru": "ВЫХОД",
+  "pl": "WYJŚCIE",
+  "tr": "ÇIKIŞ"
  }
 }

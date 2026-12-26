@@ -56,7 +56,7 @@ import { roomRadio } from './room-radio.js';
 import { HAND, HEADSET2, QUEST } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 
-const VERSION = 9, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
+const VERSION = 10, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION; document.documentElement.classList.toggle('quest', QUEST);
 
 /* ---- the picture ---- */
@@ -83,9 +83,9 @@ function glide(dt) { const tv = tan(), th = tv * camera.aspect, was = E.d; E.d +
   rig.position.set(E.x, 0, space.wall.z + Math.max(E.d, .8 + clamp((-E.pitch - .4) * 1.1, 0, .6))); camera.position.set(0, 1.6, 0); camera.rotation.set(E.pitch, 0, 0); camera.updateMatrixWorld(true); }
 
 /* ---- the hand: mouse, finger, or a controller ---- */
-const what = r => { const h = r.intersectObjects(space.console.concat(board.visible ? board : []), false)[0]; return h || null; };
+const what = r => { const h = r.intersectObjects(space.console.concat(board.visible ? board : [], inVR() ? seat.exit : []), false)[0]; return h || null; };
 const aimAt = e => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); };
-const grab = r => { const h = what(r); if (h && h.object === board) { boardPress(h.uv); return true; } if (space.grabConsole(h && h.object, r)) { held = true; grabRay = r; return true; } return false; };
+const grab = r => { const h = what(r); if (h && h.object === board) { boardPress(h.uv); return true; } if (h && (h.object === seat.exit || h.object.userData.go)) { if (inVR()) goOut(); return false; } if (space.grabConsole(h && h.object, r)) { held = true; grabRay = r; return true; } return false; };
 const let_go = () => { if (!held) return; held = false; space.releaseConsole(); };
 const fingers = new Map(); let two = null, panning = false, armed = false;
 const mid = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, r: Math.hypot(a.x - b.x, a.y - b.y) }; };
@@ -140,18 +140,19 @@ const VR = { optionalFeatures: ['local-floor', 'hand-tracking'] }, inside = asyn
 const goVR = async () => { enter(); try { await inside(await navigator.xr.requestSession('immersive-vr', VR)); } catch (e) { console.warn('vr', e); if (QUEST) leave(); } };
 /* on a headset VR is the app: the browser itself offers to go in, and coming out of VR brings back the first page */
 const offer = () => { if (QUEST && navigator.xr.offerSession) navigator.xr.offerSession('immersive-vr', VR).then(inside).catch(() => {}); };
-renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(E.x, 0, space.wall.z + AWAY); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; if (QUEST) { leave(); offer(); } });
+renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(E.x, 0, space.wall.z + AWAY); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; if (QUEST || outNow) { outNow = false; leave(); offer(); } });
 $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the distance from which all is seen */
 /* the way out: everything goes quiet, and the first page is back */
+let outNow = false; const goOut = () => { if (!inVR()) return leave(); outNow = true; renderer.xr.getSession().end(); };
 const leave = () => { if (!armed) return; let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $(QUEST ? 'vr' : 'in').focus({ preventScroll: true }); }; $('out').onclick = leave;
 $('in').onclick = enter; $('vr').onclick = $('vr2').onclick = goVR;
 document.addEventListener('visibilitychange', () => { if (!armed) return; if (!document.hidden) space.wake(); else if (QUEST && !inVR()) space.hush(); });   /* on a headset a page left behind makes no sound */
 
 size(); await document.fonts.ready;
-space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave() {}, patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); home(); renderer.shadowMap.needsUpdate = true;
+space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave: () => goOut(), patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); home(); renderer.shadowMap.needsUpdate = true;
 $('in').disabled = false; if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); $('in').textContent = tr('Sur l’écran'); offer(); } }).catch(() => {});
 let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; glide(dt); if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); renderer.render(scene, camera); });
-globalThis.RACK = { get space() { return space; }, renderer, camera, rig, E, get seat() { return seat; }, version: VERSION };
+globalThis.RACK = { get space() { return space; }, renderer, camera, rig, E, board, get seat() { return seat; }, version: VERSION };
 </script>
 </body>
 </html>
