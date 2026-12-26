@@ -19,10 +19,11 @@
   button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
   button:disabled { opacity: .45; cursor: default; }
   .go { background: var(--go); border-color: var(--go); color: var(--goink); }
+  #gate, #bar { z-index: 5; }
   #gate { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; background: var(--bg); text-align: center; }
   #gate h1 { margin: 0; font-size: clamp(40px, 10vw, 72px); line-height: 1; }
   #gate p { margin: 0 0 12px; color: var(--soft); }
-  #gate .go { min-width: 230px; min-height: 54px; font-size: 18px; }
+  #gate .go { min-width: 230px; min-height: 54px; font-size: 18px; } .quest #vr { min-width: 420px; min-height: 120px; font-size: 34px; border-radius: 24px; }
   select { min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 8px 12px; }
   #bar { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); left: 12px; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   #bar button { pointer-events: auto; } @media (max-width: 480px) { #bar { gap: 6px; } #bar button { padding: 8px 11px; font-size: 15px; } }
@@ -52,11 +53,11 @@ import * as THREE from 'three';
 import { mount } from './rack-vr.js';
 import { patchBook, clean } from './rack-patches.js';
 import { roomRadio } from './room-radio.js';
-import { HAND, HEADSET2 } from './lean.js';
+import { HAND, HEADSET2, QUEST } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 
-const VERSION = 7, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
-$('sheet').dataset.version = VERSION;
+const VERSION = 8, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
+$('sheet').dataset.version = VERSION; document.documentElement.classList.toggle('quest', QUEST);
 
 /* ---- the picture ---- */
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -135,17 +136,20 @@ const size = () => { if (inVR()) return; renderer.setSize(innerWidth, innerHeigh
 const sel = $('lang'); for (const [k, n] of LANGS) sel.add(new Option(n, k, false, k === lang())); sel.onchange = async () => { await pick(sel.value); location.reload(); };   /* what is printed on the panels is painted once: the page starts again in the new language */
 const sound = on => { roomRadio.muted = !on; $('sound').setAttribute('aria-pressed', on); }; $('sound').onclick = () => sound(roomRadio.muted);
 const enter = () => { if (armed) return; armed = true; space.arm(); $('gate').hidden = true; $('gate').dataset.seen = 1; $('bar').hidden = false; };
-const goVR = async () => { enter(); try { const s = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] }); await renderer.xr.setSession(s); } catch (e) { console.warn('vr', e); } };
-renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(E.x, 0, space.wall.z + AWAY); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; });
+const VR = { optionalFeatures: ['local-floor', 'hand-tracking'] }, inside = async s => { enter(); await renderer.xr.setSession(s); };
+const goVR = async () => { enter(); try { await inside(await navigator.xr.requestSession('immersive-vr', VR)); } catch (e) { console.warn('vr', e); if (QUEST) leave(); } };
+/* on a headset VR is the app: the browser itself offers to go in, and coming out of VR brings back the first page */
+const offer = () => { if (QUEST && navigator.xr.offerSession) navigator.xr.offerSession('immersive-vr', VR).then(inside).catch(() => {}); };
+renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(E.x, 0, space.wall.z + AWAY); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; if (QUEST) { leave(); offer(); } });
 $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the distance from which all is seen */
 /* the way out: everything goes quiet, and the first page is back */
-const leave = () => { if (!armed) return; let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $('in').focus({ preventScroll: true }); }; $('out').onclick = leave;
+const leave = () => { if (!armed) return; let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $(QUEST ? 'vr' : 'in').focus({ preventScroll: true }); }; $('out').onclick = leave;
 $('in').onclick = enter; $('vr').onclick = $('vr2').onclick = goVR;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && armed) space.wake(); });
 
 size(); await document.fonts.ready;
 space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave() {}, patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); home(); renderer.shadowMap.needsUpdate = true;
-$('in').disabled = false; if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); } }).catch(() => {});
+$('in').disabled = false; if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); $('in').textContent = tr('Sur l’écran'); offer(); } }).catch(() => {});
 let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; glide(dt); if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); renderer.render(scene, camera); });
 globalThis.RACK = { get space() { return space; }, renderer, camera, rig, E, get seat() { return seat; }, version: VERSION };
 </script>

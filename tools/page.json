@@ -331,5 +331,14 @@
   "ru": "Выйти",
   "pl": "Wyjdź",
   "tr": "Çıkış"
+ },
+ "Sur l’écran": {
+  "en": "On the screen",
+  "es": "En la pantalla",
+  "zh": "在屏幕上",
+  "ja": "画面で使う",
+  "ru": "На экране",
+  "pl": "Na ekranie",
+  "tr": "Ekranda"
  }
 }
