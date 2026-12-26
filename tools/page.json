@@ -1,0 +1,182 @@
+{
+ "Entrer": {
+  "en": "Enter",
+  "es": "Entrar",
+  "zh": "进入",
+  "ja": "入る",
+  "ru": "Войти",
+  "pl": "Wejdź",
+  "tr": "Gir"
+ },
+ "Entrer en VR": {
+  "en": "Enter VR",
+  "es": "Entrar en VR",
+  "zh": "进入 VR",
+  "ja": "VRで入る",
+  "ru": "Войти в VR",
+  "pl": "Wejdź do VR",
+  "tr": "VR’a gir"
+ },
+ "Mes patchs": {
+  "en": "My patches",
+  "es": "Mis patches",
+  "zh": "我的接线",
+  "ja": "マイパッチ",
+  "ru": "Мои патчи",
+  "pl": "Moje patche",
+  "tr": "Patch’lerim"
+ },
+ "Son": {
+  "en": "Sound",
+  "es": "Sonido",
+  "zh": "声音",
+  "ja": "音",
+  "ru": "Звук",
+  "pl": "Dźwięk",
+  "tr": "Ses"
+ },
+ "Garder ce patch": {
+  "en": "Save this patch",
+  "es": "Guardar este patch",
+  "zh": "保存此接线",
+  "ja": "このパッチを保存",
+  "ru": "Сохранить патч",
+  "pl": "Zapisz ten patch",
+  "tr": "Bu patch’i kaydet"
+ },
+ "Télécharger": {
+  "en": "Download",
+  "es": "Descargar",
+  "zh": "下载",
+  "ja": "ダウンロード",
+  "ru": "Скачать",
+  "pl": "Pobierz",
+  "tr": "İndir"
+ },
+ "Ouvrir un fichier": {
+  "en": "Open a file",
+  "es": "Abrir un archivo",
+  "zh": "打开文件",
+  "ja": "ファイルを開く",
+  "ru": "Открыть файл",
+  "pl": "Otwórz plik",
+  "tr": "Dosya aç"
+ },
+ "Fermer": {
+  "en": "Close",
+  "es": "Cerrar",
+  "zh": "关闭",
+  "ja": "閉じる",
+  "ru": "Закрыть",
+  "pl": "Zamknij",
+  "tr": "Kapat"
+ },
+ "Effacer": {
+  "en": "Delete",
+  "es": "Borrar",
+  "zh": "删除",
+  "ja": "削除",
+  "ru": "Удалить",
+  "pl": "Usuń",
+  "tr": "Sil"
+ },
+ "Effacer ?": {
+  "en": "Delete?",
+  "es": "¿Borrar?",
+  "zh": "删除？",
+  "ja": "削除？",
+  "ru": "Удалить?",
+  "pl": "Usunąć?",
+  "tr": "Silinsin mi?"
+ },
+ "Nom du patch": {
+  "en": "Patch name",
+  "es": "Nombre del patch",
+  "zh": "接线名称",
+  "ja": "パッチ名",
+  "ru": "Название патча",
+  "pl": "Nazwa patcha",
+  "tr": "Patch adı"
+ },
+ "Aucun patch gardé": {
+  "en": "No saved patches",
+  "es": "Ningún patch guardado",
+  "zh": "没有已保存的接线",
+  "ja": "保存されたパッチはありません",
+  "ru": "Нет сохранённых патчей",
+  "pl": "Brak zapisanych patchy",
+  "tr": "Kayıtlı patch yok"
+ },
+ "Ce fichier n’est pas un patch du rack": {
+  "en": "This file is not a rack patch",
+  "es": "Este archivo no es un patch del rack",
+  "zh": "此文件不是接线文件",
+  "ja": "これはラックのパッチではありません",
+  "ru": "Это не патч рэка",
+  "pl": "To nie jest patch racka",
+  "tr": "Bu dosya bir rack patch’i değil"
+ },
+ "Impossible de garder ce patch": {
+  "en": "This patch could not be saved",
+  "es": "No se pudo guardar este patch",
+  "zh": "无法保存此接线",
+  "ja": "保存できませんでした",
+  "ru": "Не удалось сохранить патч",
+  "pl": "Nie udało się zapisać patcha",
+  "tr": "Patch kaydedilemedi"
+ },
+ "Gardés dans ce navigateur": {
+  "en": "Saved in this browser",
+  "es": "Guardados en este navegador",
+  "zh": "保存在此浏览器中",
+  "ja": "このブラウザに保存",
+  "ru": "Хранятся в этом браузере",
+  "pl": "Zapisane w tej przeglądarce",
+  "tr": "Bu tarayıcıda saklanır"
+ },
+ "Synthétiseur modulaire": {
+  "en": "Modular synthesizer",
+  "es": "Sintetizador modular",
+  "zh": "模块合成器",
+  "ja": "モジュラーシンセ",
+  "ru": "Модульный синтезатор",
+  "pl": "Syntezator modularny",
+  "tr": "Modüler sentezleyici"
+ },
+ "MES": {
+  "en": "MY",
+  "es": "MIS",
+  "zh": "我的",
+  "ja": "マイ",
+  "ru": "МОИ",
+  "pl": "MOJE",
+  "tr": "BENİM"
+ },
+ "PATCHS": {
+  "en": "PATCHES",
+  "es": "PATCHES",
+  "zh": "接线",
+  "ja": "パッチ",
+  "ru": "ПАТЧИ",
+  "pl": "PATCHE",
+  "tr": "PATCH’LERİM"
+ },
+ "ENSEMBLE": {
+  "en": "TOGETHER",
+  "es": "JUNTOS",
+  "zh": "一起",
+  "ja": "いっしょに",
+  "ru": "ВМЕСТЕ",
+  "pl": "RAZEM",
+  "tr": "BİRLİKTE"
+ },
+ "DÉBRANCHER": {
+  "en": "UNPLUG",
+  "es": "DESCONECTAR",
+  "zh": "拔掉",
+  "ja": "抜く",
+  "ru": "ОТКЛЮЧИТЬ",
+  "pl": "ODŁĄCZ",
+  "tr": "ÇIKAR"
+ }
+}
