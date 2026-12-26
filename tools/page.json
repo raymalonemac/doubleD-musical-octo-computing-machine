@@ -178,5 +178,14 @@
   "ru": "ОТКЛЮЧИТЬ",
   "pl": "ODŁĄCZ",
   "tr": "ÇIKAR"
+ },
+ "Siège": {
+  "en": "Seat",
+  "es": "Asiento",
+  "zh": "座椅",
+  "ja": "シート",
+  "ru": "Сиденье",
+  "pl": "Fotel",
+  "tr": "Koltuk"
  }
 }

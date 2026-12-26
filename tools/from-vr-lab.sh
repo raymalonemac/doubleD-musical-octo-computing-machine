@@ -1,7 +1,7 @@
 #!/bin/sh
 # Brings the rack of VR Lab here. Everything it copies is the same file in both
 # places: change it in VR Lab, then run   sh tools/from-vr-lab.sh ../vr-lab
-# What belongs to this app only: index.html, town-rooms.js, soft.js, photo.js, lean.js, room-radio.js
+# What belongs to this app only: index.html, seat.js, town-rooms.js, soft.js, photo.js, lean.js, room-radio.js
 set -e
 L=${1:-../vr-lab}; cd "$(dirname "$0")/.."
 for f in rack-vr rack-dsp rack-modules rack-examples rack-help rack-patches bass-pattern beat-styles lang; do cp "$L/$f.js" .; done
