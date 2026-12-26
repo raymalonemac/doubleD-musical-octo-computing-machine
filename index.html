@@ -54,7 +54,7 @@ import { roomRadio } from './room-radio.js';
 import { HAND, HEADSET2 } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 
-const VERSION = 3, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
+const VERSION = 4, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION;
 
 /* ---- the picture ---- */
@@ -98,11 +98,11 @@ addEventListener('keydown', e => { if (!$('sheet').open && !/INPUT|SELECT/.test(
 
 /* the two controllers: a thin ray each; trigger takes hold, a stick or a grip slides the seat, a stick pushed in sits you down again at the right place */
 const RAY = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]), hands = [0, 1].map(i => { const c = renderer.xr.getController(i), r = new THREE.Raycaster(), line = new THREE.Line(RAY, new THREE.LineBasicMaterial({ color: '#7fe0d4', transparent: true, opacity: .7 })), tip = new THREE.Mesh(new THREE.SphereGeometry(.006, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false })); line.raycast = tip.raycast = () => {}; c.add(line, tip); rig.add(c); const h = { c, r, line, tip, src: null, pull: null, on: false };
-  c.addEventListener('connected', e => { h.src = e.data; h.on = true; }); c.addEventListener('disconnected', () => { h.on = false; h.src = null; if (held && grabRay === r) let_go(); });
-  c.addEventListener('selectstart', () => { if (!armed) return; space.wake(); lead = h; point(h); if (held) let_go(); grab(r); }); c.addEventListener('selectend', () => { if (held && grabRay === r) let_go(); }); return h; });
+  c.addEventListener('connected', e => { h.src = e.data; h.on = true; }); c.addEventListener('disconnected', () => { h.on = false; h.src = null; if (h.also) { space.alsoEnd(h.also); h.also = null; } if (held && grabRay === r) let_go(); });
+  c.addEventListener('selectstart', () => { if (!armed) return; space.wake(); lead = h; point(h); h.r.reach = -h.c.position.z; if (held && grabRay !== r) { const q = what(r); h.also = space.alsoGrab(q && q.object, r); if (h.also) return; } if (held) let_go(); grab(r); }); c.addEventListener('selectend', () => { if (h.also) { space.alsoEnd(h.also); h.also = null; return; } if (held && grabRay === r) let_go(); }); return h; });
 let lead = hands[1]; const M = new THREE.Matrix4();
-const point = h => { h.c.updateMatrixWorld(true); M.extractRotation(h.c.matrixWorld); h.r.ray.origin.setFromMatrixPosition(h.c.matrixWorld); h.r.ray.direction.set(0, 0, -1).applyMatrix4(M); };
-function handsStep(dt) { let hov = null, push = 0, near = 0; for (const h of hands) { h.line.visible = h.tip.visible = h.on; if (!h.on) continue; point(h); const q = what(h.r), d = q ? q.distance : 2.5; h.line.scale.z = d; h.tip.position.z = -d; h.tip.visible = !!q; if (q && q.object !== board && (h === lead || !hov)) hov = q.object;
+const point = h => { h.c.updateMatrixWorld(true); M.extractRotation(h.c.matrixWorld); h.r.ray.origin.setFromMatrixPosition(h.c.matrixWorld); h.r.ray.direction.set(0, 0, -1).applyMatrix4(M); h.r.roll = -Math.asin(clamp(M.elements[1], -1, 1)); h.r.reach = -h.c.position.z; };
+function handsStep(dt) { let hov = null, push = 0, near = 0; for (const h of hands) { h.line.visible = h.tip.visible = h.on; if (!h.on) continue; point(h); if (h.also) h.also = space.alsoAim(h.also, h.r); const q = what(h.r), d = q ? q.distance : 2.5; h.line.scale.z = d; h.tip.position.z = -d; h.tip.visible = !!q; if (q && q.object !== board && (h === lead || !hov)) hov = q.object;
     const g = h.src && h.src.gamepad; if (!g) continue; const grip = !!(g.buttons[1] && g.buttons[1].pressed), x = h.r.ray.origin.x - rig.position.x; if (grip) { if (h.pull !== null) slide((h.pull - x) * 3); h.pull = x; } else h.pull = null;
     const sx = g.axes[2] || 0, sy = g.axes[3] || 0; if (Math.abs(sx) > .15 && Math.abs(sx) > Math.abs(sy) * .6) push += Math.sign(sx) * sx * sx; if (Math.abs(sy) > .25 && Math.abs(sy) > Math.abs(sx)) near += sy;
     const again = !!(g.buttons[3] && g.buttons[3].pressed); if (again && !h.again) seat.sit(rig, camera); h.again = again; } seat.step(rig, camera, clamp(push, -1, 1), near, dt); return hov; }

@@ -187,5 +187,131 @@
   "ru": "Сиденье",
   "pl": "Fotel",
   "tr": "Koltuk"
+ },
+ "VARIANTE": {
+  "en": "VARIANT",
+  "es": "VARIANTE",
+  "zh": "变体",
+  "ja": "バリエーション",
+  "ru": "ВАРИАНТ",
+  "pl": "WARIANT",
+  "tr": "ÇEŞİT"
+ },
+ "AIMANT": {
+  "en": "MAGNET",
+  "es": "IMÁN",
+  "zh": "吸附",
+  "ja": "マグネット",
+  "ru": "МАГНИТ",
+  "pl": "MAGNES",
+  "tr": "MIKNATIS"
+ },
+ "CARRÉ": {
+  "en": "SQUARE",
+  "es": "CUADRADA",
+  "zh": "方波",
+  "ja": "矩形波",
+  "ru": "КВАДРАТ",
+  "pl": "KWADRAT",
+  "tr": "KARE"
+ },
+ "FLIP G": {
+  "en": "FLIP L",
+  "es": "FLIP I",
+  "zh": "左翻转",
+  "ja": "左フリップ",
+  "ru": "ФЛИП Л",
+  "pl": "FLIP L",
+  "tr": "SOL FLIP"
+ },
+ "FLIP D": {
+  "en": "FLIP R",
+  "es": "FLIP D",
+  "zh": "右翻转",
+  "ja": "右フリップ",
+  "ru": "ФЛИП П",
+  "pl": "FLIP P",
+  "tr": "SAĞ FLIP"
+ },
+ "CV VOIX": {
+  "en": "CV VOICES",
+  "es": "CV VOCES",
+  "zh": "音色 CV",
+  "ja": "CV ボイス",
+  "ru": "CV ГОЛОСА",
+  "pl": "CV GŁOSY",
+  "tr": "CV SESLER"
+ },
+ "8 VOIX": {
+  "en": "8 VOICES",
+  "es": "8 VOCES",
+  "zh": "8 音色",
+  "ja": "8 ボイス",
+  "ru": "8 ГОЛОСОВ",
+  "pl": "8 GŁOSÓW",
+  "tr": "8 SES"
+ },
+ "TENIR": {
+  "en": "HOLD",
+  "es": "SOSTENER",
+  "zh": "保持",
+  "ja": "ホールド",
+  "ru": "ДЕРЖАТЬ",
+  "pl": "TRZYMAJ",
+  "tr": "TUT"
+ },
+ "RELÂCHE": {
+  "en": "RELEASE",
+  "es": "RELAJACIÓN",
+  "zh": "释音",
+  "ja": "リリース",
+  "ru": "СПАД",
+  "pl": "OPADANIE",
+  "tr": "BIRAKMA"
+ },
+ "SATURER": {
+  "en": "DRIVE",
+  "es": "SATURAR",
+  "zh": "过载",
+  "ja": "ドライブ",
+  "ru": "ДРАЙВ",
+  "pl": "PRZESTER",
+  "tr": "DRIVE"
+ },
+ "CORDE": {
+  "en": "STRING",
+  "es": "CUERDA",
+  "zh": "弦",
+  "ja": "弦",
+  "ru": "СТРУНА",
+  "pl": "STRUNA",
+  "tr": "TEL"
+ },
+ "CUIVRE": {
+  "en": "BRASS",
+  "es": "METAL",
+  "zh": "铜管",
+  "ja": "ブラス",
+  "ru": "МЕДЬ",
+  "pl": "BLACHA",
+  "tr": "BAKIR"
+ },
+ "SOUFFLE": {
+  "en": "BREATH",
+  "es": "SOPLO",
+  "zh": "气息",
+  "ja": "ブレス",
+  "ru": "ДЫХАНИЕ",
+  "pl": "ODDECH",
+  "tr": "NEFES"
+ },
+ "ANNEAU": {
+  "en": "RING",
+  "es": "ANILLO",
+  "zh": "环形",
+  "ja": "リング",
+  "ru": "КОЛЬЦО",
+  "pl": "PIERŚCIEŃ",
+  "tr": "HALKA"
  }
 }
