@@ -56,7 +56,7 @@ import { roomRadio } from './room-radio.js';
 import { HAND, HEADSET2, QUEST } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 
-const VERSION = 12, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
+const VERSION = 13, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION; document.documentElement.classList.toggle('quest', QUEST);
 
 /* ---- the picture ---- */
@@ -64,7 +64,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = .95; renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = !HAND && !HEADSET2; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
 renderer.xr.enabled = true; renderer.xr.setReferenceSpaceType('local-floor'); renderer.xr.setFoveation(HEADSET2 ? 1 : .3);
-const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(62, 1, .05, 40), rig = new THREE.Group(); scene.background = new THREE.Color('#14161a'); camera.position.y = 1.6; rig.add(camera); scene.add(rig);
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(62, 1, .1, 20), rig = new THREE.Group(); scene.background = new THREE.Color('#14161a'); camera.position.y = 1.6; rig.add(camera); scene.add(rig);
 const inVR = () => renderer.xr.isPresenting;
 
 /* ---- the wall goes by, left and right; two fingers or the wheel come nearer (the same hand as in VR Lab) ---- */
