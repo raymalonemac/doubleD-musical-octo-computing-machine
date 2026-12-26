@@ -313,5 +313,14 @@
   "ru": "КОЛЬЦО",
   "pl": "PIERŚCIEŃ",
   "tr": "HALKA"
+ },
+ "2 ARCHETS": {
+  "en": "2 BOWS",
+  "es": "2 ARCOS",
+  "zh": "双弓",
+  "ja": "2 弓",
+  "ru": "2 СМЫЧКА",
+  "pl": "2 SMYCZKI",
+  "tr": "2 YAY"
  }
 }
