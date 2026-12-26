@@ -322,5 +322,14 @@
   "ru": "2 СМЫЧКА",
   "pl": "2 SMYCZKI",
   "tr": "2 YAY"
+ },
+ "Sortir": {
+  "en": "Exit",
+  "es": "Salir",
+  "zh": "退出",
+  "ja": "終了",
+  "ru": "Выйти",
+  "pl": "Wyjdź",
+  "tr": "Çıkış"
  }
 }

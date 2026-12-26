@@ -24,7 +24,8 @@
   #gate p { margin: 0 0 12px; color: var(--soft); }
   #gate .go { min-width: 230px; min-height: 54px; font-size: 18px; }
   select { min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 8px 12px; }
-  #bar { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); display: flex; gap: 8px; }
+  #bar { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); left: 12px; pointer-events: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  #bar button { pointer-events: auto; } @media (max-width: 480px) { #bar { gap: 6px; } #bar button { padding: 8px 11px; font-size: 15px; } }
   #sound[aria-pressed="false"] { text-decoration: line-through; opacity: .7; }
   #sheet { position: fixed; inset: 0; margin: auto; width: min(460px, calc(100% - 24px)); height: fit-content; max-height: calc(100% - 24px); overflow: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); padding: 18px; }
   #sheet::backdrop { background: rgba(0, 0, 0, .45); }
@@ -38,7 +39,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="bar" hidden><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button></div>
+<div id="bar" hidden><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
 <div id="gate"><h1>Le rack</h1><p>Synthétiseur modulaire</p><button id="vr" class="go" hidden>Entrer en VR</button><button id="in" class="go" disabled>Entrer</button><select id="lang" aria-label="Langue" data-own></select></div>
 <dialog id="sheet"><header><h2>Mes patchs</h2><button id="shut">Fermer</button></header>
   <form id="keep"><input id="name" type="text" maxlength="28" placeholder="Nom du patch" aria-label="Nom du patch"><button class="go">Garder ce patch</button></form>
@@ -54,7 +55,7 @@ import { roomRadio } from './room-radio.js';
 import { HAND, HEADSET2 } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 
-const VERSION = 6, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
+const VERSION = 7, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION;
 
 /* ---- the picture ---- */
@@ -133,17 +134,19 @@ const boardPress = uv => { const x = uv.x * BW, y = (1 - uv.y) * BH, s = spots.f
 const size = () => { if (inVR()) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); if (space && !armed) home(); }; addEventListener('resize', size);
 const sel = $('lang'); for (const [k, n] of LANGS) sel.add(new Option(n, k, false, k === lang())); sel.onchange = async () => { await pick(sel.value); location.reload(); };   /* what is printed on the panels is painted once: the page starts again in the new language */
 const sound = on => { roomRadio.muted = !on; $('sound').setAttribute('aria-pressed', on); }; $('sound').onclick = () => sound(roomRadio.muted);
-const enter = () => { if (armed) return; armed = true; space.arm(); $('gate').hidden = true; $('bar').hidden = false; };
+const enter = () => { if (armed) return; armed = true; space.arm(); $('gate').hidden = true; $('gate').dataset.seen = 1; $('bar').hidden = false; };
 const goVR = async () => { enter(); try { const s = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'hand-tracking'] }); await renderer.xr.setSession(s); } catch (e) { console.warn('vr', e); } };
 renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(E.x, 0, space.wall.z + AWAY); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; });
 $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the distance from which all is seen */
+/* the way out: everything goes quiet, and the first page is back */
+const leave = () => { if (!armed) return; let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $('in').focus({ preventScroll: true }); }; $('out').onclick = leave;
 $('in').onclick = enter; $('vr').onclick = $('vr2').onclick = goVR;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && armed) space.wake(); });
 
 size(); await document.fonts.ready;
 space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave() {}, patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); home(); renderer.shadowMap.needsUpdate = true;
 $('in').disabled = false; if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); } }).catch(() => {});
-let last = 0; renderer.setAnimationLoop(ms => { const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; glide(dt); if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); renderer.render(scene, camera); });
+let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; glide(dt); if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); renderer.render(scene, camera); });
 globalThis.RACK = { get space() { return space; }, renderer, camera, rig, E, get seat() { return seat; }, version: VERSION };
 </script>
 </body>
