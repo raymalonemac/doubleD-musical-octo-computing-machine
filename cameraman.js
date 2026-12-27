@@ -35,6 +35,7 @@ export function direct(film) {
   /* even steps in time, in metres */
   let at = 0; const at0 = [], raw = k => { const c = col[k], o = new Float64Array(n); let j = 0; for (let i = 0; i < n; i++) { const t = T(i); while (j < F.length - 2 && F[j + 1][0] < t) j++; const a = F[j], b = F[j + 1], u = clamp((t - a[0]) / Math.max(1, b[0] - a[0]), 0, 1); o[i] = mix(a[c], b[c], u) / 1000; } return o; };
   const H = ['hx', 'hy', 'hz'].map(raw), Q = ['hqx', 'hqy', 'hqz', 'hqw'].map(raw), seat = raw('seat'), G = [0, 1, 2].map(() => new Float64Array(n)), P = [0, 1, 2].map(() => new Float64Array(n)), hold = new Uint8Array(n);
+  for (let i = 1; i < n; i++) if (Math.abs(seat[i] - seat[i - 1]) > 3) { const d = seat[i] - seat[i - 1]; for (let j = i; j < n; j++) seat[j] -= d; }   /* round the room and back to the start, or straight to another wall: not a ride */
   /* where you look, and what is held */
   const D = [0, 1, 2].map(() => new Float64Array(n)); for (let i = 0, j = 0; i < n; i++) { const [x, y, z, w] = Q.map(q => q[i] / 10), L = Math.hypot(x, y, z, w) || 1, X = x / L, Y = y / L, Z = z / L, W = w / L; D[0][i] = -2 * (X * Z + W * Y); D[1][i] = -2 * (Y * Z - W * X); D[2][i] = -(1 - 2 * (X * X + Y * Y)); while (j < F.length - 1 && F[j + 1][0] <= T(i)) j++; const a = F[j]; if (a[col.px] || a[col.py] || a[col.pz]) { hold[i] = 1; for (let k = 0; k < 3; k++) P[k][i] = a[col.px + k] / 1000; } for (let k = 0; k < 3; k++) G[k][i] = a[col.gx] || a[col.gy] || a[col.gz] ? a[col.gx + k] / 1000 : H[k][i] + D[k][i] * 1.4; }
 

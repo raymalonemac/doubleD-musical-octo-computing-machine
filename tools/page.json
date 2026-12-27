@@ -547,5 +547,14 @@
   "ru": "Мои фильмы",
   "pl": "Moje filmy",
   "tr": "Filmlerim"
+ },
+ "Mur suivant": {
+  "en": "Next wall",
+  "es": "Pared siguiente",
+  "zh": "下一面墙",
+  "ja": "次の壁",
+  "ru": "Следующая стена",
+  "pl": "Następna ściana",
+  "tr": "Sonraki duvar"
  }
 }

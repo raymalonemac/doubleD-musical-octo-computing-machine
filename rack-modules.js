@@ -452,6 +452,8 @@ export const ARC = [
   [['poly', 'quad', 'four'], ['dice', 'shift', 'slide', 'echo'], ['midi', 'radio', 'hits', 'tubes']],
   [['bandes', 'tambours', 'compare'], ['registre', 'deuxpics', 'echelle', 'pluie'], ['replieur', 'planxy', 'nuages', 'essaim']],
   [[], [], []],   /* an empty case, so that there is always room to move things about */
+  /* the three other walls: four cases on the right, eight behind, four on the left */
+  ...Array.from({ length: 16 }, () => [[], [], []]),
 ];
 export const DEMO = [['seq', 'cv', 'vco', 'voct'], ['seq', 'gate', 'env', 'gate'], ['vco', 'saw', 'vcf', 'in'], ['vcf', 'out', 'vca', 'in'], ['env', 'out', 'vca', 'cvin'], ['env', 'out', 'vcf', 'cvin'], ['vca', 'out', 'scope', 'i0'], ['scope', 'o0', 'mix', 'i0'], ['seq', 'clko', 'mix', 'clk'], ['mix', 'l', 'out', 'l'], ['mix', 'r', 'out', 'r']];
 /* everything together, in step: the sequencer leads. The last six cables are left out on a phone and a Quest 2 */

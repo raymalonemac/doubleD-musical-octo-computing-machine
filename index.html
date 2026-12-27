@@ -43,7 +43,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="bar" hidden><button id="film">Filmer</button><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
+<div id="bar" hidden><button id="film">Filmer</button><button id="turn">Mur suivant</button><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
 <div id="gate"><h1>Le rack</h1><p>Synthétiseur modulaire</p><button id="vr" class="go" hidden>Entrer en VR</button><button id="in" class="go" disabled>Entrer</button><select id="lang" aria-label="Langue" data-own></select><small id="ver" data-own></small></div>
 <dialog id="sheet"><header><h2>Mes patchs</h2><button id="shut">Fermer</button></header>
   <form id="keep"><input id="name" type="text" maxlength="28" placeholder="Nom du patch" aria-label="Nom du patch"><button class="go">Garder ce patch</button></form>
@@ -76,8 +76,8 @@ const inVR = () => renderer.xr.isPresenting;
 /* ---- the wall goes by, left and right; two fingers or the wheel come nearer (the same hand as in VR Lab) ---- */
 const E = { d: 2, to: 2, x: 0, v: 0, nx: 0, ny: 0, pitch: 0 }, tan = () => Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), keysDown = new Set();
 let space = null, seat = null, film = null, reel = null, held = false, touching = false; const ndc = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(); let grabRay = ray;
-const wallX = x => clamp(x, space.wall.min, space.wall.max);
-const slide = dx => { if (!space) return 0; if (inVR()) return dx ? seat.to(seat.x + dx) : seat.x; if (dx) E.x = rig.position.x = wallX(E.x + dx); return rig.position.x; };
+const wallX = x => space.round.wrap(x);
+const slide = dx => { if (!space) return 0; if (inVR()) return dx ? seat.to(seat.x + dx) : seat.x; if (dx) E.x = wallX(E.x + dx); return E.x; };
 const pan = (px, py) => { const k = 2 * tan() / innerHeight, dx = -px * k * E.d; slide(dx); E.v = E.v * .6 + dx * 24; E.pitch = clamp(E.pitch + py * k * .9, -1.15, .5); };
 const nearer = (f, x, y) => { E.to = clamp(E.to * f, .8, 5.3); E.nx = x / innerWidth * 2 - 1; E.ny = 1 - y / innerHeight * 2; };
 const home = () => { const tv = tan(); E.x = E.v = 0; E.d = E.to = clamp(Math.max(1.08 / tv, 1.15 / (tv * camera.aspect)), 1.7, 5.3); E.pitch = -Math.atan(.14 / E.d); };
@@ -86,7 +86,7 @@ function glide(dt) { const tv = tan(), th = tv * camera.aspect, was = E.d; E.d +
   if (held && space.holds()) { const e = Math.max(0, Math.abs(ndc.x) - .8) * 5; if (e) E.x = wallX(E.x + Math.sign(ndc.x) * e * dt * (.6 + E.d * .5)); }
   if (!panning && !two) { if (Math.abs(E.v) > .02) { E.x = wallX(E.x + E.v * dt); E.v *= Math.exp(-dt * 4.5); } } else E.v *= Math.exp(-dt * 6);
   const on = (...k) => k.some(q => keysDown.has(q)) ? 1 : 0, k = on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'), n = on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown'); if (k) E.x = wallX(E.x + k * dt * (.6 + E.d * .6)); if (n) nearer(Math.exp(-n * dt * 1.4), innerWidth / 2, innerHeight / 2);
-  rig.position.set(E.x, 0, space.wall.z + Math.max(E.d, .8 + clamp((-E.pitch - .4) * 1.1, 0, .6))); camera.position.set(0, 1.6, 0); camera.rotation.set(E.pitch, 0, 0); camera.updateMatrixWorld(true); }
+  { const q = space.round.stand(E.x, Math.max(E.d, .8 + clamp((-E.pitch - .4) * 1.1, 0, .6))); rig.position.set(q.x, 0, q.z); rig.rotation.y = q.yaw; } camera.position.set(0, 1.6, 0); camera.rotation.set(E.pitch, 0, 0); camera.updateMatrixWorld(true); }
 
 /* ---- the hand: mouse, finger, or a controller ---- */
 const what = r => { const h = r.intersectObjects(space.console.concat(board.visible ? board : [], inVR() ? [seat.exit, seat.rec] : []), false)[0]; return h || null; };
@@ -112,9 +112,9 @@ const RAY = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new T
 let lead = hands[1]; const M = new THREE.Matrix4();
 const point = h => { h.c.updateMatrixWorld(true); M.extractRotation(h.c.matrixWorld); h.r.ray.origin.setFromMatrixPosition(h.c.matrixWorld); h.r.ray.direction.set(0, 0, -1).applyMatrix4(M); h.r.roll = -Math.asin(clamp(M.elements[1], -1, 1)); h.r.reach = -h.c.position.z; };
 function handsStep(dt) { let hov = null, push = 0, near = 0; for (const h of hands) { h.line.visible = h.tip.visible = h.on; if (!h.on) continue; point(h); if (h.also) h.also = space.alsoAim(h.also, h.r); const q = what(h.r), d = q ? q.distance : 2.5; h.line.scale.z = d; h.tip.position.z = -d; h.tip.visible = !!q; if (q && q.object !== board && (h === lead || !hov)) hov = q.object;
-    const g = h.src && h.src.gamepad; if (!g) continue; const grip = !!(g.buttons[1] && g.buttons[1].pressed), x = h.r.ray.origin.x - rig.position.x; if (grip) { if (h.pull !== null) slide((h.pull - x) * 3); h.pull = x; } else h.pull = null;
+    const g = h.src && h.src.gamepad; if (!g) continue; const grip = !!(g.buttons[1] && g.buttons[1].pressed), x = h.c.position.x; if (grip) { if (h.pull !== null) slide((h.pull - x) * 3); h.pull = x; } else h.pull = null;
     const sx = g.axes[2] || 0, sy = g.axes[3] || 0; if (Math.abs(sx) > .15 && Math.abs(sx) > Math.abs(sy) * .6) push += Math.sign(sx) * sx * sx; if (Math.abs(sy) > .25 && Math.abs(sy) > Math.abs(sx)) near += sy;
-    const again = !!(g.buttons[3] && g.buttons[3].pressed); if (again && !h.again) seat.sit(rig, camera); h.again = again; } seat.step(rig, camera, clamp(push, -1, 1), near, dt); return hov; }
+    const again = !!(g.buttons[3] && g.buttons[3].pressed); if (again && !h.again) seat.sit(rig, camera); h.again = again; const nxt = !!(g.buttons[5] && g.buttons[5].pressed); if (nxt && !h.nxt) seat.wall(h.src.handedness === 'left' ? -1 : 1); h.nxt = nxt; } seat.step(rig, camera, clamp(push, -1, 1), near, dt); return hov; }
 
 /* ---- the patches kept: in this browser, and as files ---- */
 const KEY = 'rack.', book = patchBook({ who: () => 'ici', put: async (k, v) => { try { v ? localStorage.setItem(KEY + k, v) : localStorage.removeItem(KEY + k); return true; } catch (_) { return false; } }, take: async k => { try { return localStorage.getItem(KEY + k); } catch (_) { return null; } } });
@@ -147,7 +147,8 @@ const VR = { optionalFeatures: ['local-floor', 'hand-tracking'] }, inside = asyn
 const goVR = async () => { enter(); try { await inside(await navigator.xr.requestSession('immersive-vr', VR)); } catch (e) { console.warn('vr', e); if (QUEST) leave(); } };
 /* on a headset VR is the app: the browser itself offers to go in, and coming out of VR brings back the first page */
 const offer = () => { if (QUEST && navigator.xr.offerSession) navigator.xr.offerSession('immersive-vr', VR).then(inside).catch(() => {}); };
-renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); rig.position.set(E.x, 0, space.wall.z + AWAY); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; if (QUEST || outNow) { outNow = false; leave(); offer(); } });
+renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; if (QUEST || outNow) { outNow = false; leave(); offer(); } });
+$('turn').onclick = () => { const w = space.round; E.v = 0; E.x = w.walls[(w.wallAt(E.x) + 1) % 4]; };
 $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the distance from which all is seen */
 /* the way out: everything goes quiet, and the first page is back */
 let outNow = false; const goOut = () => { if (!inVR()) return leave(); outNow = true; renderer.xr.getSession().end(); };
@@ -156,7 +157,7 @@ $('in').onclick = enter; $('vr').onclick = $('vr2').onclick = goVR;
 document.addEventListener('visibilitychange', () => { if (!armed) return; if (!document.hidden) space.wake(); else if (QUEST && !inVR()) space.hush(); });   /* on a headset a page left behind makes no sound */
 
 size(); await document.fonts.ready;
-space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave: () => goOut(), patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); space.movers.push(...hands.map(h => h.c)); film = makeFilm({ THREE, camera, space, hands: () => inVR() ? hands.filter(h => h.on && h.src).map(h => ({ side: h.src.handedness, o: h.c })) : [], point: () => { if (Math.abs(ndc.x) > 1) return null; const q = what(ray); return q ? q.point : null; }, along: () => inVR() ? seat.x : E.x, tell: on => { seat.tape.paint(on); $('film').setAttribute('aria-pressed', on); $('film').textContent = tr(on ? 'Arrêter' : 'Filmer'); } }); film.version = VERSION; $('film').onclick = () => film.toggle(); space.wireLights(scene); home(); renderer.shadowMap.needsUpdate = true;
+space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave: () => goOut(), patches, slide }); seat = makeSeat(THREE, scene, { round: space.round }); space.movers.push(...hands.map(h => h.c)); film = makeFilm({ THREE, camera, space, hands: () => inVR() ? hands.filter(h => h.on && h.src).map(h => ({ side: h.src.handedness, o: h.c })) : [], point: () => { if (Math.abs(ndc.x) > 1) return null; const q = what(ray); return q ? q.point : null; }, along: () => inVR() ? seat.x : E.x, tell: on => { seat.tape.paint(on); $('film').setAttribute('aria-pressed', on); $('film').textContent = tr(on ? 'Arrêter' : 'Filmer'); } }); film.version = VERSION; $('film').onclick = () => film.toggle(); space.wireLights(scene); home(); renderer.shadowMap.needsUpdate = true;
 $('in').disabled = false; if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); $('in').textContent = tr('Sur l’écran'); offer(); } }).catch(() => {});
 let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; if (reel) reel.step(rig); else glide(dt); if (!reel) if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); if (film) film.step(); renderer.render(scene, camera); });
 globalThis.RACK = { get space() { return space; }, renderer, camera, rig, E, board, get seat() { return seat; }, version: VERSION };
