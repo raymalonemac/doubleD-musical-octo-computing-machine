@@ -349,5 +349,158 @@
   "ru": "ВЫХОД",
   "pl": "WYJŚCIE",
   "tr": "ÇIKIŞ"
+ },
+ "NIVEAU": {
+  "en": "LEVEL",
+  "es": "NIVEL",
+  "zh": "电平",
+  "ja": "レベル",
+  "ru": "УРОВЕНЬ",
+  "pl": "POZIOM",
+  "tr": "SEVİYE"
+ },
+ "MUR": {
+  "en": "WALL",
+  "es": "PARED",
+  "zh": "墙",
+  "ja": "壁",
+  "ru": "СТЕНА",
+  "pl": "ŚCIANA",
+  "tr": "DUVAR"
+ },
+ "PLAFOND": {
+  "en": "CEILING",
+  "es": "TECHO",
+  "zh": "天花板",
+  "ja": "天井",
+  "ru": "ПОТОЛОК",
+  "pl": "SUFIT",
+  "tr": "TAVAN"
+ },
+ "CHALEUR": {
+  "en": "WARMTH",
+  "es": "CALIDEZ",
+  "zh": "色温",
+  "ja": "色温",
+  "ru": "ТЕПЛО",
+  "pl": "CIEPŁO",
+  "tr": "SICAKLIK"
+ },
+ "PIÈCE": {
+  "en": "ROOM",
+  "es": "SALA",
+  "zh": "房间",
+  "ja": "部屋",
+  "ru": "КОМНАТА",
+  "pl": "POKÓJ",
+  "tr": "ODA"
+ },
+ "COULEUR": {
+  "en": "COLOUR",
+  "es": "COLOR",
+  "zh": "颜色",
+  "ja": "色",
+  "ru": "ЦВЕТ",
+  "pl": "KOLOR",
+  "tr": "RENK"
+ },
+ "FIGURE": {
+  "en": "FIGURE",
+  "es": "FIGURA",
+  "zh": "图案",
+  "ja": "パターン",
+  "ru": "ФИГУРА",
+  "pl": "FIGURA",
+  "tr": "FİGÜR"
+ },
+ "TOUJOURS": {
+  "en": "ALWAYS",
+  "es": "SIEMPRE",
+  "zh": "始终",
+  "ja": "常時",
+  "ru": "ВСЕГДА",
+  "pl": "ZAWSZE",
+  "tr": "HER ZAMAN"
+ },
+ "HASARD": {
+  "en": "RANDOM",
+  "es": "AZAR",
+  "zh": "随机",
+  "ja": "ランダム",
+  "ru": "СЛУЧАЙ",
+  "pl": "LOSOWO",
+  "tr": "RASTGELE"
+ },
+ "ÉTEINDRE": {
+  "en": "ALL OFF",
+  "es": "APAGAR",
+  "zh": "全关",
+  "ja": "消灯",
+  "ru": "ВЫКЛ.",
+  "pl": "WYŁĄCZ",
+  "tr": "KAPAT"
+ },
+ "CADENAS": {
+  "en": "LOCKS",
+  "es": "CANDADOS",
+  "zh": "锁",
+  "ja": "ロック",
+  "ru": "ЗАМКИ",
+  "pl": "KŁÓDKI",
+  "tr": "KİLİTLER"
+ },
+ "TOUCHES": {
+  "en": "KEYS",
+  "es": "TECLAS",
+  "zh": "琴键",
+  "ja": "鍵盤",
+  "ru": "КЛАВИШИ",
+  "pl": "KLAWISZE",
+  "tr": "TUŞLAR"
+ },
+ "ROUGE": {
+  "en": "RED",
+  "es": "ROJO",
+  "zh": "红",
+  "ja": "赤",
+  "ru": "КРАСНЫЙ",
+  "pl": "CZERWONY",
+  "tr": "KIRMIZI"
+ },
+ "JAUNE": {
+  "en": "YELLOW",
+  "es": "AMARILLO",
+  "zh": "黄",
+  "ja": "黄",
+  "ru": "ЖЁЛТЫЙ",
+  "pl": "ŻÓŁTY",
+  "tr": "SARI"
+ },
+ "VERT": {
+  "en": "GREEN",
+  "es": "VERDE",
+  "zh": "绿",
+  "ja": "緑",
+  "ru": "ЗЕЛЁНЫЙ",
+  "pl": "ZIELONY",
+  "tr": "YEŞİL"
+ },
+ "BLEU": {
+  "en": "BLUE",
+  "es": "AZUL",
+  "zh": "蓝",
+  "ja": "青",
+  "ru": "СИНИЙ",
+  "pl": "NIEBIESKI",
+  "tr": "MAVİ"
+ },
+ "ROSE": {
+  "en": "PINK",
+  "es": "ROSA",
+  "zh": "粉",
+  "ja": "ピンク",
+  "ru": "РОЗОВЫЙ",
+  "pl": "RÓŻOWY",
+  "tr": "PEMBE"
  }
 }
