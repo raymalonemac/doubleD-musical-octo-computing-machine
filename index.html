@@ -36,17 +36,18 @@
   .two button { flex: 1; } #list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; } #list .open { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #note { min-height: 1.4em; margin: 10px 0 0; color: var(--soft); font-size: 14px; }
 #ver{color:#9aa3ad;font-size:13px;font-variant-numeric:tabular-nums}
+#film[aria-pressed="true"]{background:#a51d1d;color:#fff}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="bar" hidden><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
+<div id="bar" hidden><button id="film">Filmer</button><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
 <div id="gate"><h1>Le rack</h1><p>Synthétiseur modulaire</p><button id="vr" class="go" hidden>Entrer en VR</button><button id="in" class="go" disabled>Entrer</button><select id="lang" aria-label="Langue" data-own></select><small id="ver" data-own></small></div>
 <dialog id="sheet"><header><h2>Mes patchs</h2><button id="shut">Fermer</button></header>
   <form id="keep"><input id="name" type="text" maxlength="28" placeholder="Nom du patch" aria-label="Nom du patch"><button class="go">Garder ce patch</button></form>
   <div class="two"><button id="down">Télécharger</button><button id="up">Ouvrir un fichier</button></div>
-  <p id="note" role="status"></p><ul id="list"></ul><input id="file" type="file" accept=".json,application/json" hidden></dialog>
+  <p id="note" role="status"></p><ul id="list"></ul><h2 id="reels-t" hidden>Mes films</h2><ul id="reels"></ul><input id="file" type="file" accept=".json,application/json" hidden></dialog>
 
 <script type="module">
 import { LANGS, lang, pick, tr } from './lang.js';
@@ -57,6 +58,7 @@ import { roomRadio } from './room-radio.js';
 import { HAND, HEADSET2, QUEST } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 import { VERSION } from './version.js';
+import { makeFilm, films } from './film.js';
 
 const $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION; $('ver').textContent = 'v' + VERSION; document.documentElement.classList.toggle('quest', QUEST);
@@ -71,7 +73,7 @@ const inVR = () => renderer.xr.isPresenting;
 
 /* ---- the wall goes by, left and right; two fingers or the wheel come nearer (the same hand as in VR Lab) ---- */
 const E = { d: 2, to: 2, x: 0, v: 0, nx: 0, ny: 0, pitch: 0 }, tan = () => Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), keysDown = new Set();
-let space = null, seat = null, held = false, touching = false; const ndc = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(); let grabRay = ray;
+let space = null, seat = null, film = null, held = false, touching = false; const ndc = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(); let grabRay = ray;
 const wallX = x => clamp(x, space.wall.min, space.wall.max);
 const slide = dx => { if (!space) return 0; if (inVR()) return dx ? seat.to(seat.x + dx) : seat.x; if (dx) E.x = rig.position.x = wallX(E.x + dx); return rig.position.x; };
 const pan = (px, py) => { const k = 2 * tan() / innerHeight, dx = -px * k * E.d; slide(dx); E.v = E.v * .6 + dx * 24; E.pitch = clamp(E.pitch + py * k * .9, -1.15, .5); };
@@ -85,9 +87,9 @@ function glide(dt) { const tv = tan(), th = tv * camera.aspect, was = E.d; E.d +
   rig.position.set(E.x, 0, space.wall.z + Math.max(E.d, .8 + clamp((-E.pitch - .4) * 1.1, 0, .6))); camera.position.set(0, 1.6, 0); camera.rotation.set(E.pitch, 0, 0); camera.updateMatrixWorld(true); }
 
 /* ---- the hand: mouse, finger, or a controller ---- */
-const what = r => { const h = r.intersectObjects(space.console.concat(board.visible ? board : [], inVR() ? seat.exit : []), false)[0]; return h || null; };
+const what = r => { const h = r.intersectObjects(space.console.concat(board.visible ? board : [], inVR() ? [seat.exit, seat.rec] : []), false)[0]; return h || null; };
 const aimAt = e => { ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ndc, camera); };
-const grab = r => { const h = what(r); if (h && h.object === board) { boardPress(h.uv); return true; } if (h && (h.object === seat.exit || h.object.userData.go)) { if (inVR()) goOut(); return false; } if (space.grabConsole(h && h.object, r)) { held = true; grabRay = r; return true; } return false; };
+const grab = r => { const h = what(r); if (h && h.object === seat.rec) { film.toggle(); return false; } if (h && h.object === board) { boardPress(h.uv); return true; } if (h && (h.object === seat.exit || h.object.userData.go)) { if (inVR()) goOut(); return false; } if (space.grabConsole(h && h.object, r)) { held = true; grabRay = r; return true; } return false; };
 const let_go = () => { if (!held) return; held = false; space.releaseConsole(); };
 const fingers = new Map(); let two = null, panning = false, armed = false;
 const mid = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, r: Math.hypot(a.x - b.x, a.y - b.y) }; };
@@ -117,7 +119,8 @@ const KEY = 'rack.', book = patchBook({ who: () => 'ici', put: async (k, v) => {
 const note = s => { $('note').textContent = s ? tr(s) : tr('Gardés dans ce navigateur'); };
 const list = async () => { const L = await book.read(), ul = $('list'); ul.textContent = ''; if (!L.length) { const li = document.createElement('li'); li.textContent = tr('Aucun patch gardé'); ul.append(li); }
   for (const q of L) { const li = document.createElement('li'), a = document.createElement('button'), b = document.createElement('button'); li.dataset.own = ''; a.className = 'open'; a.type = b.type = 'button'; a.textContent = q.n; b.textContent = tr('Effacer'); a.onclick = async () => { if (space.patchSet(await book.get(q.i))) { $('name').value = q.n; $('sheet').close(); } }; b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = tr('Effacer ?'); return; } await book.del(q.i); list(); }; li.append(a, b); ul.append(li); } };
-const patches = () => { if (inVR()) return boardOpen(); if (held) let_go(); endAlso(); fingers.clear(); panning = false; keysDown.clear(); note(); list(); $('sheet').showModal(); };
+const reels = async () => { const L = await films.list(), ul = $('reels'); ul.textContent = ''; $('reels-t').hidden = !L.length; for (const q of L) { const li = document.createElement('li'), a = document.createElement('button'), b = document.createElement('button'), s = Math.round(q.ms / 1000); li.dataset.own = ''; a.className = 'open'; a.type = b.type = 'button'; a.textContent = new Date(q.id).toLocaleString(lang()) + ' · ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); a.onclick = () => films.save(q.id); b.textContent = tr('Effacer'); b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = tr('Effacer ?'); return; } await films.del(q.id); reels(); }; li.append(a, b); ul.append(li); } };
+const patches = () => { if (inVR()) return boardOpen(); if (held) let_go(); endAlso(); fingers.clear(); panning = false; keysDown.clear(); note(); list(); reels(); $('sheet').showModal(); };
 $('mine').onclick = patches; $('shut').onclick = () => $('sheet').close();
 $('keep').onsubmit = async e => { e.preventDefault(); try { await book.add($('name').value, space.patchNow()); $('name').value = ''; note(); } catch (_) { note('Impossible de garder ce patch'); } list(); };
 $('down').onclick = () => { const n = clean($('name').value) || 'rack', a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ name: n, ...space.patchNow() }, null, 1)], { type: 'application/json' })); a.download = n.replace(/[^\p{L}\p{N} _-]/gu, '') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
@@ -146,14 +149,14 @@ renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.s
 $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the distance from which all is seen */
 /* the way out: everything goes quiet, and the first page is back */
 let outNow = false; const goOut = () => { if (!inVR()) return leave(); outNow = true; renderer.xr.getSession().end(); };
-const leave = () => { if (!armed) return; let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $(QUEST ? 'vr' : 'in').focus({ preventScroll: true }); }; $('out').onclick = leave;
+const leave = () => { if (!armed) return; if (film.on) film.stop(); let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $(QUEST ? 'vr' : 'in').focus({ preventScroll: true }); }; $('out').onclick = leave;
 $('in').onclick = enter; $('vr').onclick = $('vr2').onclick = goVR;
 document.addEventListener('visibilitychange', () => { if (!armed) return; if (!document.hidden) space.wake(); else if (QUEST && !inVR()) space.hush(); });   /* on a headset a page left behind makes no sound */
 
 size(); await document.fonts.ready;
-space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave: () => goOut(), patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); space.movers.push(...hands.map(h => h.c)); space.wireLights(scene); home(); renderer.shadowMap.needsUpdate = true;
+space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave: () => goOut(), patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); space.movers.push(...hands.map(h => h.c)); film = makeFilm({ THREE, camera, space, hands: () => inVR() ? hands.filter(h => h.on && h.src).map(h => ({ side: h.src.handedness, o: h.c })) : [], point: () => { if (Math.abs(ndc.x) > 1) return null; const q = what(ray); return q ? q.point : null; }, along: () => inVR() ? seat.x : E.x, tell: on => { seat.tape.paint(on); $('film').setAttribute('aria-pressed', on); $('film').textContent = tr(on ? 'Arrêter' : 'Filmer'); } }); film.version = VERSION; $('film').onclick = () => film.toggle(); space.wireLights(scene); home(); renderer.shadowMap.needsUpdate = true;
 $('in').disabled = false; if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); $('in').textContent = tr('Sur l’écran'); offer(); } }).catch(() => {});
-let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; glide(dt); if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); renderer.render(scene, camera); });
+let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; glide(dt); if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); if (film) film.step(); renderer.render(scene, camera); });
 globalThis.RACK = { get space() { return space; }, renderer, camera, rig, E, board, get seat() { return seat; }, version: VERSION };
 </script>
 </body>

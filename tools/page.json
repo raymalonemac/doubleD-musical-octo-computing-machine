@@ -502,5 +502,50 @@
   "ru": "РОЗОВЫЙ",
   "pl": "RÓŻOWY",
   "tr": "PEMBE"
+ },
+ "Filmer": {
+  "en": "Film",
+  "es": "Filmar",
+  "zh": "拍摄",
+  "ja": "撮影",
+  "ru": "Снимать",
+  "pl": "Filmuj",
+  "tr": "Filme al"
+ },
+ "FILMER": {
+  "en": "FILM",
+  "es": "FILMAR",
+  "zh": "拍摄",
+  "ja": "撮影",
+  "ru": "СНЯТЬ",
+  "pl": "FILMUJ",
+  "tr": "FİLME AL"
+ },
+ "ARRÊTER": {
+  "en": "STOP",
+  "es": "PARAR",
+  "zh": "停止",
+  "ja": "停止",
+  "ru": "СТОП",
+  "pl": "STOP",
+  "tr": "DURDUR"
+ },
+ "Arrêter": {
+  "en": "Stop",
+  "es": "Parar",
+  "zh": "停止",
+  "ja": "停止",
+  "ru": "Стоп",
+  "pl": "Stop",
+  "tr": "Durdur"
+ },
+ "Mes films": {
+  "en": "My films",
+  "es": "Mis películas",
+  "zh": "我的影片",
+  "ja": "マイフィルム",
+  "ru": "Мои фильмы",
+  "pl": "Moje filmy",
+  "tr": "Filmlerim"
  }
 }

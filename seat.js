@@ -6,6 +6,7 @@
    On a flat screen only the rails are seen: the seat would stand in the way.
    --------------------------------------------------------------------------- */
 import { exitTex } from './town-rooms.js';
+import { filmPlate } from './film.js';
 import { roomLight } from './photo.js';
 import { HEADSET2 } from './lean.js';
 export const EYE = 1.5, AWAY = 1.62;
@@ -35,9 +36,11 @@ export function makeSeat(THREE, scene, { z, min, max }) {
   /* the way out, always at your left hand: a lit plate on an arm of the seat */
   tube([[-.2, TOP - .07, .06], [-.36, TOP - .05, .02], [-.44, TOP + .08, -.12], [-.45, TOP + .16, -.2]], .011, steel); { const o = add(seat, pad(.2, .075, .02, .012, .006), dark, -.45, TOP + .2, -.215); o.rotation.set(-.55, .5, 0, 'YXZ'); }
   const exit = new THREE.Mesh(new THREE.PlaneGeometry(.19, .064), new THREE.MeshBasicMaterial({ map: exitTex(THREE), toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); exit.position.set(-.45, TOP + .2, -.215); exit.rotation.set(-.55, .5, 0, 'YXZ'); exit.translateZ(.0135); seat.add(exit);
+  /* the cameraman's button, under it */
+  const tape = filmPlate(THREE), rec = new THREE.Mesh(new THREE.PlaneGeometry(.19, .064), new THREE.MeshBasicMaterial({ map: tape.t, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 })); rec.position.set(-.45, TOP + .115, -.17); rec.rotation.copy(exit.rotation); { const o = add(seat, pad(.2, .075, .02, .012, .006), dark, -.45, TOP + .115, -.17); o.rotation.copy(exit.rotation); } rec.translateZ(.0135); seat.add(rec);
   scene.add(fixed, seat); seat.position.z = z; seat.visible = false;
 
-  const st = { x: 0, v: 0, away: 0, wait: 0, off: new THREE.Vector3(), group: seat, exit }, h = new THREE.Vector3(), d = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+  const st = { x: 0, v: 0, away: 0, wait: 0, off: new THREE.Vector3(), group: seat, exit, rec, tape }, h = new THREE.Vector3(), d = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
   st.to = x => { const was = st.x; st.x = Math.max(min, Math.min(max, x)); if (st.x !== x) st.v = 0; seat.position.x = st.x; for (const w of wheels) w.rotation.z -= (st.x - was) / .029; return st.x; };
   /* where the head is now becomes the place on the seat, facing the wall */
   st.sit = (rig, camera) => { h.copy(camera.position); d.set(0, 0, -1).applyQuaternion(camera.quaternion); const yaw = Math.hypot(d.x, d.z) > .2 ? Math.atan2(-d.x, -d.z) : 0; rig.rotation.y = -yaw; h.applyAxisAngle(UP, -yaw); st.off.set(-h.x, EYE - h.y, z - h.z); st.away = 0; st.v = 0; };
