@@ -10,48 +10,46 @@
      start                     the whole patch as it was when the film began (the same as a kept patch)
      rows                      names of the numbers in each line of f
      f   [[t, ...], ...]       head, left hand, right hand (nought when there is none), the seat along the rail,
-                               the cameraman: where he is, what he looks at, how wide (degrees x 10)
-     e   [[t, what, ...], ...] take / drop [kind, which], plug / unplug [out, in, colour], set [module, name, value],
-                               look [module], move [module, x, y], shot [name], mute
-   What is recorded of you is enough to make other cameras afterwards.
+                               the point held in the hand (nought: nothing), the point looked at
+     e   [[t, what, ...], ...] take / drop [kind, which], plug [out, in, colour, x y z of each end], unplug [out, in], set [module, name, value],
+                               look [module], move [module, x, y]
+     camera                    the work of the cameraman (cameraman.js): made from all the rest when the file is
+                               taken out, so that a better one can always be made again from the same film
    --------------------------------------------------------------------------- */
-const ROWS = ['t', 'hx', 'hy', 'hz', 'hqx', 'hqy', 'hqz', 'hqw', 'lx', 'ly', 'lz', 'lqx', 'lqy', 'lqz', 'lqw', 'rx', 'ry', 'rz', 'rqx', 'rqy', 'rqz', 'rqw', 'seat', 'cx', 'cy', 'cz', 'tx', 'ty', 'tz', 'fov'], FPS = 30, LONGEST = 40 * 60e3;
+import { direct } from './cameraman.js';
+const ROWS = ['t', 'hx', 'hy', 'hz', 'hqx', 'hqy', 'hqz', 'hqw', 'lx', 'ly', 'lz', 'lqx', 'lqy', 'lqz', 'lqw', 'rx', 'ry', 'rz', 'rqx', 'rqy', 'rqz', 'rqw', 'seat', 'px', 'py', 'pz', 'gx', 'gy', 'gz'], FPS = 30, LONGEST = 40 * 60e3;
 
 /* kept in the browser ten seconds at a time, so that a film cut short is not a film lost; VR Lab and the rack's own page share them (same host) */
 const base = () => new Promise((ok, no) => { const r = indexedDB.open('rack-films', 1); r.onupgradeneeded = () => { r.result.createObjectStore('films', { keyPath: 'id' }); r.result.createObjectStore('bits', { keyPath: ['id', 'n'] }); }; r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const run = async (stores, mode, fn) => { const db = await base(); try { return await new Promise((ok, no) => { const t = db.transaction(stores, mode), q = fn(...stores.map(s => t.objectStore(s))); t.oncomplete = () => ok(q && q.result); t.onerror = t.onabort = () => no(t.error); }); } finally { db.close(); } };
 export const films = { list: async () => { try { return (await run(['films'], 'readonly', f => f.getAll())).sort((a, b) => b.id - a.id); } catch (_) { return []; } },
   read: async id => { const h = await run(['films'], 'readonly', f => f.get(id)), b = await run(['bits'], 'readonly', q => q.getAll(IDBKeyRange.bound([id, 0], [id, 1e9]))); return { ...h.head, ms: h.ms, f: b.flatMap(q => q.f), e: b.flatMap(q => q.e) }; },
+  /* with the cameraman's take */
+  shot: async id => { const d = await films.read(id); d.camera = direct(d); return d; },
   del: id => run(['films', 'bits'], 'readwrite', (f, b) => { f.delete(id); b.delete(IDBKeyRange.bound([id, 0], [id, 1e9])); }),
-  save: async id => { const d = await films.read(id), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = 'film-' + new Date(id).toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); } };
+  save: async id => { const d = await films.shot(id), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = 'film-' + new Date(id).toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9000); } };
 
 /* space: the rack; hands: () => [{ side: 'left' | 'right', o: what it is, or null }]; point: () => where the pointer is on a screen without hands; along: () => the seat's place on the rail; tell(on): the red lamp */
 export function makeFilm({ THREE, camera, space, hands, point = () => null, along, tell = () => {} }) {
-  const V = () => new THREE.Vector3(), R = space._rack, cam = { p: V(), v: V(), to: V(), tv: V(), fov: 46, side: 1, since: 0, shot: '' }, hp = V(), hq = new THREE.Quaternion(), d = V(), r = V(), want = V(), sub = V(), a = V(), b = V(), q = new THREE.Quaternion(), s = V(), up = new THREE.Vector3(0, 1, 0), last = V();
-  let on = false, id = 0, n = 0, t0 = 0, now = 0, next = 0, cut = 0, F = [], E = [], was = null, busy = 0, seat0 = 0, ride = 0, eye = '', saving = Promise.resolve();
-  const mm = v => Math.round(v * 1000), qq = v => Math.round(v * 10000), ev = (...x) => E.push([Math.round(now), ...x]);
+  const V = () => new THREE.Vector3(), R = space._rack, hp = V(), hq = new THREE.Quaternion(), d = V(), a = V(), b = V(), q = new THREE.Quaternion(), s = V();
+  let on = false, id = 0, n = 0, t0 = 0, now = 0, next = 0, cut = 0, F = [], E = [], was = null, eye = '', saving = Promise.resolve();
+  const pt = p => p ? [mm(p.x), mm(p.y), mm(p.z)] : [0, 0, 0], mm = v => Math.round(v * 1000), qq = v => Math.round(v * 10000), ev = (...x) => E.push([Math.round(now), ...x]);
   /* everything as it stands, to see at each picture what has changed */
   const look = () => { const k = {}, at = {}; for (const i in R.mods) { const m = R.mods[i]; k[i] = { ...m.k }; at[i] = [m.tx ?? m.X, m.ty ?? m.Y]; } return { k, at, c: new Map(R.cables.filter(c => c.from && c.to).map(c => [c.from.key + '>' + c.to.key, [c.from.key, c.to.key, c.col]])), h: '' }; };
-  const changes = () => { for (const i in R.mods) { const m = R.mods[i], o = was.k[i]; for (const j in m.k) if (o[j] !== m.k[j]) { o[j] = m.k[j]; const v = m.k[j]; if (typeof v === 'number') ev('set', i, j, Math.round(v * 1e4) / 1e4); if (!/^(px|py)$/.test(j)) busy = 1.6; } const p = was.at[i], x = m.tx ?? m.X, y = m.ty ?? m.Y; if (Math.abs(p[0] - x) + Math.abs(p[1] - y) > 1e-4) { p[0] = x; p[1] = y; ev('move', i, mm(x), mm(y)); } }
-    const c = new Map(R.cables.filter(q => q.from && q.to).map(q => [q.from.key + '>' + q.to.key, [q.from.key, q.to.key, q.col]])); for (const [i, w] of was.c) if (!c.has(i)) ev('unplug', w[0], w[1]); for (const [i, w] of c) if (!was.c.has(i)) { ev('plug', ...w); busy = 2.4; } was.c = c;
+  const changes = () => { for (const i in R.mods) { const m = R.mods[i], o = was.k[i]; for (const j in m.k) if (o[j] !== m.k[j]) { o[j] = m.k[j]; const v = m.k[j]; if (typeof v === 'number') ev('set', i, j, Math.round(v * 1e4) / 1e4); } const p = was.at[i], x = m.tx ?? m.X, y = m.ty ?? m.Y; if (Math.abs(p[0] - x) + Math.abs(p[1] - y) > 1e-4) { p[0] = x; p[1] = y; ev('move', i, mm(x), mm(y)); } }
+    const c = new Map(R.cables.filter(q => q.from && q.to).map(q => [q.from.key + '>' + q.to.key, [q.from.key, q.to.key, q.col]])); for (const [i, w] of was.c) if (!c.has(i)) ev('unplug', w[0], w[1]); for (const [i, w] of c) if (!was.c.has(i)) { const q = R.cables.find(q => q.from && q.to && q.to.key === w[1]); ev('plug', ...w, ...pt(q.to.p), ...pt(q.from.p)); } was.c = c;
     const h = space.holding(), sig = h ? h.kind + ' ' + h.id : ''; if (sig !== was.h) { if (was.h) ev('drop', ...was.h.split(' ')); if (h) ev('take', h.kind, h.id); was.h = sig; } return h; };
+  const mid = (m, o) => (m.f.own ? o.set(m.hp * R.HP * R.MM / 2, -.23, 0) : o.set(0, 0, 0)).applyMatrix4(m.f.M);
   /* the module nearest to the line of sight */
-  const gaze = () => { let best = null, m1 = .955; for (const i in R.mods) { const m = R.mods[i]; if (m.f.own) a.set(m.hp * R.HP * R.MM / 2, -.23, 0); else a.set(0, 0, 0); a.applyMatrix4(m.f.M); b.copy(a).sub(hp); const L = b.length(), c = b.dot(d) / L; if (L < 4 && c > m1) { m1 = c; best = m; s.copy(a); } } return best; };
-  const spring = (p, v, to, w, dt) => { const f = Math.exp(-w * dt); a.copy(p).sub(to); b.copy(v).addScaledVector(a, w).multiplyScalar(dt); p.copy(to).add(a.add(b).multiplyScalar(f)); v.sub(b.multiplyScalar(w)).multiplyScalar(f); };
-  /* he stands behind one shoulder, and looks past you at what matters: what you hold, then what you have just touched, then what you look at. He changes shoulder when your hand hides behind your head; he comes near for fine work, and backs away when you ride */
-  const follow = (dt, h, seen, first) => { busy = Math.max(0, busy - dt); const x = along(); ride += (Math.abs(x - seat0) / Math.max(dt, .001) - ride) * Math.min(1, dt * 3); seat0 = x;
-    r.crossVectors(d, up).normalize(); if (h && h.p) { sub.copy(h.p); last.copy(h.p); } else if (busy > 0) sub.copy(last); else if (seen) sub.copy(s).lerp(want.copy(hp).addScaledVector(d, 1.3), .4); else sub.copy(hp).addScaledVector(d, 1.4);
-    const off = b.copy(sub).sub(hp).dot(r); cam.since += dt; if (cam.since > 3.5 && Math.abs(off) > .22 && Math.sign(off) !== cam.side) { cam.side = Math.sign(off); cam.since = 0; ev('shoulder', cam.side); }
-    const shot = ride > .35 ? 'travelling' : h && h.kind === 'cable' ? 'cable' : h || busy > 0 ? 'main' : 'large', [back, wide, high, fov] = { travelling: [1.15, .5, .3, 56], cable: [.72, .42, .2, 48], main: [.52, .36, .17, 36], large: [.95, .5, .32, 52] }[shot]; if (shot !== cam.shot) { cam.shot = shot; ev('shot', shot); }
-    want.copy(d); want.y *= .35; want.normalize(); want.multiplyScalar(-back).add(hp).addScaledVector(r, cam.side * wide); want.y += high; if (first) { cam.p.copy(want); cam.to.copy(sub); cam.v.set(0, 0, 0); cam.tv.set(0, 0, 0); cam.fov = fov; } else { spring(cam.p, cam.v, want, 2.2, dt); spring(cam.to, cam.tv, sub, 3.4, dt); cam.fov += (fov - cam.fov) * Math.min(1, dt * 1.1); } };
+  const gaze = () => { let best = null, m1 = .955; for (const i in R.mods) { const m = R.mods[i]; mid(m, a); b.copy(a).sub(hp); const L = b.length(), c = b.dot(d) / L; if (L < 4 && c > m1) { m1 = c; best = m; s.copy(a); } } return best; };
   const pose = o => { if (!o) return [0, 0, 0, 0, 0, 0, 0]; if (o.isVector3) return [mm(o.x), mm(o.y), mm(o.z), 0, 0, 0, 10000]; o.matrixWorld.decompose(a, q, b); return [mm(a.x), mm(a.y), mm(a.z), qq(q.x), qq(q.y), qq(q.z), qq(q.w)]; };
   const store = () => { const bit = { id, n: n++, f: F, e: E }, head = film.head, ms = Math.round(now); F = []; E = []; saving = saving.then(() => run(['films', 'bits'], 'readwrite', (f, b) => { f.put({ id, ms, head }); b.put(bit); })).catch(e => console.warn('film', e)); return saving; };
-  const film = { get on() { return on; }, get ms() { return now; }, cam, head: null,
-    start() { if (on) return; id = Date.now(); n = 0; F = []; E = []; now = next = cut = 0; t0 = performance.now(); film.head = { film: 1, made: new Date(id).toISOString(), fps: FPS, units: { length: 'mm', turn: 'quaternion x 10000', time: 'ms', fov: 'degrees x 10' }, version: film.version, start: space.patchNow(), rows: ROWS }; was = look(); eye = ''; busy = 0; seat0 = along(); ride = 0; on = true; cam.shot = ''; cam.since = 9; tell(true); film.first = true; },
+  const film = { get on() { return on; }, get ms() { return now; }, head: null,
+    start() { if (on) return; id = Date.now(); n = 0; F = []; E = []; now = next = cut = 0; t0 = performance.now(); film.head = { film: 1, made: new Date(id).toISOString(), fps: FPS, units: { length: 'mm', turn: 'quaternion x 10000', time: 'ms', fov: 'degrees x 10' }, version: film.version, start: space.patchNow(), rows: ROWS }; was = look(); eye = ''; on = true; tell(true); },
     async stop(save = true) { if (!on) return 0; on = false; tell(false); await store(); if (save) await films.save(id).catch(() => {}); return id; },
     toggle() { return on ? film.stop() : film.start(); },
-    step() { if (!on) return; now = performance.now() - t0; if (now < next) return; const dt = Math.min(.1, (now - next + 1000 / FPS) / 1000); next = Math.max(next + 1000 / FPS, now - 1000 / FPS); camera.updateWorldMatrix(true, false); camera.matrixWorld.decompose(hp, hq, a); d.set(0, 0, -1).applyQuaternion(hq); const h = changes(), g = gaze(), name = g ? g.id : ''; if (name !== eye) { eye = name; if (name) ev('look', name); } follow(dt, h, g, film.first); film.first = false;
-      const H = hands(), of = side => { const o = H.find(q => q.side === side); return o && o.o; }, L = of('left'), Rr = of('right') || (H.length ? null : point()); F.push([Math.round(now), ...pose(camera), ...pose(L), ...pose(Rr), mm(along()), mm(cam.p.x), mm(cam.p.y), mm(cam.p.z), mm(cam.to.x), mm(cam.to.y), mm(cam.to.z), Math.round(cam.fov * 10)]); if (now - cut > 10000) { cut = now; store(); } if (now > LONGEST) film.stop(); } };
+    step() { if (!on) return; now = performance.now() - t0; if (now < next) return; next = Math.max(next + 1000 / FPS, now - 1000 / FPS); camera.updateWorldMatrix(true, false); camera.matrixWorld.decompose(hp, hq, a); d.set(0, 0, -1).applyQuaternion(hq); const h = changes(), g = gaze(), name = g ? g.id : ''; if (name !== eye) { eye = name; if (name) ev('look', name); }
+      const H = hands(), of = side => { const o = H.find(q => q.side === side); return o && o.o; }, L = of('left'), Rr = of('right') || (H.length ? null : point()); F.push([Math.round(now), ...pose(camera), ...pose(L), ...pose(Rr), mm(along()), ...pt(h && h.p), ...pt(g && s)]); if (now - cut > 10000) { cut = now; store(); } if (now > LONGEST) film.stop(); } };
   return film; }
 
 /* the button of the seat: a lamp and a word; red while he films */

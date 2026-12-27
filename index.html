@@ -37,6 +37,7 @@
   #note { min-height: 1.4em; margin: 10px 0 0; color: var(--soft); font-size: 14px; }
 #ver{color:#9aa3ad;font-size:13px;font-variant-numeric:tabular-nums}
 #film[aria-pressed="true"]{background:#a51d1d;color:#fff}
+  .cinema #bar{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
@@ -59,6 +60,7 @@ import { HAND, HEADSET2, QUEST } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
 import { VERSION } from './version.js';
 import { makeFilm, films } from './film.js';
+import { playFilm } from './film-player.js';
 
 const $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION; $('ver').textContent = 'v' + VERSION; document.documentElement.classList.toggle('quest', QUEST);
@@ -73,7 +75,7 @@ const inVR = () => renderer.xr.isPresenting;
 
 /* ---- the wall goes by, left and right; two fingers or the wheel come nearer (the same hand as in VR Lab) ---- */
 const E = { d: 2, to: 2, x: 0, v: 0, nx: 0, ny: 0, pitch: 0 }, tan = () => Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), keysDown = new Set();
-let space = null, seat = null, film = null, held = false, touching = false; const ndc = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(); let grabRay = ray;
+let space = null, seat = null, film = null, reel = null, held = false, touching = false; const ndc = new THREE.Vector2(9, 9), ray = new THREE.Raycaster(); let grabRay = ray;
 const wallX = x => clamp(x, space.wall.min, space.wall.max);
 const slide = dx => { if (!space) return 0; if (inVR()) return dx ? seat.to(seat.x + dx) : seat.x; if (dx) E.x = rig.position.x = wallX(E.x + dx); return rig.position.x; };
 const pan = (px, py) => { const k = 2 * tan() / innerHeight, dx = -px * k * E.d; slide(dx); E.v = E.v * .6 + dx * 24; E.pitch = clamp(E.pitch + py * k * .9, -1.15, .5); };
@@ -94,14 +96,14 @@ const let_go = () => { if (!held) return; held = false; space.releaseConsole(); 
 const fingers = new Map(); let two = null, panning = false, armed = false;
 const mid = () => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, r: Math.hypot(a.x - b.x, a.y - b.y) }; };
 const fingerRay = (e, r = new THREE.Raycaster()) => { r.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera); return r; }, endAlso = () => { for (const f of fingers.values()) if (f.also) { space.alsoEnd(f.also, f.ray); f.also = null; } };
-canvas.addEventListener('pointerdown', e => { if (!armed || inVR()) return; space.wake(); touching = e.pointerType === 'touch'; fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+canvas.addEventListener('pointerdown', e => { if (!armed || inVR()) return; if (reel) return reel.stop(); space.wake(); touching = e.pointerType === 'touch'; fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
   if (touching && fingers.size > 1 && (held || [...fingers.values()].some(f => f.also))) { const f = fingers.get(e.pointerId), q = (f.ray = fingerRay(e), what(f.ray)); f.also = space.alsoGrab(q && q.object, f.ray); if (f.also) return; endAlso(); }   /* a second finger may play while the first does */ if (fingers.size === 2) { let_go(); panning = false; two = mid(); return; } if (fingers.size > 2) return; aimAt(e); E.v = 0; if (!grab(ray)) panning = true; });
 canvas.addEventListener('pointermove', e => { if (!armed || inVR()) return; const f = fingers.get(e.pointerId); if (!f) { if (e.pointerType !== 'touch') { touching = false; aimAt(e); } return; } const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY; if (f.also) { fingerRay(e, f.ray); f.also = space.alsoAim(f.also, f.ray); return; }
   if (two && fingers.size > 1) { const m = mid(); pan(m.x - two.x, m.y - two.y); if (two.r > 20 && m.r > 20) nearer(two.r / m.r, m.x, m.y); two = m; return; } aimAt(e); if (panning) pan(dx, dy); });
 const up = e => { const f = fingers.get(e.pointerId); if (!fingers.delete(e.pointerId)) return; if (f.also) { space.alsoEnd(f.also, f.ray); return; } if (two) { if (!fingers.size) two = null; else if (fingers.size > 1) two = mid(); return; } panning = false; let_go(); if (e.pointerType === 'touch') ndc.set(9, 9); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { e.preventDefault(); if (!armed) return; const s = e.shiftKey ? e.deltaY || e.deltaX : e.deltaX; if (e.shiftKey || Math.abs(s) > Math.abs(e.deltaY)) slide(s * .0016 * E.d); else nearer(Math.exp(clamp(e.deltaY, -120, 120) * .0018), e.clientX, e.clientY); }, { passive: false });
-addEventListener('keydown', e => { if (!$('sheet').open && !/INPUT|SELECT/.test(e.target.tagName)) keysDown.add(e.code); }); addEventListener('keyup', e => keysDown.delete(e.code)); addEventListener('blur', () => { keysDown.clear(); endAlso(); fingers.clear(); two = null; panning = false; let_go(); });
+addEventListener('keydown', e => { if (reel && e.code === 'Escape') reel.stop(); if (!$('sheet').open && !/INPUT|SELECT/.test(e.target.tagName)) keysDown.add(e.code); }); addEventListener('keyup', e => keysDown.delete(e.code)); addEventListener('blur', () => { keysDown.clear(); endAlso(); fingers.clear(); two = null; panning = false; let_go(); });
 
 /* the two controllers: a thin ray each; trigger takes hold, a stick or a grip slides the seat, a stick pushed in sits you down again at the right place */
 const RAY = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]), hands = [0, 1].map(i => { const c = renderer.xr.getController(i), r = new THREE.Raycaster(), line = new THREE.Line(RAY, new THREE.LineBasicMaterial({ color: '#7fe0d4', transparent: true, opacity: .7 })), tip = new THREE.Mesh(new THREE.SphereGeometry(.006, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false })); line.raycast = tip.raycast = () => {}; c.add(line, tip); rig.add(c); const h = { c, r, line, tip, src: null, pull: null, on: false };
@@ -119,7 +121,7 @@ const KEY = 'rack.', book = patchBook({ who: () => 'ici', put: async (k, v) => {
 const note = s => { $('note').textContent = s ? tr(s) : tr('Gardés dans ce navigateur'); };
 const list = async () => { const L = await book.read(), ul = $('list'); ul.textContent = ''; if (!L.length) { const li = document.createElement('li'); li.textContent = tr('Aucun patch gardé'); ul.append(li); }
   for (const q of L) { const li = document.createElement('li'), a = document.createElement('button'), b = document.createElement('button'); li.dataset.own = ''; a.className = 'open'; a.type = b.type = 'button'; a.textContent = q.n; b.textContent = tr('Effacer'); a.onclick = async () => { if (space.patchSet(await book.get(q.i))) { $('name').value = q.n; $('sheet').close(); } }; b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = tr('Effacer ?'); return; } await book.del(q.i); list(); }; li.append(a, b); ul.append(li); } };
-const reels = async () => { const L = await films.list(), ul = $('reels'); ul.textContent = ''; $('reels-t').hidden = !L.length; for (const q of L) { const li = document.createElement('li'), a = document.createElement('button'), b = document.createElement('button'), s = Math.round(q.ms / 1000); li.dataset.own = ''; a.className = 'open'; a.type = b.type = 'button'; a.textContent = new Date(q.id).toLocaleString(lang()) + ' · ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); a.onclick = () => films.save(q.id); b.textContent = tr('Effacer'); b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = tr('Effacer ?'); return; } await films.del(q.id); reels(); }; li.append(a, b); ul.append(li); } };
+const reels = async () => { const L = await films.list(), ul = $('reels'); ul.textContent = ''; $('reels-t').hidden = !L.length; for (const q of L) { const li = document.createElement('li'), a = document.createElement('button'), b = document.createElement('button'), s = Math.round(q.ms / 1000); li.dataset.own = ''; a.className = 'open'; a.type = b.type = 'button'; a.textContent = '▶ ' + new Date(q.id).toLocaleString(lang()) + ' · ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); a.onclick = async () => { const d = await films.shot(q.id); if (!d.camera) return; $('sheet').close(); document.documentElement.classList.add('cinema'); reel = playFilm({ THREE, scene, camera, space, film: d, ended: () => { reel = null; document.documentElement.classList.remove('cinema'); size(); } }); }; const s2 = document.createElement('button'); s2.type = 'button'; s2.textContent = 'JSON'; s2.onclick = () => films.save(q.id); b.textContent = tr('Effacer'); b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = tr('Effacer ?'); return; } await films.del(q.id); reels(); }; li.append(a, s2, b); ul.append(li); } };
 const patches = () => { if (inVR()) return boardOpen(); if (held) let_go(); endAlso(); fingers.clear(); panning = false; keysDown.clear(); note(); list(); reels(); $('sheet').showModal(); };
 $('mine').onclick = patches; $('shut').onclick = () => $('sheet').close();
 $('keep').onsubmit = async e => { e.preventDefault(); try { await book.add($('name').value, space.patchNow()); $('name').value = ''; note(); } catch (_) { note('Impossible de garder ce patch'); } list(); };
@@ -149,14 +151,14 @@ renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.s
 $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the distance from which all is seen */
 /* the way out: everything goes quiet, and the first page is back */
 let outNow = false; const goOut = () => { if (!inVR()) return leave(); outNow = true; renderer.xr.getSession().end(); };
-const leave = () => { if (!armed) return; if (film.on) film.stop(); let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $(QUEST ? 'vr' : 'in').focus({ preventScroll: true }); }; $('out').onclick = leave;
+const leave = () => { if (!armed) return; if (reel) reel.stop(); if (film.on) film.stop(); let_go(); endAlso(); fingers.clear(); two = null; panning = false; keysDown.clear(); armed = false; space.disarm(); $('bar').hidden = true; $('gate').hidden = false; $(QUEST ? 'vr' : 'in').focus({ preventScroll: true }); }; $('out').onclick = leave;
 $('in').onclick = enter; $('vr').onclick = $('vr2').onclick = goVR;
 document.addEventListener('visibilitychange', () => { if (!armed) return; if (!document.hidden) space.wake(); else if (QUEST && !inVR()) space.hush(); });   /* on a headset a page left behind makes no sound */
 
 size(); await document.fonts.ready;
 space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave: () => goOut(), patches, slide }); seat = makeSeat(THREE, scene, { z: space.wall.z + AWAY, min: space.wall.min, max: space.wall.max }); space.movers.push(...hands.map(h => h.c)); film = makeFilm({ THREE, camera, space, hands: () => inVR() ? hands.filter(h => h.on && h.src).map(h => ({ side: h.src.handedness, o: h.c })) : [], point: () => { if (Math.abs(ndc.x) > 1) return null; const q = what(ray); return q ? q.point : null; }, along: () => inVR() ? seat.x : E.x, tell: on => { seat.tape.paint(on); $('film').setAttribute('aria-pressed', on); $('film').textContent = tr(on ? 'Arrêter' : 'Filmer'); } }); film.version = VERSION; $('film').onclick = () => film.toggle(); space.wireLights(scene); home(); renderer.shadowMap.needsUpdate = true;
 $('in').disabled = false; if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); $('in').textContent = tr('Sur l’écran'); offer(); } }).catch(() => {});
-let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; glide(dt); if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); if (film) film.step(); renderer.render(scene, camera); });
+let last = 0; renderer.setAnimationLoop(ms => { if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; if (reel) reel.step(rig); else glide(dt); if (!reel) if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); if (film) film.step(); renderer.render(scene, camera); });
 globalThis.RACK = { get space() { return space; }, renderer, camera, rig, E, board, get seat() { return seat; }, version: VERSION };
 </script>
 </body>
