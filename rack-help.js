@@ -6,6 +6,7 @@
    at the end of a word are left out (IN 1, IN 2 … are IN), and # is a number
    alone. A way in that has the name of a fader needs no line of its own.
    --------------------------------------------------------------------------- */
+import { LIST } from './rack-two.js';
 const T = `
 vco=Fait un son brut, en quatre formes d’onde à la fois.|Makes a raw sound, in four waveforms at once.
 vcf=Un filtre passe-bas : il enlève l’aigu et peut chanter tout seul.|A low-pass filter: it takes away the highs and can sing by itself.
@@ -573,5 +574,7 @@ i:V=La hauteur d’une voix, par câble. V1 à V4 font un accord.|The pitch of o
 `;
 const D = new Map(T.trim().split('\n').map(l => { const i = l.indexOf('=', l[0] === '#' ? 1 : 0); return [l.slice(0, i), l.slice(i + 1).split('|')]; }));
 export const base = s => s.replace(/^÷ .*/, '÷').replace(/^V[1-4]$/, 'V').replace(/^(ATT|TC|ACC\.|MOD|DUR|VERS|OUT|IN|TRIG|NIV\.|DÉCAL\.|NOTE|TEMPS|HAUTEUR|VIT\.|CV|FIN|T|X)\s?\d+$/, '$1').replace(/^([AB])\d$/, '$1').replace(/^[\d.]+k?( ↓)?$/, '#$1').replace(/^(FRÉQ\.|RÉSO\.|TYPE|IN|OUT|CV|HAUT\.|TENUE|LFO|BIAS) [AB]$/, '$1').replace(/^[A-G]♯?$/, m => m);
+/* the two hundred bring their own */
+for (const q of LIST) D.set(q.id, [q.fr, q.en]);
 /* what one word on this module means: dir is '' for a fader, 'k:', 'i:' or 'o:' */
 export const about = (kind, word, dir = '', en = false) => { const n = en ? 1 : 0; if (word === undefined) return (D.get(kind) || ['', ''])[n]; const b = base(word), q = D.get(kind + '/' + dir + b) || (dir ? null : D.get(kind + '/' + b)) || D.get(dir + b) || (dir === 'i:' ? D.get('~cv') : dir ? null : D.get(b)); return q ? q[n] : ''; };

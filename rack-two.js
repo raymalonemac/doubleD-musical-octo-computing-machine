@@ -1,0 +1,54 @@
+/* ---------------------------------------------------------------------------
+   TWO HUNDRED MODULES FOR THE THREE OTHER WALLS (Dec 26, 2026). Each is one
+   line of more-a.js or more-b.js: its panel, its help and its sound are made
+   from that line. Names, faces and sounds are ours; the ideas are those that
+   modular synthesis has gathered in sixty years: folds and soft gates of the
+   west, ladders of the east, workshop tools, chaos, small creatures, a studio,
+   and ways to divide time.
+   They cost nothing until a cable is put in one.
+   --------------------------------------------------------------------------- */
+import { A } from './more-a.js';
+import { B } from './more-b.js';
+const LINES = (A + B).split('\n').filter(Boolean), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), FACE = { 'GRANDES ARMOIRES': 'black', 'PETITE FAUNE': 'white', STUDIO: 'graphite', 'PRÉCISION': 'silver' }, KNOBS = new Set(['GRANDES ARMOIRES', 'PETITE FAUNE']);
+const HUE = { blue: '#5fa8ff', orange: '#ff8a3d', green: '#46e08a', mustard: '#ffc23d', coral: '#ff5f6d', teal: '#35e0c8', cream: '#e6e9ee', grey: '#c08bff' };
+const parse = s => s ? s.split(',') : [];
+export const FAMILIES = [];   /* { name, ids } */
+export const LIST = []; { let fam = null; for (const l of LINES) { if (l[0] === '#') { FAMILIES.push(fam = { name: l.slice(1), ids: [] }); continue; } const [id, title, tone, ctl, ins, outs, keys, fr, en, fn] = l.split('¦'); fam.ids.push(id); LIST.push({ id, title, tone, fam: fam.name, fr, en, fn, ctl: parse(ctl).map(q => { const m = /^(.*):([\d.]+)([hlt])?(?:\/(\d+))?$/.exec(q); return { name: m[1], v: +m[2], u: m[3] || '', n: +m[4] || 0 }; }), ins: parse(ins), outs: parse(outs), keys: parse(keys).map(q => { const [n, v] = q.split(':'); return { name: n, how: v === 'h' ? 'hold' : v === 'd' ? 'do' : 'flip', v: v === '1' ? 1 : 0 }; }) }); } }
+
+/* what they are made of, for the sound's thread */
+export const TWO = `
+const hz = u => 16 * Math.pow(1000, u), lz = u => .02 * Math.pow(5000, u), tm = u => .001 * Math.pow(10000, u), V = x => Math.pow(2, x * 5), P1 = v => v < 0 ? 0 : v > 1 ? 1 : v, th = Math.tanh, nz = () => Math.random() * 2 - 1, sn = f => Math.sin(f * T2), tri = f => f < .25 ? f * 4 : f < .75 ? 2 - f * 4 : f * 4 - 4;
+const ph = (s, i, f) => { const d = f > 0 ? Math.min(.49, f / SR) : 0; let v = (s.p[i] || 0) + d; s.inc = d; s.wrap = v >= 1; if (v >= 1) v -= 1; s.p[i] = v; return v; };
+const lp = (s, i, x, f) => s._l[i] = (s._l[i] || 0) + (x - (s._l[i] || 0)) * (1 - Math.exp(-T2 * Math.min(.45, f / SR))), hp = (s, i, x, f) => x - (s._h[i] = (s._h[i] || 0) + (x - (s._h[i] || 0)) * (1 - Math.exp(-T2 * Math.min(.45, f / SR)))), dc = (s, i, x) => x - (s._d[i] = (s._d[i] || 0) + (x - (s._d[i] || 0)) * .0012);
+/* low, band and high at once, in s.L, s.B, s.H */
+const sv = (s, i, x, f, r) => { const g = Math.tan(3.14159 * Math.min(.45, Math.max(5, f) / SR)), k = 2 - 1.99 * r, a = 1 / (1 + g * (g + k)), z = s._s[i] || (s._s[i] = [0, 0]), v3 = x - z[1], v1 = a * z[0] + g * a * v3, v2 = z[1] + g * v1; z[0] = 2 * v1 - z[0]; z[1] = 2 * v2 - z[1]; if (z[0] > 40 || z[0] < -40) z[0] = z[1] = 0; s.L = v2; s.B = v1 * Math.sqrt(k); s.H = x - k * v1 - v2; };
+const la = (s, i, x, f, r) => lad4(s._a[i] || (s._a[i] = [0, 0, 0, 0]), x, Math.max(10, f), r, 4), up = (s, i, x) => { const w = s._u[i]; s._u[i] = x > .2 ? 1 : 0; return x > .2 && !w; };
+const lg = (s, i, x, a, d) => { const v = s._g[i] || 0; return s._g[i] = v + (x - v) * (1 - Math.exp(-1 / (Math.max(1e-5, x > v ? a : d) * SR))); }, sl = (s, i, x, a, d) => { const v = s._r[i] || 0, e = x - v; return s._r[i] = v + (e > 0 ? Math.min(e, 1 / (a * SR)) : Math.max(e, -1 / (d * SR))); };
+const ad = (s, i, t, a, d, loop) => { const e = s._e[i] || (s._e[i] = { v: 0, u: 0, w: 0, z: 1e9 }); if ((t > .2 && !e.w) || (loop && !e.u && e.v <= 0)) e.u = 1; e.w = t > .2; if (e.u) { e.v += 1 / (a * SR); if (e.v >= 1) { e.v = 1; e.u = 0; } } else if (e.v > 0) { e.v -= 1 / (d * SR); if (e.v <= 0) { e.v = 0; e.z = 0; } } e.z++; s.end[i] = e.z < SR * .01 ? 1 : 0; return e.v; }, bend = (v, c) => Math.pow(v, Math.pow(2, (c - .5) * 4));
+/* a length of tape: read, then written */
+const tape = (s, i) => s._b[i] || (s._b[i] = { b: new Float32Array(131072), w: 0 }), rd = (s, i, t) => { const q = tape(s, i), r = q.w - Math.max(1, Math.min(131000, t * SR)) + 131072, n = Math.floor(r), f = r - n, a = q.b[n & 131071]; return a + (q.b[(n + 1) & 131071] - a) * f; }, wr = (s, i, x) => { const q = tape(s, i); q.b[q.w] = x; q.w = (q.w + 1) & 131071; };
+const SCL = [null, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [0, 2, 3, 5, 7, 8, 10], [0, 2, 4, 5, 7, 9, 11], [0, 3, 5, 7, 10], [0, 2, 3, 5, 7, 9, 10]], qz = (v, u) => { const S = SCL[Math.round(u * 5)]; return S ? qn(v * 60, S) / 60 : v; }, dg = (n, u) => { const S = SCL[Math.round(u * 5)] || SCL[1]; return S[((n % S.length) + S.length) % S.length] + 12 * Math.floor(n / S.length); };
+const K2 = {
+${LIST.map(q => q.id + '(p, x, o, s, q, c, k) { ' + q.fn + ' }').join(',\n')}
+};
+reg('rack-two', class extends Part { constructor(o) { const q = o.processorOptions; super({ bpm: 120, ext: 0, run: 1, v: q.v, k: q.k, c: q.c }); this.fn = K2[q.kind]; this.ni = q.ni; this.no = q.no; this.ck = q.clk; this.rs = q.rst; this.nn = q.n; this.P = q.v.slice(); this.x = new Array(q.ni).fill(0); this.o = new Array(q.no).fill(0); this.K = q.k.slice(); this.tap = []; this.C = new Clk(); this.q = { hit: false, n: -1, on: 0, per: 6000, t: 1e9 }; this.s = { p: [], y: [], end: [], _l: [], _h: [], _d: [], _s: [], _a: [], _u: [], _g: [], _r: [], _e: [], _b: [] }; }
+  told(m) { if (m.tap !== undefined) this.tap[m.tap] = SR * .04; }
+  process(I, O) { const p = this.p, x = this.x, o = this.o, P = this.P, C = this.C, q = this.q, n = O[0][0].length, X = I.map(i => i[0] || null), Y = O.map(o => o[0]); C.block(p); for (let i = 0; i < n; i++) { if ((i & 15) === 0) for (let j = 0; j < P.length; j++) P[j] = this.nn[j] ? p.v[j] : P[j] + (p.v[j] - P[j]) * .06; for (let j = 0; j < this.ni; j++) x[j] = X[j] ? X[j][i] : 0; for (let j = 0; j < this.K.length; j++) { this.K[j] = p.k[j]; if (this.tap[j] > 0) { this.tap[j]--; this.K[j] = 1; } }
+      if (this.ck >= 0) { q.hit = C.go(p, x[this.ck], this.rs >= 0 ? x[this.rs] : 0, 1e9); q.n = C.n; q.t = C.t; q.per = C.per; q.on = C.out(p); }
+      this.fn(P, x, o, this.s, q, p.c, this.K); for (let j = 0; j < this.no; j++) { const v = +o[j]; Y[j][i] = v > 4 ? 4 : v < -4 ? -4 : v; } } return true; } });
+`;
+
+const lay = (n, w, most, pad = 10) => { const d = n > 1 ? Math.min(most, (w - pad * 2) / (n - 1)) : 0, x = (w - d * (n - 1)) / 2; return i => x + i * d; };
+export const makeTwo = X => { const M = {}, U = { h: v => { const f = 16 * Math.pow(1000, v); return f < 1000 ? Math.round(f) + ' Hz' : (f / 1000).toFixed(1) + ' kHz'; }, l: v => { const f = .02 * Math.pow(5000, v); return f < 1 ? (1 / f).toFixed(1) + ' s' : f.toFixed(1) + ' Hz'; }, t: v => { const t = .001 * Math.pow(10000, v); return t < 1 ? Math.round(t * 1000) + ' ms' : t.toFixed(1) + ' s'; } }, SC = ['LIBRE', 'CHROMATIQUE', 'MINEUR', 'MAJEUR', 'PENTA', 'DORIEN'];
+  for (const q of LIST) { const kn = KNOBS.has(q.fam), nk = q.keys.length, cols = nk > 8 ? Math.ceil(nk / 2) : Math.ceil(nk / 2), nc = q.ctl.length, two = kn && nc > 3, slots = (two ? Math.ceil(nc / 2) : nc) + cols, need = Math.max(20 + (slots - 1) * (kn ? 15.5 : 12), 20 + (Math.max(q.ins.length, q.outs.length) - 1) * 13.2, q.title.length * 3.0 + 13), hp = Math.max(6, Math.ceil(need / 5.08 / 2) * 2), w = hp * 5.08, sx = lay(slots, w, 19, 10), xi = lay(q.ins.length, w, 21), xo = lay(q.outs.length, w, 21), col = HUE[q.tone], J = (n, d, i) => n === 'CLOCK' ? 'clk' : n === 'RESET' ? 'rst' : d + i, r = 5.4, nCol = two ? Math.ceil(nc / 2) : nc;
+    M[q.id] = { hp, far: true, two: true, fam: q.fam, tone: FACE[q.fam] || q.tone, title: q.title, col, scr: [6, 11.6, w - 12, kn ? 15 : 19], kn: kn ? Object.fromEntries(q.ctl.map((c, i) => ['c' + i, r])) : undefined, knob: kn,
+      ctl: q.ctl.map((c, i) => kn ? ['c' + i, sx(two ? i % nCol : i), two ? 39.5 + Math.floor(i / nCol) * 24 : 52, 26, c.name, c.v, c.n || undefined] : ['c' + i, sx(i), 53, 36, c.name, c.v, c.n || undefined]),
+      keys: q.keys.map((k, i) => ['k' + i, sx(nCol + (nk > 8 ? i % cols : i >> 1)), nk === 1 ? 53 : nk > 8 ? 43 + Math.floor(i / cols) * 21 : 43 + (i % 2) * 21, 4.2, k.name, k.how, k.v, col]), jacks: [...q.ins.map((n, i) => [J(n, 'i', i), 'in', xi(i), 95.5, n]), ...q.outs.map((n, i) => ['o' + i, 'out', xo(i), 117, n])],
+      say(id, k) { const c = q.ctl[+id.slice(1)], v = k[id]; return !c ? '' : c.u ? U[c.u](v) : c.name === 'GAMME' ? SC[Math.round(v * 5)] : c.n === 24 || c.n === 48 ? (s => (s > 0 ? '+' : '') + s)(Math.round(v * c.n) - c.n / 2) : c.n ? String(Math.round(v * c.n) + (c.name === 'OCTAVE' || /^OCTAVE/.test(c.name) ? -2 : /TONIQUE/.test(c.name) ? 0 : 1)) : /TEMPO/.test(c.name) ? Math.round(40 * Math.pow(6, v)) + ' BPM' : Math.round(v * 100) + ' %'; },
+      act(id, m) { if (m.node) m.node.tell({ tap: +id.slice(1) }); },
+      make(ac, k) { const ins = q.ins.map((n, i) => J(n, 'i', i)), outs = q.outs.map((_, i) => 'o' + i), v = k => q.ctl.map((_, i) => k['c' + i]), ks = k => q.keys.map((_, i) => k['k' + i] ? 1 : 0), on = ins.map(() => 0), n = X.part(ac, 'rack-two', ins, outs, { processorOptions: { kind: q.id, v: v(k), k: ks(k), c: on.slice(), ni: ins.length, no: outs.length, clk: ins.indexOf('clk'), rst: ins.indexOf('rst'), n: q.ctl.map(c => c.n) } }); n.set = k => n.tell({ v: v(k), k: ks(k) }); n.wired = (j, w) => { const i = ins.indexOf(j); if (i >= 0) { on[i] = w ? 1 : 0; n.tell({ c: on.slice() }); } if (j === 'clk') n.tell({ ext: w ? 1 : 0 }); }; if (ins.includes('clk')) n.follow = b => n.tell({ bpm: b }); const slow = /green|coral|mustard|grey/.test(q.tone); n.eyes = outs.slice(0, 8).map(j => { const e = X.eyeOf(ac, slow ? 32 : 1024); n.out[j].connect(e); return e; }); n.eye = n.eyes[0]; return n; },
+      draw(g, W, H, m) { if (/green|coral|mustard|grey/.test(q.tone)) return X.roll(g, W, H, m); X.clear(g, W, H, 10); X.scope(g, m.node.eye, 0, 0, W, H, col, 1.1); } }; }
+  return M; };
+
+/* each family has two cases: the widest first, each in the first row where it fits */
+export const casesOf = M => { const out = [], names = [], lost = [], wide = L => L.reduce((a, id) => a + M[id].hp, 0); for (const f of FAMILIES) { const R = Array.from({ length: 6 }, () => ({ n: 60, L: [] })), left = []; for (const id of f.ids.slice().sort((a, b) => M[b].hp - M[a].hp)) { const r = R.filter(r => r.n >= M[id].hp).sort((a, b) => b.n - a.n)[0]; if (!r) { left.push(id); continue; } r.L.push(id); r.n -= M[id].hp; } lost.push(...left); for (const i of [0, 3]) { out.push([0, 1, 2].map(j => R[i + j].L)); names.push(f.name); } } for (const id of lost) { const r = out.flat().find(L => wide(L) + M[id].hp <= 60); if (r) r.push(id); } return { cases: out, names }; };

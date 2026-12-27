@@ -835,5 +835,1021 @@
   "ru": "НОТЫ",
   "pl": "NUTY",
   "tr": "NOTALAR"
+ },
+ "INDICE": {
+  "en": "INDEX",
+  "es": "ÍNDICE"
+ },
+ "OUVERTURE": {
+  "en": "OPENING",
+  "es": "APERTURA"
+ },
+ "OUVERTURE #": {
+  "en": "OPENING #",
+  "es": "APERTURA #"
+ },
+ "NIV. #": {
+  "en": "LEV. #",
+  "es": "NIV. #"
+ },
+ "NIV. A": {
+  "en": "LEV. A",
+  "es": "NIV. A"
+ },
+ "NIV. B": {
+  "en": "LEV. B",
+  "es": "NIV. B"
+ },
+ "CV INDICE": {
+  "en": "INDEX CV",
+  "es": "CV ÍNDICE"
+ },
+ "PROBABILITÉ": {
+  "en": "PROBABILITY",
+  "es": "PROBABILIDAD"
+ },
+ "CV VITESSE": {
+  "en": "SPEED CV",
+  "es": "CV VELOCIDAD"
+ },
+ "DOUX": {
+  "en": "SMOOTH",
+  "es": "SUAVE"
+ },
+ "MARCHES": {
+  "en": "STEPS",
+  "es": "ESCALONES"
+ },
+ "CHANCE": {
+  "en": "CHANCE",
+  "es": "AZAR"
+ },
+ "CHANCE #": {
+  "en": "CHANCE #",
+  "es": "AZAR #"
+ },
+ "CV TEMPS": {
+  "en": "TIME CV",
+  "es": "CV TIEMPO"
+ },
+ "INVERSE": {
+  "en": "INVERTED",
+  "es": "INVERSO"
+ },
+ "LE PLUS HAUT": {
+  "en": "HIGHEST",
+  "es": "EL MÁS ALTO"
+ },
+ "ÉTAGES": {
+  "en": "STAGES",
+  "es": "ETAPAS"
+ },
+ "DURETÉ": {
+  "en": "HARDNESS",
+  "es": "DUREZA"
+ },
+ "ASYMÉTRIE": {
+  "en": "ASYMMETRY",
+  "es": "ASIMETRÍA"
+ },
+ "PAIRS": {
+  "en": "EVEN",
+  "es": "PARES"
+ },
+ "IMPAIRS": {
+  "en": "ODD",
+  "es": "IMPARES"
+ },
+ "PAIRES": {
+  "en": "EVEN",
+  "es": "PARES"
+ },
+ "IMPAIRES": {
+  "en": "ODD",
+  "es": "IMPARES"
+ },
+ "PORTEUSE": {
+  "en": "CARRIER",
+  "es": "PORTADORA"
+ },
+ "MODULANT": {
+  "en": "MODULATOR",
+  "es": "MODULADORA"
+ },
+ "IN AMPLI": {
+  "en": "IN BOOSTED",
+  "es": "ENTRADA AMP."
+ },
+ "NORD": {
+  "en": "NORTH",
+  "es": "NORTE"
+ },
+ "EST": {
+  "en": "EAST",
+  "es": "ESTE"
+ },
+ "SUD": {
+  "en": "SOUTH",
+  "es": "SUR"
+ },
+ "OUEST": {
+  "en": "WEST",
+  "es": "OESTE"
+ },
+ "CHUTE": {
+  "en": "FALL",
+  "es": "CAÍDA"
+ },
+ "PÉRIODE": {
+  "en": "PERIOD",
+  "es": "PERIODO"
+ },
+ "TREMBLE": {
+  "en": "JITTER",
+  "es": "TEMBLOR"
+ },
+ "ARRÊT": {
+  "en": "STOP",
+  "es": "PARADA"
+ },
+ "DEMI": {
+  "en": "HALF",
+  "es": "MITAD"
+ },
+ "PAS A": {
+  "en": "NOT A",
+  "es": "NO A"
+ },
+ "ET": {
+  "en": "AND",
+  "es": "Y"
+ },
+ "OU": {
+  "en": "OR",
+  "es": "O"
+ },
+ "NI": {
+  "en": "NEITHER",
+  "es": "NINGUNO"
+ },
+ "MOITIÉ +": {
+  "en": "HALF +",
+  "es": "MITAD +"
+ },
+ "MOITIÉ −": {
+  "en": "HALF −",
+  "es": "MITAD −"
+ },
+ "VALEUR": {
+  "en": "SIZE",
+  "es": "VALOR"
+ },
+ "RANG": {
+  "en": "ORDER",
+  "es": "ORDEN"
+ },
+ "TROUS": {
+  "en": "GAPS",
+  "es": "HUECOS"
+ },
+ "FENÊTRE": {
+  "en": "WINDOW",
+  "es": "VENTANA"
+ },
+ "CV FORMANT": {
+  "en": "FORMANT CV",
+  "es": "CV FORMANTE"
+ },
+ "BRUT": {
+  "en": "RAW",
+  "es": "BRUTO"
+ },
+ "GEL": {
+  "en": "FREEZE",
+  "es": "CONGELAR"
+ },
+ "GELÉ": {
+  "en": "FROZEN",
+  "es": "CONGELADO"
+ },
+ "CREUX": {
+  "en": "NOTCH",
+  "es": "HUECO"
+ },
+ "TEMPS #": {
+  "en": "TIME #",
+  "es": "TIEMPO #"
+ },
+ "CV NIVEAU": {
+  "en": "LEVEL CV",
+  "es": "CV NIVEL"
+ },
+ "TRIANGLE": {
+  "en": "TRIANGLE",
+  "es": "TRIÁNGULO"
+ },
+ "SINUS": {
+  "en": "SINE",
+  "es": "SENO"
+ },
+ "DIVISE A": {
+  "en": "DIVIDE A",
+  "es": "DIVIDE A"
+ },
+ "DIVISE B": {
+  "en": "DIVIDE B",
+  "es": "DIVIDE B"
+ },
+ "PROPRE": {
+  "en": "CLEAN",
+  "es": "LIMPIO"
+ },
+ "PROFONDEUR": {
+  "en": "DEPTH",
+  "es": "PROFUNDIDAD"
+ },
+ "RETARD #": {
+  "en": "DELAY #",
+  "es": "RETARDO #"
+ },
+ "RETARD": {
+  "en": "DELAY",
+  "es": "RETARDO"
+ },
+ "VENT": {
+  "en": "WIND",
+  "es": "VIENTO"
+ },
+ "BLANC": {
+  "en": "WHITE",
+  "es": "BLANCO"
+ },
+ "BRUN": {
+  "en": "BROWN",
+  "es": "MARRÓN"
+ },
+ "APPUYER": {
+  "en": "PRESS",
+  "es": "PULSAR"
+ },
+ "DÉBUT": {
+  "en": "START",
+  "es": "INICIO"
+ },
+ "FIN #": {
+  "en": "END #",
+  "es": "FIN #"
+ },
+ "SECOUER": {
+  "en": "SHAKE",
+  "es": "SACUDIR"
+ },
+ "CV FILTRE": {
+  "en": "FILTER CV",
+  "es": "CV FILTRO"
+ },
+ "LIBRE": {
+  "en": "FREE",
+  "es": "LIBRE"
+ },
+ "BOUGE": {
+  "en": "MOVING",
+  "es": "SE MUEVE"
+ },
+ "CROCHE": {
+  "en": "EIGHTH",
+  "es": "CORCHEA"
+ },
+ "NOIRE": {
+  "en": "QUARTER",
+  "es": "NEGRA"
+ },
+ "RELANCER": {
+  "en": "ROLL AGAIN",
+  "es": "RELANZAR"
+ },
+ "PARENTÉ": {
+  "en": "KINSHIP",
+  "es": "PARENTESCO"
+ },
+ "A LISSÉ": {
+  "en": "A SMOOTH",
+  "es": "A SUAVE"
+ },
+ "B LISSÉ": {
+  "en": "B SMOOTH",
+  "es": "B SUAVE"
+ },
+ "REMISE": {
+  "en": "RESET",
+  "es": "REINICIO"
+ },
+ "CLAQUE": {
+  "en": "SNAP",
+  "es": "CHASQUIDO"
+ },
+ "PEAU": {
+  "en": "SKIN",
+  "es": "PIEL"
+ },
+ "MÉTAL": {
+  "en": "METAL",
+  "es": "METAL"
+ },
+ "GRAVE": {
+  "en": "LOW",
+  "es": "GRAVE"
+ },
+ "MÉDIUM": {
+  "en": "MID",
+  "es": "MEDIO"
+ },
+ "AIGU": {
+  "en": "HIGH",
+  "es": "AGUDO"
+ },
+ "ÉCLAT": {
+  "en": "SHINE",
+  "es": "BRILLO"
+ },
+ "COLLE": {
+  "en": "GLUE",
+  "es": "PEGAMENTO"
+ },
+ "FONDU": {
+  "en": "FADE",
+  "es": "FUNDIDO"
+ },
+ "DEMI-TONS": {
+  "en": "SEMITONES",
+  "es": "SEMITONOS"
+ },
+ "PLUS UN": {
+  "en": "PLUS ONE",
+  "es": "MÁS UNO"
+ },
+ "QUINTE": {
+  "en": "FIFTH",
+  "es": "QUINTA"
+ },
+ "USURE": {
+  "en": "WEAR",
+  "es": "DESGASTE"
+ },
+ "ÉCHO SEUL": {
+  "en": "ECHO ONLY",
+  "es": "SOLO ECO"
+ },
+ "BIAIS": {
+  "en": "BIAS",
+  "es": "SESGO"
+ },
+ "ÉPAISSEUR": {
+  "en": "THICKNESS",
+  "es": "GROSOR"
+ },
+ "MOUVEMENT": {
+  "en": "MOVEMENT",
+  "es": "MOVIMIENTO"
+ },
+ "TRANSPOSE": {
+  "en": "TRANSPOSE",
+  "es": "TRANSPONE"
+ },
+ "CHANGE": {
+  "en": "CHANGED",
+  "es": "CAMBIO"
+ },
+ "DEGRÉ #": {
+  "en": "DEGREE #",
+  "es": "GRADO #"
+ },
+ "TOUS": {
+  "en": "ALL",
+  "es": "TODOS"
+ },
+ "PANORAMIQUE": {
+  "en": "PAN",
+  "es": "PANORAMA"
+ },
+ "CV PAN": {
+  "en": "PAN CV",
+  "es": "CV PAN"
+ },
+ "CV FORME": {
+  "en": "SHAPE CV",
+  "es": "CV FORMA"
+ },
+ "MAÎTRE": {
+  "en": "MASTER",
+  "es": "MAESTRO"
+ },
+ "DOUCEUR": {
+  "en": "SOFTNESS",
+  "es": "SUAVIDAD"
+ },
+ "RAPPORT": {
+  "en": "RATIO",
+  "es": "RELACIÓN"
+ },
+ "RAPPORT #": {
+  "en": "RATIO #",
+  "es": "RELACIÓN #"
+ },
+ "LIÉS": {
+  "en": "LINKED",
+  "es": "LIGADOS"
+ },
+ "PRIS #": {
+  "en": "HELD #",
+  "es": "TOMADO #"
+ },
+ "SUIVI #": {
+  "en": "TRACKED #",
+  "es": "SEGUIDO #"
+ },
+ "PAR": {
+  "en": "BY",
+  "es": "POR"
+ },
+ "PILE #": {
+  "en": "HEADS #",
+  "es": "CARA #"
+ },
+ "FACE #": {
+  "en": "TAILS #",
+  "es": "CRUZ #"
+ },
+ "ÉLAN": {
+  "en": "MOMENTUM",
+  "es": "IMPULSO"
+ },
+ "VÉLOCITÉ": {
+  "en": "VELOCITY",
+  "es": "VELOCIDAD"
+ },
+ "VOIES": {
+  "en": "WAYS",
+  "es": "VÍAS"
+ },
+ "TENSION": {
+  "en": "TENSION",
+  "es": "TENSIÓN"
+ },
+ "MILIEU": {
+  "en": "MIDDLE",
+  "es": "CENTRO"
+ },
+ "BORDS": {
+  "en": "SIDES",
+  "es": "BORDES"
+ },
+ "ENREG": {
+  "en": "REC",
+  "es": "GRABAR"
+ },
+ "RÉPÈTE": {
+  "en": "REPEAT",
+  "es": "REPITE"
+ },
+ "À L’ENVERS": {
+  "en": "BACKWARDS",
+  "es": "AL REVÉS"
+ },
+ "PARTIELS": {
+  "en": "PARTIALS",
+  "es": "PARCIALES"
+ },
+ "ÉTIREMENT": {
+  "en": "STRETCH",
+  "es": "ESTIRAR"
+ },
+ "PEIGNE": {
+  "en": "COMB",
+  "es": "PEINE"
+ },
+ "CV PENTE": {
+  "en": "SLOPE CV",
+  "es": "CV PENDIENTE"
+ },
+ "RETOUR": {
+  "en": "RETURN",
+  "es": "RETORNO"
+ },
+ "PASSAGE": {
+  "en": "CROSSING",
+  "es": "PASO"
+ },
+ "DÉSORDRE": {
+  "en": "DISORDER",
+  "es": "DESORDEN"
+ },
+ "CROISSANCE": {
+  "en": "GROWTH",
+  "es": "CRECIMIENTO"
+ },
+ "POUSSÉE": {
+  "en": "PUSH",
+  "es": "EMPUJE"
+ },
+ "FROTTEMENT": {
+  "en": "FRICTION",
+  "es": "FRICCIÓN"
+ },
+ "CÔTÉ": {
+  "en": "SIDE",
+  "es": "LADO"
+ },
+ "FRACTURE": {
+  "en": "FRACTURE",
+  "es": "FRACTURA"
+ },
+ "GRAIN": {
+  "en": "GRAIN",
+  "es": "GRANO"
+ },
+ "HAUTEUR A": {
+  "en": "PITCH A",
+  "es": "ALTURA A"
+ },
+ "HAUTEUR B": {
+  "en": "PITCH B",
+  "es": "ALTURA B"
+ },
+ "OU EXCLUSIF": {
+  "en": "EXCLUSIVE OR",
+  "es": "O EXCLUSIVO"
+ },
+ "SOMBRE": {
+  "en": "DARK",
+  "es": "OSCURO"
+ },
+ "CV TAILLE": {
+  "en": "SIZE CV",
+  "es": "CV TAMAÑO"
+ },
+ "CHANT": {
+  "en": "SONG",
+  "es": "CANTO"
+ },
+ "IMPULSIONS": {
+  "en": "PULSES",
+  "es": "IMPULSOS"
+ },
+ "PORTES": {
+  "en": "GATES",
+  "es": "PUERTAS"
+ },
+ "GRAINS": {
+  "en": "GRAINS",
+  "es": "GRANOS"
+ },
+ "ACIER": {
+  "en": "STEEL",
+  "es": "ACERO"
+ },
+ "SALETÉ": {
+  "en": "DIRT",
+  "es": "SUCIEDAD"
+ },
+ "REMETTRE": {
+  "en": "RESTART",
+  "es": "REINICIAR"
+ },
+ "BOITE": {
+  "en": "LIMP",
+  "es": "COJERA"
+ },
+ "OUBLI": {
+  "en": "FORGET",
+  "es": "OLVIDO"
+ },
+ "QUATRE": {
+  "en": "FOUR",
+  "es": "CUATRO"
+ },
+ "OUBLIÉS": {
+  "en": "FORGOTTEN",
+  "es": "OLVIDADOS"
+ },
+ "TOURS": {
+  "en": "TURNS",
+  "es": "VUELTAS"
+ },
+ "VITESSE A": {
+  "en": "SPEED A",
+  "es": "VELOCIDAD A"
+ },
+ "VITESSE B": {
+  "en": "SPEED B",
+  "es": "VELOCIDAD B"
+ },
+ "ENVERGURE": {
+  "en": "WINGSPAN",
+  "es": "ENVERGADURA"
+ },
+ "AILE G": {
+  "en": "LEFT WING",
+  "es": "ALA IZQ."
+ },
+ "AILE D": {
+  "en": "RIGHT WING",
+  "es": "ALA DER."
+ },
+ "SOUPLESSE": {
+  "en": "SUPPLENESS",
+  "es": "FLEXIBILIDAD"
+ },
+ "VIVACITÉ": {
+  "en": "LIVELINESS",
+  "es": "VIVEZA"
+ },
+ "GESTE": {
+  "en": "GESTURE",
+  "es": "GESTO"
+ },
+ "PLANÉ": {
+  "en": "GLIDE",
+  "es": "PLANEO"
+ },
+ "RONDE": {
+  "en": "ROUND",
+  "es": "RONDA"
+ },
+ "LENTEUR": {
+  "en": "SLOWNESS",
+  "es": "LENTITUD"
+ },
+ "PIQÛRE": {
+  "en": "STING",
+  "es": "PICADURA"
+ },
+ "CV PIQÛRE": {
+  "en": "STING CV",
+  "es": "CV PICADURA"
+ },
+ "FIL": {
+  "en": "THREAD",
+  "es": "HILO"
+ },
+ "SOLEIL": {
+  "en": "SUN",
+  "es": "SOL"
+ },
+ "GORGE": {
+  "en": "THROAT",
+  "es": "GARGANTA"
+ },
+ "HUMEUR": {
+  "en": "MOOD",
+  "es": "HUMOR"
+ },
+ "VOYAGE": {
+  "en": "JOURNEY",
+  "es": "VIAJE"
+ },
+ "APPEL": {
+  "en": "CALL",
+  "es": "LLAMADA"
+ },
+ "ACCÉLÈRE": {
+  "en": "SPEEDS UP",
+  "es": "ACELERA"
+ },
+ "FINI": {
+  "en": "DONE",
+  "es": "FIN"
+ },
+ "ENTENTE": {
+  "en": "AGREE",
+  "es": "ACUERDO"
+ },
+ "LUEUR": {
+  "en": "GLOW",
+  "es": "RESPLANDOR"
+ },
+ "CV PEAU": {
+  "en": "SKIN CV",
+  "es": "CV PIEL"
+ },
+ "TOILE": {
+  "en": "WEB",
+  "es": "TELARAÑA"
+ },
+ "RETISSER": {
+  "en": "WEAVE AGAIN",
+  "es": "TEJER"
+ },
+ "ONDULE": {
+  "en": "RIPPLE",
+  "es": "ONDULA"
+ },
+ "OREILLE": {
+  "en": "EAR",
+  "es": "OÍDO"
+ },
+ "SILENCE": {
+  "en": "SILENCE",
+  "es": "SILENCIO"
+ },
+ "CURIOSITÉ": {
+  "en": "CURIOSITY",
+  "es": "CURIOSIDAD"
+ },
+ "SIESTE": {
+  "en": "NAP",
+  "es": "SIESTA"
+ },
+ "SAUT": {
+  "en": "LEAP",
+  "es": "SALTO"
+ },
+ "DÉRANGER": {
+  "en": "DISTURB",
+  "es": "MOLESTAR"
+ },
+ "BONDIT": {
+  "en": "LEAPS",
+  "es": "SALTA"
+ },
+ "GROGNE": {
+  "en": "GROWL",
+  "es": "GRUÑE"
+ },
+ "FOURRURE": {
+  "en": "FUR",
+  "es": "PELAJE"
+ },
+ "MUE": {
+  "en": "MOLT",
+  "es": "MUDA"
+ },
+ "TÊTE": {
+  "en": "HEAD",
+  "es": "CABEZA"
+ },
+ "CORPS": {
+  "en": "BODY",
+  "es": "CUERPO"
+ },
+ "QUEUE": {
+  "en": "TAIL",
+  "es": "COLA"
+ },
+ "PLONGEON": {
+  "en": "DIVE",
+  "es": "ZAMBULLIDA"
+ },
+ "REMONTÉE": {
+  "en": "CLIMB BACK",
+  "es": "SUBIDA"
+ },
+ "CLÉ": {
+  "en": "KEY",
+  "es": "CLAVE"
+ },
+ "PLONGÉE": {
+  "en": "DIVE",
+  "es": "INMERSIÓN"
+ },
+ "HURLEMENT": {
+  "en": "HOWL",
+  "es": "AULLIDO"
+ },
+ "LUNE": {
+  "en": "MOON",
+  "es": "LUNA"
+ },
+ "HURLER": {
+  "en": "HOWL",
+  "es": "AULLAR"
+ },
+ "RÈGLE": {
+  "en": "RULE",
+  "es": "REGLA"
+ },
+ "NOURRITURE": {
+  "en": "FOOD",
+  "es": "COMIDA"
+ },
+ "FOULE": {
+  "en": "CROWD",
+  "es": "MULTITUD"
+ },
+ "DISTANCE": {
+  "en": "DISTANCE",
+  "es": "DISTANCIA"
+ },
+ "RAPIDE": {
+  "en": "FAST",
+  "es": "RÁPIDO"
+ },
+ "VITE": {
+  "en": "FAST",
+  "es": "RÁPIDO"
+ },
+ "DIFFUSION": {
+  "en": "DIFFUSION",
+  "es": "DIFUSIÓN"
+ },
+ "LAINE": {
+  "en": "WOOL",
+  "es": "LANA"
+ },
+ "RÉDUIT": {
+  "en": "REDUCED",
+  "es": "REDUCIDO"
+ },
+ "ATTENTE": {
+  "en": "WAIT",
+  "es": "ESPERA"
+ },
+ "FRÉQ. #": {
+  "en": "FREQ. #",
+  "es": "FREC. #"
+ },
+ "PIVOT": {
+  "en": "PIVOT",
+  "es": "PIVOTE"
+ },
+ "GRAVES AU CENTRE": {
+  "en": "LOWS IN CENTRE",
+  "es": "GRAVES AL CENTRO"
+ },
+ "SENSIBILITÉ": {
+  "en": "SENSITIVITY",
+  "es": "SENSIBILIDAD"
+ },
+ "NETTETÉ": {
+  "en": "CLARITY",
+  "es": "NITIDEZ"
+ },
+ "SIFFLANTES": {
+  "en": "SIBILANCE",
+  "es": "SIBILANTES"
+ },
+ "SYNTHÉ": {
+  "en": "SYNTH",
+  "es": "SINTE"
+ },
+ "DÉRIVE": {
+  "en": "DRIFT",
+  "es": "DERIVA"
+ },
+ "PREMIER": {
+  "en": "FIRST",
+  "es": "PRIMERO"
+ },
+ "VIDES": {
+  "en": "RESTS",
+  "es": "VACÍOS"
+ },
+ "NOUVELLE": {
+  "en": "NEW",
+  "es": "NUEVA"
+ },
+ "TOURNE": {
+  "en": "ROTATE",
+  "es": "GIRA"
+ },
+ "ACCENTS": {
+  "en": "ACCENTS",
+  "es": "ACENTOS"
+ },
+ "SUR": {
+  "en": "AGAINST",
+  "es": "CONTRA"
+ },
+ "HUMAIN": {
+  "en": "HUMAN",
+  "es": "HUMANO"
+ },
+ "DIRECT": {
+  "en": "DIRECT",
+  "es": "DIRECTO"
+ },
+ "TOUS LES": {
+  "en": "EVERY",
+  "es": "CADA"
+ },
+ "PASSE": {
+  "en": "PASSED",
+  "es": "PASA"
+ },
+ "SAUTE": {
+  "en": "SKIPPED",
+  "es": "SALTA"
+ },
+ "OCTAVES": {
+  "en": "OCTAVES",
+  "es": "OCTAVAS"
+ },
+ "MONTE": {
+  "en": "CLIMBS",
+  "es": "SUBE"
+ },
+ "SOMMET": {
+  "en": "TOP",
+  "es": "CIMA"
+ },
+ "CHAQUE": {
+  "en": "EACH",
+  "es": "CADA"
+ },
+ "FONDAMENTALE": {
+  "en": "ROOT",
+  "es": "FUNDAMENTAL"
+ },
+ "POUSSE": {
+  "en": "PUSH",
+  "es": "EMPUJA"
+ },
+ "COMBIEN": {
+  "en": "HOW MANY",
+  "es": "CUÁNTOS"
+ },
+ "RESTE": {
+  "en": "LEFT",
+  "es": "RESTO"
+ },
+ "CLAIRE": {
+  "en": "SNARE",
+  "es": "CAJA"
+ },
+ "CHARLEY": {
+  "en": "HI-HAT",
+  "es": "CHARLES"
+ },
+ "SURPRISE": {
+  "en": "SURPRISE",
+  "es": "SORPRESA"
+ },
+ "RENCONTRE": {
+  "en": "MEET",
+  "es": "ENCUENTRO"
+ },
+ "ATTEND": {
+  "en": "WAITING",
+  "es": "ESPERA"
+ },
+ "FUITE": {
+  "en": "LEAK",
+  "es": "FUGA"
+ },
+ "MINUTES": {
+  "en": "MINUTES",
+  "es": "MINUTOS"
+ },
+ "RETOURNER": {
+  "en": "TURN OVER",
+  "es": "DAR VUELTA"
+ },
+ "OUVRE": {
+  "en": "OPENS",
+  "es": "ABRE"
+ },
+ "FERME": {
+  "en": "CLOSES",
+  "es": "CIERRA"
+ },
+ "MESURES": {
+  "en": "BARS",
+  "es": "COMPASES"
+ },
+ "CÔTE OUEST": {
+  "en": "WEST COAST",
+  "es": "COSTA OESTE"
+ },
+ "GRANDES ARMOIRES": {
+  "en": "BIG CABINETS",
+  "es": "GRANDES ARMARIOS"
+ },
+ "ATELIER": {
+  "en": "WORKSHOP",
+  "es": "TALLER"
+ },
+ "PRÉCISION": {
+  "en": "PRECISION",
+  "es": "PRECISIÓN"
+ },
+ "ORAGES": {
+  "en": "STORMS",
+  "es": "TORMENTAS"
+ },
+ "PETITE FAUNE": {
+  "en": "SMALL CREATURES",
+  "es": "PEQUEÑA FAUNA"
+ },
+ "STUDIO": {
+  "en": "STUDIO",
+  "es": "ESTUDIO"
+ },
+ "LE TEMPS": {
+  "en": "TIME",
+  "es": "EL TIEMPO"
+ },
+ "TEMPS": {
+  "en": "TIME",
+  "es": "TIEMPO"
  }
 }

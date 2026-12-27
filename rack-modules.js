@@ -14,6 +14,7 @@
    --------------------------------------------------------------------------- */
 import { GEN } from './beat-styles.js';
 import { makeKeys } from './rack-keys.js';
+import { makeTwo, casesOf } from './rack-two.js';
 import { SCALES, ROOTS, makeSeed, resolve } from './bass-pattern.js';
 const P = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), SANS = '"Avenir Next", "Helvetica Neue", Arial, sans-serif';
 export const pct = v => Math.round(v * 100) + ' %', NOTE = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], noteOf = n => NOTE[((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1);
@@ -456,8 +457,8 @@ export const ARC = [
   [['bandes', 'tambours', 'compare'], ['registre', 'deuxpics', 'echelle', 'pluie'], ['replieur', 'planxy', 'nuages', 'essaim']],
   [[], [], []],   /* an empty case, so that there is always room to move things about */
   /* the three other walls: four cases on the right, eight behind, four on the left */
-  ...Array.from({ length: 16 }, () => [[], [], []]),
 ];
+Object.assign(MODULES, makeTwo({ part, eyeOf, clear, scope, roll })); const TWOS = casesOf(MODULES); ARC.push(...TWOS.cases); export const NAMES = TWOS.names;
 export const DEMO = [['seq', 'cv', 'vco', 'voct'], ['seq', 'gate', 'env', 'gate'], ['vco', 'saw', 'vcf', 'in'], ['vcf', 'out', 'vca', 'in'], ['env', 'out', 'vca', 'cvin'], ['env', 'out', 'vcf', 'cvin'], ['vca', 'out', 'scope', 'i0'], ['scope', 'o0', 'mix', 'i0'], ['seq', 'clko', 'mix', 'clk'], ['mix', 'l', 'out', 'l'], ['mix', 'r', 'out', 'r']];
 /* everything together, in step: the sequencer leads. The last six cables are left out on a phone and a Quest 2 */
 export const JAM = [...DEMO, ['seq', 'clko', 'bass', 'clk'], ['seq', 'rsto', 'bass', 'rst'], ['seq', 'clko', 'beat', 'clk'], ['seq', 'rsto', 'beat', 'rst'], ['bass', 'out', 'scope', 'i1'], ['scope', 'o1', 'mix', 'i1'], ['beat', 'mix', 'mix', 'i2'], ['seq', 'clko', 'billes', 'clk'], ['seq', 'rsto', 'billes', 'rst'], ['billes', 't1', 'shimmers', 'strum'], ['billes', 'x1', 'shimmers', 'voct'], ['shimmers', 'odd', 'mix', 'i3']];
