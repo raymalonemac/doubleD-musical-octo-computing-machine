@@ -539,6 +539,7 @@ scene/k:ON=Allume cette lumière.|Turns this light on.
 scene/k:COULEUR=Change la couleur. La première tourne toute seule.|Changes the colour. The first one turns by itself.
 scene/k:FIGURE=Change la façon de bouger.|Changes the way it moves.
 scene/k:WORK LIGHTS=Les lampes de la pièce, allumées ou éteintes.|The lamps of the room, on or off.
+scene/k:TA SALLE=Une salle pour toi seul, avec ton patch à toi. Rappuie pour revenir avec les autres.|A room of your own, with your own patch. Press again to go back to the others.
 scene/k:TOUJOURS=Les lumières bougent même sans musique.|The lights move even without music.
 scene/k:HASARD=Un tout nouveau spectacle.|A whole new show.
 scene/k:ÉTEINDRE=Éteint toutes les couleurs.|Turns every colour off.
