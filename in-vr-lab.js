@@ -1,0 +1,25 @@
+/* ---------------------------------------------------------------------------
+   THE RACK, INSIDE VR LAB. The back room of the pub loads this file from this
+   site, so what is published here is what is played there: there is no copy.
+   VR Lab brings its picture, its hands, its one audio context, its languages
+   (lang.js) and its mute key (room-radio.js) — see its import map.
+   Names VR Lab counts on: mountInLab(ctx), and in what it returns: group,
+   console, update, arm, allOff, wall, holds, patchNow, patchSet, seat, stick,
+   alsoGrab / alsoAim / alsoEnd. Do not rename them.
+   --------------------------------------------------------------------------- */
+import { mount } from './rack-vr.js';
+import { makeSeat, AWAY } from './seat.js';
+export { VERSION } from './version.js';
+
+/* ctx: VR Lab's usual, and hands: [{ ctl, ray }], ac: () => its audio context */
+export function mountInLab(ctx) {
+  const { THREE, camera, renderer } = ctx, rig = camera.parent, s = mount(ctx), inVR = () => renderer.xr.isPresenting, begin = s.arm, seat = makeSeat(THREE, s.group, { z: s.wall.z + AWAY, min: s.wall.min, max: s.wall.max });
+  s.group.visible = false; s.wireLights(s.group);
+  const plate = seat.exit, hit = plate.raycast; plate.userData = { hover: 0, onSelect: ctx.leave }; plate.raycast = (...a) => { if (inVR() && open) hit.apply(plate, a); }; s.console.push(plate);
+  let open = false, was = false, push = 0, near = 0; const M = new THREE.Matrix4(), hands = ctx.hands || [], step = s.update, moving = new Set();
+  const point = h => { const c = h.ctl; if (!c) return; if (!moving.has(c)) { moving.add(c); s.movers.push(c); } M.extractRotation(c.matrixWorld); h.ray.roll = -Math.asin(Math.max(-1, Math.min(1, M.elements[1]))); h.ray.reach = -c.position.z; };
+  Object.assign(s, { seat, seats: [], ownDoor: true,
+    stick(sx, sy, again, side) { if (Math.abs(sx) > .15 && Math.abs(sx) > Math.abs(sy) * .6) push += Math.sign(sx) * sx * sx; if (Math.abs(sy) > .25 && Math.abs(sy) > Math.abs(sx)) near += sy; const k = 'k' + side; if (again && !s[k]) seat.sit(rig, camera); s[k] = again; },
+    update(t, dt, hov) { const vr = inVR(); if (vr && open) { if (!was) { seat.to(0); seat.v = 0; seat.wait = 10; } for (const h of hands) point(h); seat.step(rig, camera, Math.max(-1, Math.min(1, push)), near, dt); } was = vr && open; seat.group.visible = vr; push = near = 0; step(t, dt, hov); },
+    async arm() { open = true; was = false; begin(); }, allOff() { open = false; was = false; rig.position.y = 0; s.disarm(); } });
+  return s; }

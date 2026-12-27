@@ -35,13 +35,14 @@
   #sheet form { margin: 14px 0 8px; } #sheet input[type=text] { flex: 1; min-width: 0; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 8px 12px; font-size: 16px; }
   .two button { flex: 1; } #list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; } #list .open { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #note { min-height: 1.4em; margin: 10px 0 0; color: var(--soft); font-size: 14px; }
+#ver{color:#9aa3ad;font-size:13px;font-variant-numeric:tabular-nums}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="bar" hidden><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
-<div id="gate"><h1>Le rack</h1><p>Synthétiseur modulaire</p><button id="vr" class="go" hidden>Entrer en VR</button><button id="in" class="go" disabled>Entrer</button><select id="lang" aria-label="Langue" data-own></select></div>
+<div id="gate"><h1>Le rack</h1><p>Synthétiseur modulaire</p><button id="vr" class="go" hidden>Entrer en VR</button><button id="in" class="go" disabled>Entrer</button><select id="lang" aria-label="Langue" data-own></select><small id="ver" data-own></small></div>
 <dialog id="sheet"><header><h2>Mes patchs</h2><button id="shut">Fermer</button></header>
   <form id="keep"><input id="name" type="text" maxlength="28" placeholder="Nom du patch" aria-label="Nom du patch"><button class="go">Garder ce patch</button></form>
   <div class="two"><button id="down">Télécharger</button><button id="up">Ouvrir un fichier</button></div>
@@ -55,9 +56,10 @@ import { patchBook, clean } from './rack-patches.js';
 import { roomRadio } from './room-radio.js';
 import { HAND, HEADSET2, QUEST } from './lean.js';
 import { makeSeat, AWAY } from './seat.js';
+import { VERSION } from './version.js';
 
-const VERSION = 15, $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
-$('sheet').dataset.version = VERSION; document.documentElement.classList.toggle('quest', QUEST);
+const $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
+$('sheet').dataset.version = VERSION; $('ver').textContent = 'v' + VERSION; document.documentElement.classList.toggle('quest', QUEST);
 
 /* ---- the picture ---- */
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
