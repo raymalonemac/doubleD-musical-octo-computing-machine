@@ -1941,5 +1941,23 @@
   "ru": "Пока нет фильмов",
   "pl": "Nie ma jeszcze filmów",
   "tr": "Henüz film yok"
+ },
+ "Vidéo HD, rapide": {
+  "en": "HD video, faster",
+  "es": "Vídeo HD, más rápido",
+  "zh": "高清视频（更快）",
+  "ja": "HD動画（速い）",
+  "ru": "Видео HD, быстрее",
+  "pl": "Wideo HD, szybciej",
+  "tr": "HD video, daha hızlı"
+ },
+ "D’abord la musique…": {
+  "en": "The music first…",
+  "es": "Primero la música…",
+  "zh": "先录音乐…",
+  "ja": "まず音楽を…",
+  "ru": "Сначала музыка…",
+  "pl": "Najpierw muzyka…",
+  "tr": "Önce müzik…"
  }
 }
