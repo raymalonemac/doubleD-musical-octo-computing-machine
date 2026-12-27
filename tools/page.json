@@ -1851,5 +1851,59 @@
  "TEMPS": {
   "en": "TIME",
   "es": "TIEMPO"
+ },
+ "Ton film est prêt": {
+  "en": "Your film is ready",
+  "es": "Tu película está lista",
+  "zh": "影片已完成",
+  "ja": "映像ができました",
+  "ru": "Фильм готов",
+  "pl": "Film gotowy",
+  "tr": "Filmin hazır"
+ },
+ "Enregistrer le film": {
+  "en": "Save the film",
+  "es": "Guardar la película",
+  "zh": "保存影片",
+  "ja": "映像を保存",
+  "ru": "Сохранить фильм",
+  "pl": "Zapisz film",
+  "tr": "Filmi kaydet"
+ },
+ "Il est dans le dossier que tu as choisi au début.": {
+  "en": "It is in the folder you chose at the start.",
+  "es": "Está en la carpeta que elegiste al principio.",
+  "zh": "它在你一开始选择的文件夹里。",
+  "ja": "最初に選んだフォルダにあります。",
+  "ru": "Он в папке, которую вы выбрали в начале.",
+  "pl": "Jest w folderze wybranym na początku.",
+  "tr": "Başta seçtiğin klasörde."
+ },
+ "Il est dans tes téléchargements.": {
+  "en": "It is in your downloads.",
+  "es": "Está en tus descargas.",
+  "zh": "它在你的下载文件夹里。",
+  "ja": "ダウンロードにあります。",
+  "ru": "Он в папке загрузок.",
+  "pl": "Jest w pobranych.",
+  "tr": "İndirilenlerde."
+ },
+ "Vidéo 4K": {
+  "en": "4K video",
+  "es": "Vídeo 4K",
+  "zh": "4K 视频",
+  "ja": "4K動画",
+  "ru": "Видео 4K",
+  "pl": "Wideo 4K",
+  "tr": "4K video"
+ },
+ "Vidéo 4K LOG": {
+  "en": "4K LOG video",
+  "es": "Vídeo 4K LOG",
+  "zh": "4K LOG 视频",
+  "ja": "4K LOG動画",
+  "ru": "Видео 4K LOG",
+  "pl": "Wideo 4K LOG",
+  "tr": "4K LOG video"
  }
 }
