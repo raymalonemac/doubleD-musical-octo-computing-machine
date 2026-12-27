@@ -556,5 +556,23 @@
   "ru": "Следующая стена",
   "pl": "Następna ściana",
   "tr": "Sonraki duvar"
+ },
+ "Préparation…": {
+  "en": "Getting ready…",
+  "es": "Preparando…",
+  "zh": "准备中…",
+  "ja": "準備中…",
+  "ru": "Подготовка…",
+  "pl": "Przygotowanie…",
+  "tr": "Hazırlanıyor…"
+ },
+ "Ce navigateur ne peut pas faire ce film": {
+  "en": "This browser cannot make this film",
+  "es": "Este navegador no puede hacer esta película",
+  "zh": "此浏览器无法制作该影片",
+  "ja": "このブラウザではこの映像を作れません",
+  "ru": "Этот браузер не может создать фильм",
+  "pl": "Ta przeglądarka nie może zrobić tego filmu",
+  "tr": "Bu tarayıcı bu filmi yapamaz"
  }
 }
