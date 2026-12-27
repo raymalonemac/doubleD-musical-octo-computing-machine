@@ -1905,5 +1905,32 @@
   "ru": "Видео 4K LOG",
   "pl": "Wideo 4K LOG",
   "tr": "4K LOG video"
+ },
+ "Ouvrir un film (JSON)": {
+  "en": "Open a film (JSON)",
+  "es": "Abrir una película (JSON)",
+  "zh": "打开影片（JSON）",
+  "ja": "映像を開く（JSON）",
+  "ru": "Открыть фильм (JSON)",
+  "pl": "Otwórz film (JSON)",
+  "tr": "Film aç (JSON)"
+ },
+ "Film ajouté": {
+  "en": "Film added",
+  "es": "Película añadida",
+  "zh": "影片已添加",
+  "ja": "映像を追加しました",
+  "ru": "Фильм добавлен",
+  "pl": "Dodano film",
+  "tr": "Film eklendi"
+ },
+ "Ce fichier n’est pas un film du rack": {
+  "en": "This file is not a film of the rack",
+  "es": "Este archivo no es una película del rack",
+  "zh": "这不是机架的影片文件",
+  "ja": "ラックの映像ファイルではありません",
+  "ru": "Это не фильм рэка",
+  "pl": "To nie jest film z racka",
+  "tr": "Bu bir rack filmi değil"
  }
 }
