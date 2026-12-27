@@ -574,5 +574,266 @@
   "ru": "Этот браузер не может создать фильм",
   "pl": "Ta przeglądarka nie może zrobić tego filmu",
   "tr": "Bu tarayıcı bu filmi yapamaz"
+ },
+ "SON A": {
+  "en": "SOUND A",
+  "es": "SONIDO A",
+  "zh": "音色 A",
+  "ja": "音 A",
+  "ru": "ЗВУК A",
+  "pl": "DŹWIĘK A",
+  "tr": "SES A"
+ },
+ "SON B": {
+  "en": "SOUND B",
+  "es": "SONIDO B",
+  "zh": "音色 B",
+  "ja": "音 B",
+  "ru": "ЗВУК B",
+  "pl": "DŹWIĘK B",
+  "tr": "SES B"
+ },
+ "PLEURAGE": {
+  "en": "WOW",
+  "es": "LLORO",
+  "zh": "抖晃",
+  "ja": "ワウ",
+  "ru": "ПЛАВАНИЕ",
+  "pl": "KOŁYSANIE",
+  "tr": "DALGALANMA"
+ },
+ "ACCORD": {
+  "en": "CHORD",
+  "es": "ACORDE",
+  "zh": "和弦",
+  "ja": "和音",
+  "ru": "АККОРД",
+  "pl": "AKORD",
+  "tr": "AKOR"
+ },
+ "SENS": {
+  "en": "DIRECTION",
+  "es": "SENTIDO",
+  "zh": "方向",
+  "ja": "向き",
+  "ru": "НАПРАВЛЕНИЕ",
+  "pl": "KIERUNEK",
+  "tr": "YÖN"
+ },
+ "SCIE": {
+  "en": "SAW",
+  "es": "SIERRA",
+  "zh": "锯齿",
+  "ja": "ノコギリ",
+  "ru": "ПИЛА",
+  "pl": "PIŁA",
+  "tr": "TESTERE"
+ },
+ "GRAVES": {
+  "en": "LOW CUT",
+  "es": "GRAVES",
+  "zh": "低切",
+  "ja": "ローカット",
+  "ru": "НИЗ",
+  "pl": "DÓŁ",
+  "tr": "ALT KES"
+ },
+ "CHŒUR": {
+  "en": "CHORUS",
+  "es": "CORO",
+  "zh": "合唱",
+  "ja": "コーラス",
+  "ru": "ХОРУС",
+  "pl": "CHORUS",
+  "tr": "KORO"
+ },
+ "TORSION": {
+  "en": "TWIST",
+  "es": "TORSIÓN",
+  "zh": "扭转",
+  "ja": "ねじれ",
+  "ru": "СКРУТКА",
+  "pl": "SKRĘT",
+  "tr": "BURGU"
+ },
+ "DEUX OSCILLATEURS": {
+  "en": "TWO OSCILLATORS",
+  "es": "DOS OSCILADORES",
+  "zh": "双振荡器",
+  "ja": "2オシレーター",
+  "ru": "ДВА ГЕНЕРАТОРА",
+  "pl": "DWA OSCYLATORY",
+  "tr": "İKİ OSİLATÖR"
+ },
+ "ONDE LENTE": {
+  "en": "SLOW WAVE",
+  "es": "ONDA LENTA",
+  "zh": "慢波",
+  "ja": "遅い波",
+  "ru": "МЕДЛЕННАЯ ВОЛНА",
+  "pl": "WOLNA FALA",
+  "tr": "YAVAŞ DALGA"
+ },
+ "JEU": {
+  "en": "PLAYING",
+  "es": "TOQUE",
+  "zh": "演奏",
+  "ja": "演奏",
+  "ru": "ИГРА",
+  "pl": "GRA",
+  "tr": "ÇALIŞ"
+ },
+ "SYNCHRO": {
+  "en": "SYNC",
+  "es": "SINCRO",
+  "zh": "同步",
+  "ja": "シンク",
+  "ru": "СИНХРО",
+  "pl": "SYNCHRO",
+  "tr": "SENKRON"
+ },
+ "LIÉ": {
+  "en": "LEGATO",
+  "es": "LIGADO",
+  "zh": "连奏",
+  "ja": "レガート",
+  "ru": "ЛЕГАТО",
+  "pl": "LEGATO",
+  "tr": "BAĞLI"
+ },
+ "NOMBRE": {
+  "en": "COUNT",
+  "es": "NÚMERO",
+  "zh": "数量",
+  "ja": "数",
+  "ru": "ЧИСЛО",
+  "pl": "LICZBA",
+  "tr": "SAYI"
+ },
+ "RAPPORT FM": {
+  "en": "FM RATIO",
+  "es": "RELACIÓN FM",
+  "zh": "FM 比率",
+  "ja": "FM比",
+  "ru": "ОТНОШЕНИЕ FM",
+  "pl": "STOSUNEK FM",
+  "tr": "FM ORANI"
+ },
+ "ÉCART 1-2": {
+  "en": "1-2 SPREAD",
+  "es": "SEPARACIÓN 1-2",
+  "zh": "1-2 间距",
+  "ja": "1-2の間",
+  "ru": "РАЗНОС 1-2",
+  "pl": "ROZSTAW 1-2",
+  "tr": "1-2 ARALIK"
+ },
+ "BATTEMENT": {
+  "en": "BEATING",
+  "es": "BATIDO",
+  "zh": "拍频",
+  "ja": "うなり",
+  "ru": "БИЕНИЕ",
+  "pl": "DUDNIENIE",
+  "tr": "VURU"
+ },
+ "INTERVALLE": {
+  "en": "INTERVAL",
+  "es": "INTERVALO",
+  "zh": "音程",
+  "ja": "音程",
+  "ru": "ИНТЕРВАЛ",
+  "pl": "INTERWAŁ",
+  "tr": "ARALIK"
+ },
+ "DOUBLE": {
+  "en": "DOUBLE",
+  "es": "DOBLE",
+  "zh": "双重",
+  "ja": "ダブル",
+  "ru": "ДВОЙНОЙ",
+  "pl": "PODWÓJNY",
+  "tr": "ÇİFT"
+ },
+ "INVENTER": {
+  "en": "INVENT",
+  "es": "INVENTAR",
+  "zh": "创作",
+  "ja": "つくる",
+  "ru": "ПРИДУМАТЬ",
+  "pl": "WYMYŚL",
+  "tr": "UYDUR"
+ },
+ "ARPÈGE": {
+  "en": "ARPEGGIO",
+  "es": "ARPEGIO",
+  "zh": "琶音",
+  "ja": "アルペジオ",
+  "ru": "АРПЕДЖИО",
+  "pl": "ARPEGGIO",
+  "tr": "ARPEJ"
+ },
+ "FLÛTES": {
+  "en": "FLUTES",
+  "es": "FLAUTAS",
+  "zh": "长笛",
+  "ja": "フルート",
+  "ru": "ФЛЕЙТЫ",
+  "pl": "FLETY",
+  "tr": "FLÜTLER"
+ },
+ "CUIVRES": {
+  "en": "BRASS",
+  "es": "METALES",
+  "zh": "铜管",
+  "ja": "ブラス",
+  "ru": "МЕДНЫЕ",
+  "pl": "BLACHY",
+  "tr": "NEFESLİLER"
+ },
+ "ORGUE": {
+  "en": "ORGAN",
+  "es": "ÓRGANO",
+  "zh": "风琴",
+  "ja": "オルガン",
+  "ru": "ОРГАН",
+  "pl": "ORGANY",
+  "tr": "ORG"
+ },
+ "FERMÉ": {
+  "en": "CLOSED",
+  "es": "CERRADO",
+  "zh": "闭",
+  "ja": "クローズ",
+  "ru": "ЗАКР.",
+  "pl": "ZAMKN.",
+  "tr": "KAPALI"
+ },
+ "CLOCHE": {
+  "en": "BELL",
+  "es": "CAMPANA",
+  "zh": "铃",
+  "ja": "ベル",
+  "ru": "КОЛОКОЛ",
+  "pl": "DZWON",
+  "tr": "ÇAN"
+ },
+ "BOIS": {
+  "en": "WOOD",
+  "es": "MADERA",
+  "zh": "木",
+  "ja": "ウッド",
+  "ru": "ДЕРЕВО",
+  "pl": "DREWNO",
+  "tr": "TAHTA"
+ },
+ "NOTES": {
+  "en": "NOTES",
+  "es": "NOTAS",
+  "zh": "音符",
+  "ja": "音符",
+  "ru": "НОТЫ",
+  "pl": "NUTY",
+  "tr": "NOTALAR"
  }
 }

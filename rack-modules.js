@@ -13,6 +13,7 @@
      make(ac, k, X)   its sound: { in, out, set(k), stop() } and, if it wants them, wired(jack, on, n), lights(), eye
    --------------------------------------------------------------------------- */
 import { GEN } from './beat-styles.js';
+import { makeKeys } from './rack-keys.js';
 import { SCALES, ROOTS, makeSeed, resolve } from './bass-pattern.js';
 const P = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), SANS = '"Avenir Next", "Helvetica Neue", Arial, sans-serif';
 export const pct = v => Math.round(v * 100) + ' %', NOTE = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'], noteOf = n => NOTE[((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1);
@@ -442,6 +443,8 @@ MODULES.deuxpics.make = (ac, k) => { const inp = ac.createWaveShaper(), cv = gai
 for (const [id, o] of [['vcf', 'out'], ['trio', 'all'], ['dfilt', 'm'], ['gate', 'out'], ['shift', 'up'], ['env', 'out'], ['slew', 'out']]) { const M = MODULES[id], make = M.make, draw = M.draw; M.make = (ac, k, X) => { const n = make.call(M, ac, k, X); if (!n.eye) { n.eye = eyeOf(ac); n.out[o].connect(n.eye); } return n; }; if (id !== 'env' && id !== 'slew' && id !== 'shift') M.draw = function (g, W, H, m, t) { draw.call(M, g, W, H, m, t); g.globalAlpha = .5; scope(g, m.node.eye, 0, 0, W, H, '#fff', 1, 1.8); g.globalAlpha = 1; }; }
 for (const [id, wide] of [['tresses', 60.96], ['shimmers', 71.12], ['leeloo', 172.7], ['billes', 91.44]]) { const M = MODULES[id]; M.scr = [13, 118.6, wide - 26, 6.6]; M.draw = function (g, W, H, m) { clear(g, W, H); if (id !== 'billes') return scope(g, m.node.eye, 0, 0, W, H, this.col, 1.2, 2); const R = m.trail ??= []; R.push(m.node.now ? m.node.now() : [0, 0, 0]); if (R.length > 60) R.shift(); [0, 1, 2].forEach(i => { g.strokeStyle = HUE[i]; g.lineWidth = 2; g.beginPath(); R.forEach((v, k) => g.lineTo(k / 59 * W, H / 2 - clamp(v[i], -1, 1) * H * .45)); g.stroke(); }); }; }
 { const see = E => (g, W, H, m) => { clear(g, W, H); const L = m.node.E, b = see.b ??= new Float32Array(32); L.forEach((e, i) => { const T = (m.roll ??= [])[i] ??= []; e.getFloatTimeDomainData(b); T.push(b[31]); if (T.length > 40) T.shift(); const x = i * W / L.length, w = W / L.length - 4; g.strokeStyle = HUE[i + 1]; g.lineWidth = 2; g.beginPath(); T.forEach((v, k) => g.lineTo(x + k / 39 * w, H / 2 - clamp(v, -1, 1) * H * .42)); g.stroke(); }); }, a = MODULES.mult, b = MODULES.mult1; a.scr = [2.6, 10.6, 15.1, 11]; a.leds = []; a.jacks = a.jacks.map((j, i) => [j[0], j[1], j[2], i ? 56 + (i - 1) * 20 : 37, j[4]]); a.draw = b.draw = see(); b.scr = [58, 10.5, 34, 9]; b.at = [22, 6.5, 3]; b.leds = [[9, 13.6, '#46e08a'], [96, 13.6, '#46e08a']]; }
+/* the six instruments of the second desk */
+export const SECOND = ['ruban', 'sirene', 'eperon', 'boreal', 'tandem', 'maree']; Object.assign(MODULES, makeKeys({ part, eyeOf, clear, scope, word }));
 /* the one great case, a gentle curve of seven faces from left to right; on each, three rows of sixty holes. The scope is in the very middle */
 export const ARC = [
   [['cadence', 'calcul', 'compresseur'], ['metro', 'harmonie', 'morphose'], ['euclide', 'melange', 'amis']],

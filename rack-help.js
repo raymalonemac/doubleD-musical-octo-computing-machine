@@ -543,12 +543,35 @@ scene/k:HASARD=Un tout nouveau spectacle.|A whole new show.
 scene/k:ÉTEINDRE=Éteint toutes les couleurs.|Turns every colour off.
 scene/i:CV=Bouge le niveau par câble.|Moves the level by cable.
 scene/i:CLOCK=Les lumières suivent cette horloge. Sans câble : celle du mixeur.|The lights follow this clock. Without a cable: the mixer’s.
+ruban=Un clavier dont chaque touche fait passer un bout de bande : flûtes, cordes, chœur. Tiens plus de huit secondes et la bande s’arrête.|A keyboard whose every key runs a length of tape: flutes, strings, choir. Hold more than eight seconds and the tape runs out.
+ruban/SON A=Le premier son.|The first sound.
+ruban/SON B=Le deuxième son.|The second sound.
+ruban/MÉLANGE=Du son A au son B.|From sound A to sound B.
+ruban/VITESSE=La vitesse des bandes : plus grave ou plus aigu.|The speed of the tapes: lower or higher.
+ruban/PLEURAGE=Le moteur fatigué : le son ondule.|The tired motor: the sound wavers.
+sirene=Six voix chaudes, et le chœur qui les fait nager. Joue des accords d’un doigt avec ACCORD.|Six warm voices, and the chorus that makes them swim. Play chords with one finger using CHORD.
+sirene/CHŒUR=Coupé, lent ou rapide. C’est lui qui rend le son large.|Off, slow or fast. This is what makes the sound wide.
+eperon=Une seule voix, avec des griffes : deux oscillateurs qui se verrouillent et se tordent.|A single voice with claws: two oscillators that lock and twist each other.
+boreal=Des murs de dents de scie, deux filtres, de l’écho et une grande pièce.|Walls of saws, two filters, echo and a large room.
+boreal/NOMBRE=Combien de dents de scie par note, de une à neuf.|How many saws for each note, from one to nine.
+tandem=Une main sur deux instruments à un cheveu l’un de l’autre, avec huit sons tout prêts.|One hand on two instruments a hair apart, with eight sounds ready made.
+tandem/k:SONS=Huit sons tout prêts, à retoucher ensuite.|Eight sounds ready made, to change afterwards.
+tandem/INTERVALLE=L’écart du deuxième instrument, de l’unisson à l’octave.|How far the second instrument stands, from unison to an octave.
+maree=Une table de seize pas sur huit : une batterie et une mélodie, qui jouent ensemble. Touche les pads.|A table of sixteen steps by eight: a drum kit and a melody, playing together. Press the pads.
+maree/k:PADS=Allume ou éteint un pas. De gauche à droite : le temps. De haut en bas : les sons, ou les notes.|Turns a step on or off. Left to right: time. Top to bottom: the sounds, or the notes.
+maree/k:NOTES=Montre la page des notes ou celle de la batterie. Les deux jouent.|Shows the page of notes or that of the drums. Both play.
+maree/k:INVENTER=Invente cette page.|Invents this page.
+maree/k:EFFACER=Vide cette page.|Empties this page.
+maree/POMPE=La grosse caisse pousse la mélodie vers le bas.|The kick pushes the melody down.
+ACCORD=Un doigt joue tout un accord.|One finger plays a whole chord.
+SENS=L’arpège monte, descend, va et vient, ou se promène.|The arpeggio goes up, down, back and forth, or wanders.
+i:V=La hauteur d’une voix, par câble. V1 à V4 font un accord.|The pitch of one voice, by cable. V1 to V4 make a chord.
 ~cv=Bouge ce réglage par câble.|Moves this setting by cable.
 ~col=Couleur|Colour
 ~in=Entre|In
 ~out=Sort|Out
 `;
 const D = new Map(T.trim().split('\n').map(l => { const i = l.indexOf('=', l[0] === '#' ? 1 : 0); return [l.slice(0, i), l.slice(i + 1).split('|')]; }));
-export const base = s => s.replace(/^÷ .*/, '÷').replace(/^(ATT|TC|ACC\.|MOD|DUR|VERS|OUT|IN|TRIG|NIV\.|DÉCAL\.|NOTE|TEMPS|HAUTEUR|VIT\.|CV|FIN|T|X)\s?\d+$/, '$1').replace(/^([AB])\d$/, '$1').replace(/^[\d.]+k?( ↓)?$/, '#$1').replace(/^(FRÉQ\.|RÉSO\.|TYPE|IN|OUT|CV|HAUT\.|TENUE|LFO|BIAS) [AB]$/, '$1').replace(/^[A-G]♯?$/, m => m);
+export const base = s => s.replace(/^÷ .*/, '÷').replace(/^V[1-4]$/, 'V').replace(/^(ATT|TC|ACC\.|MOD|DUR|VERS|OUT|IN|TRIG|NIV\.|DÉCAL\.|NOTE|TEMPS|HAUTEUR|VIT\.|CV|FIN|T|X)\s?\d+$/, '$1').replace(/^([AB])\d$/, '$1').replace(/^[\d.]+k?( ↓)?$/, '#$1').replace(/^(FRÉQ\.|RÉSO\.|TYPE|IN|OUT|CV|HAUT\.|TENUE|LFO|BIAS) [AB]$/, '$1').replace(/^[A-G]♯?$/, m => m);
 /* what one word on this module means: dir is '' for a fader, 'k:', 'i:' or 'o:' */
 export const about = (kind, word, dir = '', en = false) => { const n = en ? 1 : 0; if (word === undefined) return (D.get(kind) || ['', ''])[n]; const b = base(word), q = D.get(kind + '/' + dir + b) || (dir ? null : D.get(kind + '/' + b)) || D.get(dir + b) || (dir === 'i:' ? D.get('~cv') : dir ? null : D.get(b)); return q ? q[n] : ''; };
