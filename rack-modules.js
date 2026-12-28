@@ -15,6 +15,7 @@
 import * as CORE from './beat-core.js';
 import { tape } from './recorder.js';
 import { makeKeys } from './rack-keys.js';
+import { make2600 } from './rack-2600.js';
 import { makeTwo, casesOf } from './rack-two.js';
 import { SCALES, ROOTS, makeSeed, resolve } from './bass-pattern.js';
 const P = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), SANS = '"Avenir Next", "Helvetica Neue", Arial, sans-serif';
@@ -494,7 +495,7 @@ for (const [id, wide] of [['tresses', 60.96], ['shimmers', 71.12], ['leeloo', 17
 const BOXP = i => [13 + (i % 8) * 15.4, i < 8 ? 17 : 53]; MODULES.boite = { w: 160, h: 70, tone: 'graphite', title: 'BOÎTE DE SCÈNE', at: [66, 65.5, 4], col: '#5fa8ff', scr: [6, 28, 122, 14], ctl: [], jacks: [...Array.from({ length: 16 }, (_, i) => ['i' + i, 'in', ...BOXP(i), '']), ['clk0', 'out', 146, 24, 'CLOCK'], ['rst0', 'out', 146, 52, 'RESET']], say: () => '',
   make(ac, k, X) { const h = X.hub(), g = [h.clk, h.rst].map(o => { const q = gainOf(ac, 1); o.connect(q); return q; }); return { in: {}, out: { clk0: g[0], rst0: g[1] }, set() {}, hush() {}, stop() { h.clk.disconnect(g[0]); h.rst.disconnect(g[1]); } }; },
   draw(g, W, H, m) { clear(g, W, H); const u = m.free ? m.free() : []; for (let i = 0; i < 16; i++) if (!u[i]) word(g, String(i + 1), (BOXP(i)[0] - 6) / 122 * W, i < 8 ? H * .3 : H * .76, H * .36, '#9cc9ff', 'center'); } }; MODULES.boite2 = { ...MODULES.boite };
-export const SECOND = ['ruban', 'sirene', 'eperon', 'boreal', 'tandem', 'maree', 'boite2']; Object.assign(MODULES, makeKeys({ part, eyeOf, clear, scope, word }));
+export const SECOND = ['ruban', 'sirene', 'eperon', 'boreal', 'tandem', 'maree', 'deuxmille', 'boite2']; Object.assign(MODULES, makeKeys({ part, eyeOf, clear, scope, word }), make2600({ part, eyeOf, clear, scope, word }));
 /* the one great case, a gentle curve of seven faces from left to right; on each, three rows of sixty holes. The scope is in the very middle */
 export const ARC = [
   [['cadence', 'calcul', 'compresseur'], ['metro', 'harmonie', 'morphose'], ['euclide', 'melange', 'amis']],
