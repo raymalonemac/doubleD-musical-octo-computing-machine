@@ -41,24 +41,24 @@
   .two button { flex: 1; } #list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; } #list .open { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #note { min-height: 1.4em; margin: 10px 0 0; color: var(--soft); font-size: 14px; }
 #ver{color:#9aa3ad;font-size:13px;font-variant-numeric:tabular-nums}
-#film[aria-pressed="true"]{background:#a51d1d;color:#fff}
+#film[aria-pressed="true"],#rec[aria-pressed="true"]{background:#a51d1d;color:#fff}
   .cinema #bar{display:none} .cinema{background:#000} .cinema #c{object-fit:contain}
   #lab{position:fixed;left:50%;bottom:24px;translate:-50%;z-index:9;display:flex;gap:14px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(10,12,16,.88);color:#fff;font-variant-numeric:tabular-nums} #lab[hidden]{display:none} #lab progress{width:min(34vw,320px);accent-color:#2dd4bf}
   #got video{width:100%;max-height:50vh;background:#000;border-radius:10px} #got-n{overflow-wrap:anywhere;font-weight:600}
-  #reels{list-style:none;padding:0;margin:8px 0 0} #reels li{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px} #reels-t{margin-top:16px!important}
+  #takes{list-style:none;padding:0;margin:8px 0 0} #takes li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px} #takes span{flex:1 1 100%} #takes-t{margin-top:16px!important} #reels{list-style:none;padding:0;margin:8px 0 0} #reels li{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px} #reels-t{margin-top:16px!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="bar" hidden><button id="film">Filmer</button><button id="turn">Mur suivant</button><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
+<div id="bar" hidden><button id="rec">Enregistrer</button><button id="film">Filmer</button><button id="turn">Mur suivant</button><button id="sit">Siège</button><button id="mine">Mes patchs</button><button id="sound" aria-pressed="true">Son</button><button id="vr2" hidden>VR</button><button id="out">Sortir</button></div>
 <div id="gate"><h1>Le rack</h1><p>Synthétiseur modulaire</p><button id="vr" class="go" hidden>Entrer en VR</button><button id="in" class="go" disabled>Entrer</button><button id="gate-films" disabled>Mes films</button><select id="lang" aria-label="Langue" data-own></select><small id="ver" data-own></small></div>
 <div id="lab" hidden><progress id="lab-b" max="1" value="0"></progress><span id="lab-n" data-own></span><button id="lab-x">Arrêter</button></div>
 <dialog id="got"><header><h2>Ton film est prêt</h2><button id="got-x">Fermer</button></header><video id="got-v" controls playsinline></video><p id="got-n" data-own></p><p id="got-w"></p><button id="got-s" class="go">Enregistrer le film</button></dialog>
 <dialog id="sheet"><header><h2>Mes patchs</h2><button id="shut">Fermer</button></header>
   <form id="keep"><input id="name" type="text" maxlength="28" placeholder="Nom du patch" aria-label="Nom du patch"><button class="go">Garder ce patch</button></form>
   <div class="two"><button id="down">Télécharger</button><button id="up">Ouvrir un fichier</button></div>
-  <p id="note" role="status"></p><ul id="list"></ul><h2 id="reels-t">Mes films</h2><ul id="reels"></ul><button id="reel-up">Ouvrir un film (JSON)</button><p id="reel-n" role="status"></p><input id="reel-f" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept=".json,application/json" hidden></dialog>
+  <p id="note" role="status"></p><ul id="list"></ul><h2 id="takes-t">Mes enregistrements</h2><ul id="takes"></ul><h2 id="reels-t">Mes films</h2><ul id="reels"></ul><button id="reel-up">Ouvrir un film (JSON)</button><p id="reel-n" role="status"></p><input id="reel-f" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept=".json,application/json" hidden></dialog>
 
 <script type="module">
 import { LANGS, lang, pick, tr } from './lang.js';
@@ -71,6 +71,7 @@ import { makeSeat, AWAY } from './seat.js';
 import { VERSION } from './version.js';
 import { makeFilm, films } from './film.js';
 import { playFilm } from './film-player.js';
+import { tape } from './recorder.js';
 
 const $ = id => document.getElementById(id), canvas = $('c'), clamp = THREE.MathUtils.clamp;
 $('sheet').dataset.version = VERSION; $('ver').textContent = 'v' + VERSION; document.documentElement.classList.toggle('quest', QUEST);
@@ -180,6 +181,11 @@ document.addEventListener('visibilitychange', () => { if (!armed) return; if (!d
 size(); await document.fonts.ready;
 space = mount({ THREE, scene, camera, renderer, low: false, touch: () => touching && !inVR(), leave: () => goOut(), patches, slide }); seat = makeSeat(THREE, scene, { round: space.round }); space.movers.push(...hands.map(h => h.c)); film = makeFilm({ THREE, camera, space, hands: () => inVR() ? hands.filter(h => h.on && h.src).map(h => ({ side: h.src.handedness, o: h.c })) : [], point: () => { if (Math.abs(ndc.x) > 1) return null; const q = what(ray); return q ? q.point : null; }, along: () => inVR() ? seat.x : E.x, tell: on => { seat.tape.paint(on); $('film').setAttribute('aria-pressed', on); $('film').textContent = tr(on ? 'Arrêter' : 'Filmer'); } }); film.version = VERSION; $('film').onclick = async () => { const was = film.on; await film.toggle(); if (was) { patches(); $('reels-t').scrollIntoView(); } }; space.wireLights(scene); home(); renderer.shadowMap.needsUpdate = true;
 $('in').disabled = false; $('gate-films').disabled = false; $('gate-films').onclick = showFilms; const job = new URLSearchParams(location.search).get('atelier'); if (job && /^\w+$/.test(job) && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { const { atelier } = await import('./atelier-render.js'); enter(); making = true; renderer.setAnimationLoop(null); document.documentElement.classList.add('cinema'); atelier(job, { THREE, renderer, scene, camera, rig, space }); } if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then(ok => { if (ok) { $('vr').hidden = $('vr2').hidden = false; $('in').classList.remove('go'); $('in').textContent = tr('Sur l’écran'); offer(); } }).catch(() => {});
+/* the recorder: its button, its takes, and the pictures that give way to the sound */
+const FINE = Math.min(devicePixelRatio, 2); let fine = FINE; const finesse = v => { v = Math.max(.6, v); if (v === fine) return; fine = v; if (!inVR()) renderer.setPixelRatio(v); else renderer.xr.setFoveation(1); };
+tape.slip = ms => { console.info('sound late by', Math.round(ms), 'ms: the pictures give way'); finesse(fine * .75); };
+const mega = n => n > 1e9 ? (n / 1e9).toFixed(2) + ' GB' : Math.max(1, Math.round(n / 1e6)) + ' MB', takes = async () => { const L = tape.on ? [] : await tape.list(), ul = $('takes'); ul.textContent = ''; $('takes-t').hidden = !L.length; for (const q of L) { const li = document.createElement('li'), s = document.createElement('span'), a = document.createElement('button'), b = document.createElement('button'); s.textContent = q.name + ' · ' + mega(q.size); s.dataset.own = ''; a.className = 'go'; a.textContent = tr('Enregistrer le fichier'); b.textContent = tr('Effacer'); a.onclick = async () => { const f = await tape.file(q.name); if (/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (_) {} return; } const u = URL.createObjectURL(f), l = document.createElement('a'); l.href = u; l.download = q.name; l.click(); setTimeout(() => URL.revokeObjectURL(u), 6e5); }; b.onclick = async () => { await tape.drop(q.name); takes(); }; li.append(s, a, b); ul.append(li); } };
+$('rec').onclick = () => tape.toggle(); tape.told.add(() => { $('rec').setAttribute('aria-pressed', tape.on); if (!tape.on) $('rec').textContent = tr('Enregistrer'); finesse(tape.on ? Math.min(FINE, 1.25) : FINE); if (tape.last && !tape.on) takes().then(() => { if (!inVR() && !$('sheet').open) $('sheet').showModal(); $('takes-t').scrollIntoView(); }); }); setInterval(() => { if (tape.on) { const s = Math.floor(tape.secs); $('rec').textContent = '● ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } }, 500); takes(); $('mine').addEventListener('click', takes);
 $('got-x').onclick = () => { $('got-v').pause(); $('got').close(); };
 $('lab-x').onclick = () => { halt = true; };
 let last = 0; const draw = ms => { if (making) return; if (!armed && last > 2 && $('gate').dataset.seen) return; const t = ms / 1000, dt = Math.min(.05, t - last || .016); last = t; let hov = null; if (inVR()) hov = handsStep(dt); else { for (const h of hands) h.line.visible = h.tip.visible = false; if (reel) reel.step(rig); else glide(dt); if (!reel) if (Math.abs(ndc.x) <= 1) { ray.setFromCamera(ndc, camera); if (!held && !panning) { const q = what(ray); hov = q && q.object; canvas.style.cursor = hov ? 'pointer' : 'grab'; } } } if (held) space.aim(grabRay); space.update(t, dt, hov); if (film) film.step(); renderer.render(scene, camera); }; renderer.setAnimationLoop(draw);
