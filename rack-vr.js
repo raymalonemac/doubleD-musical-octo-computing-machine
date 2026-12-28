@@ -271,7 +271,7 @@ export function mount(ctx) {
     for (const w of d.c.slice(0, MAX)) { if (!Array.isArray(w)) continue; const f = jacks.find(j => j.key === w[0]), t = jacks.find(j => j.key === w[1]); if (f && t && f.dir === 'out' && t.dir === 'in' && !cables.some(c => c.to && real1(c.to) === real1(t))) wire(w[0], w[1], /^#[0-9a-f]{6}$/i.test(w[2]) ? w[2] : null); } if (!d.l) tidy(16); patch(null, true); keys.forEach(padAt); return true; };
 
   /* one example after another, and its name over the key */
-  const nextOne = q => { KEEP.bag = KEEP.bag && KEEP.bag.length ? KEEP.bag : EXAMPLES.map((_, i) => i).filter(i => i !== KEEP.ex); const n = KEEP.ex = KEEP.bag.splice(Math.floor(Math.random() * KEEP.bag.length), 1)[0], e = EXAMPLES[n]; patchSet(e.d); told = 4; plaque(q, tr(e.name), n + 1 + '/' + EXAMPLES.length); }; let told = 0;
+  const nextOne = q => { KEEP.bag = (KEEP.bag || []).filter(i => i < EXAMPLES.length); KEEP.bag = KEEP.bag.length ? KEEP.bag : EXAMPLES.map((_, i) => i).filter(i => i !== KEEP.ex); const n = KEEP.ex = KEEP.bag.splice(Math.floor(Math.random() * KEEP.bag.length), 1)[0], e = EXAMPLES[n]; patchSet(e.d); told = 4; plaque(q, tr(e.name), n + 1 + '/' + EXAMPLES.length); }; let told = 0;
 
   /* ---- the modules change places. By hand: take one by its title; a thin teal frame shows where it will go, and what was there, if no cable is in it, takes its place.
      By themselves: a moment after a cable is put in, the ones it joins come nearer, when that makes the cables shorter and crosses fewer of them. One you placed by hand stays where you put it. ---- */

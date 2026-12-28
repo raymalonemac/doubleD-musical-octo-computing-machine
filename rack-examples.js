@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   ONE HUNDRED AND EIGHTY PATCHES TO GO THROUGH (Dec 25 to 27, 2026), one at each press of the
+   ONE HUNDRED AND SEVENTY-EIGHT PATCHES TO GO THROUGH (Dec 25 to 27, 2026), one at each press of the
    key EXEMPLE. Each is written short:
 
      P(name, beats a minute, 'from.jack>to.jack …', { 'module.control': value })
@@ -46,7 +46,6 @@ const LEVEL = {
   "Harpe électrique": { 0: 1, 3: 1, 4: 1 },
   "Cloches à l’envers": { 3: 1, 4: .8 },
   "Jungle pressée": { 0: .72, 1: .72, 3: .5, 5: .35 },
-  "Au bord de la mer": { 0: 1, 3: 1, 4: 1 },
   "Polygones dansants": { 1: .57, 3: .57, 4: .36 },
   "La bête qui gronde": { 0: .69, 1: .8 },
   "Néon": { 0: .54, 1: .98, 3: .98, 4: .98 },
@@ -87,7 +86,6 @@ const LEVEL = {
   "Orage en approche": { 3: .61, 4: .61, 5: .61 },
   "Disco à pédales": { 0: .44, 1: .44, 3: .44, 4: .44 },
   "Contrebasse et lucioles": { 0: .9, 3: .63, 4: .63 },
-  "Marteau-piqueur": { 0: 1 },
   "Le chœur des tubes": { 3: .91, 4: .91 },
   "Ping-pong cosmique": { 1: .69, 3: 1, 4: 1, 5: 1 },
   "Synthé des années oubliées": { 1: .56, 3: .56, 4: .56, 5: .35 },
@@ -247,8 +245,6 @@ export const EXAMPLES = [
     { 'melody.n': WHOLE, 'melody.dens': .4, 'melody.vary': .35, 'duo.p0': .5, 'duo.p1': .7, 'duo.s0': .05, 'duo.s1': .05, 'duo.f1': .7, 'env.a': .62, 'env.d': .3, 'env.s': .1, 'env.r': .3, 'dfilt.c0': .7, 'lfo.rate': .15, 'shift.hz': .57, 'shift.fb': .35, 'mix.d3': .6, 'mix.d4': .5, 'mix.r3': .7, 'mix.r4': .7, 'mix.rv': .8, 'mix.v3': .9 }),
   P('Jungle pressée', 172, RIDE + LOW + BALL + 'beat.mix>dfilt.i0 four.o3>dfilt.v0 seq.clko>four.clk beat.mix>mix.i1 dfilt.b>mix.i5 bass.out>mix.i0 billes.t1>tresses.trig billes.x1>tresses.voct tresses.out>mix.i3',
     { 'beat.0': 'X.x.......X.....', 'beat.1': '....X..x.x..X..x', 'beat.4': 'x.x.x.x.x.x.x.x.', 'beat.5': '..............x.', 'four.r3': .02, 'four.s3': .25, 'bass.cut': .12, 'bass.res': .1, 'bass.sqr': 0, 'bass.notes': .3, 'bass.sli': .5, 'bass.accs': .1, 'bass.dec': .9, 'bass.vol': .95, 'tresses.eng': 14, 'tresses.pitch': .5, 'billes.rg': 0, 'mix.v5': .35, 'mix.d3': .55, 'mix.r3': .6, 'mix.v3': .5 }),
-  P('Au bord de la mer', 60, SEQ + 'noise.noise>vcf.in eight.e5>slew.in slew.out>vcf.cvin vcf.out>qvca.i0 eight.e5>qvca.c0 noise.noise>dfilt.i0 eight.e6>dfilt.v0 dfilt.a>mix.i4 qvca.o0>mix.i3 seq.clko>billes.clk billes.t1>shimmers.strum billes.x1>shimmers.voct shimmers.odd>mix.i0',
-    { 'noise.col': .55, 'vcf.cut': .45, 'vcf.res': .08, 'vcf.cv': .28, 'slew.up': .5, 'slew.dn': .8, 'eight.rate': .5, 'eight.shape': .5, 'dfilt.c0': .35, 'billes.rg': 0, 'billes.jt': .8, 'billes.tb': .25, 'shimmers.pitch': .65, 'shimmers.damp': .85, 'shimmers.bright': .4, 'mix.v0': .35, 'mix.r0': .8, 'mix.d0': .4, 'mix.v3': .85, 'mix.v4': .35, 'mix.rv': .8 }),
   P('Polygones dansants', 122, RIDE + 'seq.cv>poly.voct four.o1>poly.nin seq.clko>four.clk poly.x>gate.in seq.gate>gate.trg gate.out>scope.i0 scope.o0>mix.i3 poly.y>scope.i1 seq.cv>duo.v0 duo.b>dfilt.i0 four.o2>dfilt.v0 dfilt.m>mix.i4 beat.mix>mix.i1',
     { 'seq.s': [0, 12, 7, 3, 0, 10, 7, 12], 'seq.g': 'xxxxxxxx', 'poly.pitch': .5, 'poly.n': .15, 'poly.teeth': .35, 'poly.roll': .15, 'four.r1': .22, 'four.r2': .11, 'gate.dec': .4, 'duo.p1': .143, 'duo.s1': .7, 'dfilt.c0': .38, 'dfilt.q0': .6, 'beat.0': 'X...X...X...X...', 'beat.2': '....X.......X...', 'beat.4': '.xx..xx..xx..xx.', 'mix.d3': .4, 'mix.v4': .45, 'mix.pump': .55 }),
   P('La bête qui gronde', 140, RIDE + DIV + 'seq.cv>slew.in slew.out>duo.v0 duo.a>dfilt.i0 duo.b>dfilt.i1 four.o0>dfilt.v0 four.o0>dfilt.v1 seq.clko>four.clk seq.rsto>four.rst dfilt.m>fx.l fx.ol>mix.i0 beat.mix>mix.i1',
@@ -294,7 +290,6 @@ export const EXAMPLES = [
   P('Orage en approche', 80, SEQ + GRO + 'noise.noise>echelle.in calcul.o1>echelle.cvin echelle.lp>mix.i3 gronde.out>nuages.in nuages.r>mix.i4 registre.p>tambours.g2 seq.clko>registre.clk tambours.o2>echo.in echo.l>mix.i5', { 'calcul.a1': .8, 'calcul.b1': .6, 'echelle.cut': .25, 'echelle.cv': .4, 'gronde.p0': .15, 'gronde.p1': .2, 'gronde.cut': .4, 'gronde.ar': .7, 'nuages.we': .7, 'nuages.ha': .25, 'registre.lock': .5, 'tambours.t2': .05, 'tambours.d2': .8, 'echo.fb': .6, 'mix.r3': .5, 'mix.r5': .7, 'mix.rv': .8 }),
   P('Disco à pédales', 118, RIDE + LOW + CHO + 'bass.out>mix.i0 beat.mix>mix.i1 morphose.mix>gate.in beat.th>gate.trg gate.out>fx.l fx.ol>mix.i3 fx.or>mix.i4', { ...PAD, 'bass.octv': .8, 'bass.notes': .9, 'bass.cut': .35, 'bass.res': .3, 'bass.scale': .5, 'beat.0': 'X...X...X...X...', 'beat.1': '....X.......X...', 'beat.4': 'x...x...x...x...', 'beat.5': '..X...X...X...X.', 'gate.dec': .3, 'fx.prog': 2 / 7, 'fx.wet': .5, 'mix.r3': .3, 'mix.r4': .3 }),
   P('Contrebasse et lucioles', 92, SEQ + SONG + BALL + 'melody.cv>leeloo.voct melody.gate>leeloo.gate leeloo.l>mix.i0 billes.t3>essaim.gate billes.x3>essaim.voct essaim.out>pluie.in seq.clko>pluie.clk pluie.l>mix.i3 pluie.r>mix.i4', { 'melody.n': MINOR, 'melody.dens': .5, 'melody.oct': 0, 'leeloo.coarse': .1, 'leeloo.geom': .15, 'leeloo.strike': .7, 'leeloo.damp': .6, 'leeloo.space': .2, 'essaim.ha': .75, 'essaim.en': .05, 'essaim.ch': .15, 'mix.v3': .5, 'mix.v4': .5, 'mix.r3': .6, 'mix.r4': .6 }),
-  P('Marteau-piqueur', 150, SEQ + PUL + 'pulsation.out>replieur.in cadence.o3>replieur.cvin ' + CAD + 'replieur.out>compresseur.in compresseur.out>mix.i0', { 'pulsation.p0': 'x.x.x.x.x.x.x.x.', 'pulsation.p1': '...x...x...x...x', 'pulsation.p2': '....x.......x...', 'pulsation.p3': 'xxxxxxxxxxxxxxxx', 'pulsation.dr': .7, 'pulsation.d3': .1, 'replieur.fo': .1, 'replieur.cv': .25, 'cadence.d3': 8 / 9, 'compresseur.th': .3, 'compresseur.ra': .7, 'mix.v0': .6 }),
   P('Le chœur des tubes', 74, SEQ + 'lyre.out>deuxpics.in eight.e5>deuxpics.cvin deuxpics.out>mix.i3 deuxpics.side>mix.i4 lyre.out>tubes.i0 lyre.lfo>tubes.i1', { 'lyre.ha': .8, 'lyre.hb': .8, 'lyre.t0': .25, 'lyre.t1': .347, 'lyre.t2': .4167, 'lyre.t3': .5139, 'lyre.t4': .5833, 'lyre.t5': .6806, 'lyre.t6': .5, 'lyre.t7': .75, 'lyre.vib': 1, 'lyre.s0': .1, 'lyre.dx': .3, 'lyre.ds': .1, 'eight.rate': .3, 'eight.shape': .5, 'deuxpics.cu': .55, 'deuxpics.re': .55, 'mix.p3': .1, 'mix.p4': .9, 'mix.r3': .7, 'mix.r4': .7, 'mix.rv': .85 }),
   P('Ping-pong cosmique', 124, SEQ + EU + 'euclide.e0>tambours.g2 euclide.e1>tambours.g3 tambours.o2>morphose.i0 tambours.o3>morphose.i3 cadence.o3>morphose.cv seq.clko>cadence.clk morphose.o0>pluie.in seq.clko>pluie.clk pluie.l>mix.i3 pluie.r>mix.i4 morphose.o3>mix.i5 euclide.or>tambours.g0 tambours.o0>mix.i1', { 'euclide.0': [5, 13, 0], 'euclide.1': [7, 11, 0], 'euclide.2': [1, 16, 0], 'morphose.la': .6, 'tambours.t2': .8, 'tambours.d2': .2, 'pluie.wi': 1, 'pluie.fb': .5, 'mix.p3': 0, 'mix.p4': 1, 'tambours.d0': .25, 'mix.v1': .5 }),
   P('Synthé des années oubliées', 98, RIDE + CHO + 'morphose.mix>vcf.in lfo.sin>vcf.cvin vcf.out>fx.l fx.ol>mix.i3 fx.or>mix.i4 seq.cv>essaim.voct seq.gate>essaim.gate essaim.out>mix.i5 beat.mix>mix.i1', { ...PAD, 'vcf.cut': .5, 'vcf.cv': .15, 'lfo.rate': .14, 'fx.prog': 0, 'fx.wet': .6, 'seq.s': [12, 7, 10, 7, 3, 7, 5, 0], 'essaim.ha': .46, 'essaim.en': .2, 'essaim.ti': .3, 'beat.0': 'X.......X.x.....', 'beat.1': '....X.......X...', 'beat.4': 'x.x.x.x.x.x.x.x.', 'mix.v5': .45, 'mix.d5': .5, 'mix.r5': .5, 'mix.r3': .4, 'mix.r4': .4 }),
