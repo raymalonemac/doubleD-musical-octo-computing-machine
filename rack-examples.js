@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   ONE HUNDRED AND SEVENTY-FOUR PATCHES TO GO THROUGH (Dec 25 and 26, 2026), one at each press of the
+   ONE HUNDRED AND EIGHTY PATCHES TO GO THROUGH (Dec 25 to 27, 2026), one at each press of the
    key EXEMPLE. Each is written short:
 
      P(name, beats a minute, 'from.jack>to.jack …', { 'module.control': value })
