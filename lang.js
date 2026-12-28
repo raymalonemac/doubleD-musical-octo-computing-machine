@@ -3,7 +3,7 @@
    file stands between the words and whoever reads them: what is about to be
    drawn on a canvas, put in the page or said aloud goes through tr(), which
    looks it up in lang/<en|es|zh|ja|ru|pl|tr>.json (made from tools/lang/*.txt by
-   tools/lang-build.js). A word nobody has translated yet stays in French.
+   tools/lang-build.js). A word nobody has translated yet is said in English, and failing that stays in French.
 
      tr('La rue')        exact, then piece by piece round « · », then with the
                          numbers taken out (#), then the patterns ({} = anything)
@@ -18,7 +18,7 @@ let D = null, P = [], LOW = new Map(); const seen = new Map(); export const miss
 export const lang = () => cur, code = () => LANGS.find(x => x[0] === cur)[2], cjk = () => cur === 'zh' || cur === 'ja';
 /* the six classrooms (Salles 1re to 6e) are shown in French, English and Spanish only (Dec 24, 2026) */
 export const CLASSES = ['premiere', 'deux', 'trois', 'quatre', 'cinq', 'flash'], classes = () => ['fr', 'en', 'es'].includes(cur);
-async function load(l) { D = null; P = []; seen.clear(); if (l === 'fr') return; try { const r = await fetch(new URL('./lang/' + l + '.json', import.meta.url)); const j = await r.json(); D = new Map(Object.entries(j.t)); LOW = new Map(Object.entries(j.t).map(([a, b]) => [a.toLocaleUpperCase('fr'), b])); P = (j.p || []).map(([a, b]) => [new RegExp('^' + a.split('{}').map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)') + '$'), b]); } catch (_) { D = null; } }
+async function load(l) { D = null; P = []; seen.clear(); if (l === 'fr') return; try { const r = await fetch(new URL('./lang/' + l + '.json', import.meta.url)); const j = await r.json(); if (l !== 'en') try { j.t = { ...(await (await fetch(new URL('./lang/en.json', import.meta.url))).json()).t, ...j.t }; } catch (_) {}   /* what a language has no word for is said in English */ D = new Map(Object.entries(j.t)); LOW = new Map(Object.entries(j.t).map(([a, b]) => [a.toLocaleUpperCase('fr'), b])); P = (j.p || []).map(([a, b]) => [new RegExp('^' + a.split('{}').map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)') + '$'), b]); } catch (_) { D = null; } }
 const word = /[A-Za-zÀ-ÿ]{2}/;
 const one = s => { const t = s.trim(); if (!t) return s; let r = D.get(t); if (r === undefined && /\d/.test(t)) { const n = []; const k = t.replace(/\d+(?:[.,]\d+)*/g, m => (n.push(m), '#')); const q = D.get(k); if (q !== undefined) { let i = 0; r = q.replace(/#/g, () => n[i++] ?? ''); } } if (r === undefined && t.length > 2 && t === t.toLocaleUpperCase('fr')) { const q = LOW.get(t); if (q !== undefined) r = q.toLocaleUpperCase(cur); }   /* set in capitals */ if (r === undefined) return null; const a = s.indexOf(t); return s.slice(0, a) + r + s.slice(a + t.length); };
 const near = (t, up) => { const r = one(t); return r === null ? null : up ? r.charAt(0).toLocaleUpperCase(cur) + r.slice(1) : r.charAt(0).toLocaleLowerCase(cur) + r.slice(1); };
