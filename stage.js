@@ -13,7 +13,7 @@
 const TAU = Math.PI * 2;
 export function makeStage({ THREE, group, ZR, hw, hd, H, lean = false }) {
   const NB = 4, NS = lean ? 3 : 6, N = NB + NS, U = { uStP: { value: Array.from({ length: N }, () => new THREE.Vector3(0, -99, 0)) }, uStC: { value: Array.from({ length: N }, () => new THREE.Color(0, 0, 0)) }, uStR: { value: new Array(N).fill(.6) }, uStW: { value: new THREE.Color(0, 0, 0) }, uStOn: { value: 0 } };
-  const neon = (h, out) => { const f = k => Math.min(1, Math.pow(.5 + .5 * Math.cos(TAU * (h + k)), 1.5) * 1.35); return out.setRGB(f(0), f(.33), f(.67)); }, add = o => { o.frustumCulled = false; o.raycast = () => {}; o.visible = false; group.add(o); return o; }, col = new THREE.Color(), v3 = new THREE.Vector3(), aim = new THREE.Vector3();
+  const neon = (h, out) => { const f = k => Math.min(1, Math.pow(.5 + .5 * Math.cos(TAU * (h + k)), 1.5) * 1.35); return out.setRGB(f(0), f(.67), f(.33)); }, add = o => { o.frustumCulled = false; o.raycast = () => {}; o.visible = false; group.add(o); return o; }, col = new THREE.Color(), v3 = new THREE.Vector3(), aim = new THREE.Vector3();
   /* a cone from its lamp to where it lands */
   const geo = new THREE.ConeGeometry(1, 1, lean ? 20 : 30, 1, true).translate(0, -.5, 0).rotateX(-Math.PI / 2);
   const cone = () => add(new THREE.Mesh(geo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uC: { value: new THREE.Color() }, uI: { value: 0 } },

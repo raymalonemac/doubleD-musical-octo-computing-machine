@@ -170,7 +170,7 @@ const goVR = async () => { enter(); try { await inside(await navigator.xr.reques
 /* on a headset VR is the app: the browser itself offers to go in, and coming out of VR brings back the first page */
 const offer = () => { if (QUEST && navigator.xr.offerSession) navigator.xr.offerSession('immersive-vr', VR).then(inside).catch(() => {}); };
 renderer.xr.addEventListener('sessionstart', () => { let_go(); camera.position.set(0, 0, 0); camera.rotation.set(0, 0, 0); seat.to(E.x); seat.v = 0; seat.wait = 10; seat.group.visible = true; const ref = renderer.xr.getReferenceSpace(); if (ref) ref.addEventListener('reset', () => { seat.wait = 3; }); }); renderer.xr.addEventListener('sessionend', () => { let_go(); board.visible = false; seat.group.visible = false; rig.rotation.y = 0; camera.fov = 62; size(); home(); E.x = seat.x; if (QUEST || outNow) { outNow = false; leave(); if (toFilms) { toFilms = false; showFilms(); } else offer(); } });
-$('turn').onclick = () => { const w = space.round; E.v = 0; E.x = w.walls[(w.wallAt(E.x) + 1) % 4]; };
+$('turn').onclick = () => { const w = space.round; E.v = 0; E.x = w.walls[(w.wallAt(E.x) + 1) % w.walls.length]; };
 $('sit').onclick = () => { const x = E.x; home(); E.x = x; };   /* back to the distance from which all is seen */
 /* the way out: everything goes quiet, and the first page is back */
 let outNow = false; const goOut = () => { if (!inVR()) return leave(); outNow = true; renderer.xr.getSession().end(); };

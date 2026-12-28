@@ -9,6 +9,7 @@ import { exitTex } from './town-rooms.js';
 import { filmPlate } from './film.js';
 import { roomLight } from './photo.js';
 import { HEADSET2 } from './lean.js';
+import { PITCH } from './round.js';
 export const EYE = 1.5, AWAY = 1.62;
 const TOP = EYE - .8;   /* from the eyes of somebody who sits down to what they sit on */
 export function makeSeat(THREE, scene, { round }) {
@@ -16,9 +17,9 @@ export function makeSeat(THREE, scene, { round }) {
   const steel = std({ color: '#aeb3b9', roughness: .26, metalness: 1 }), dark = std({ color: '#1d1f22', roughness: .45, metalness: .7 }), hide = std({ color: '#8a4a26', roughness: .52, envMapIntensity: .45 }), brass = std({ color: '#caa25a', roughness: .25, metalness: 1 });
   const fixed = new THREE.Group(), seat = new THREE.Group(), add = (to, g, m, x, y, zz) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, zz); o.raycast = () => {}; o.receiveShadow = true; to.add(o); return o; };
   /* two rails that go round the room, on their sleepers */
-  const track = off => { const L = [], A = 4.88, B = 1.38, r = .62, arc = (cx, cz, a0) => { for (let i = 0; i <= 8; i++) { const a = a0 + i / 8 * P / 2; L.push(new THREE.Vector3(cx + Math.cos(a) * (r + off), .052, cz + Math.sin(a) * (r + off))); } }; arc(A - r, -B + r, -P / 2); arc(A - r, B - r, 0); arc(-A + r, B - r, P / 2); arc(-A + r, -B + r, P); return new THREE.CatmullRomCurve3(L, true, 'centripetal'); };
-  for (const s of [-1, 1]) add(fixed, new THREE.TubeGeometry(track(s * .21), 220, .017, HEADSET2 ? 8 : 14, true), steel, 0, 0, 0);
-  { const c = track(0), n = 36, g = new THREE.CapsuleGeometry(.02, .5, 4, 10).rotateX(P / 2).scale(1.9, .8, 1), o = new THREE.InstancedMesh(g, dark, n), m = new THREE.Matrix4(), q = new THREE.Vector3(), u = new THREE.Vector3(); for (let i = 0; i < n; i++) { c.getPointAt(i / n, q); c.getTangentAt(i / n, u); m.makeRotationY(Math.atan2(-u.z, u.x)); m.setPosition(q.x, .024, q.z); o.setMatrixAt(i, m); } o.raycast = () => {}; o.frustumCulled = false; fixed.add(o); }
+  const LEN = 32 * PITCH, track = off => new THREE.CatmullRomCurve3(Array.from({ length: 96 }, (_, i) => { const q = round.stand(i / 96 * LEN, AWAY + off); return new THREE.Vector3(q.x, .052, q.z); }), true, 'centripetal');
+  for (const s of [-1, 1]) add(fixed, new THREE.TubeGeometry(track(s * .21), 320, .017, HEADSET2 ? 8 : 14, true), steel, 0, 0, 0);
+  { const c = track(0), n = 64, g = new THREE.CapsuleGeometry(.02, .5, 4, 10).rotateX(P / 2).scale(1.9, .8, 1), o = new THREE.InstancedMesh(g, dark, n), m = new THREE.Matrix4(), q = new THREE.Vector3(), u = new THREE.Vector3(); for (let i = 0; i < n; i++) { c.getPointAt(i / n, q); c.getTangentAt(i / n, u); m.makeRotationY(Math.atan2(-u.z, u.x)); m.setPosition(q.x, .024, q.z); o.setMatrixAt(i, m); } o.raycast = () => {}; o.frustumCulled = false; fixed.add(o); }
   /* a cushion: a rounded outline, blown up a little */
   const pad = (w, h, r, d, bev) => { const s = new THREE.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: bev, bevelThickness: bev, bevelSegments: 6, curveSegments: 10 }).translate(0, 0, -d / 2); };
   const tube = (pts, r, m) => add(seat, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(q => new THREE.Vector3(...q))), S * 2, r, 10), m, 0, 0, 0);
@@ -41,10 +42,10 @@ export function makeSeat(THREE, scene, { round }) {
   scene.add(fixed, seat); seat.visible = false;
 
   const st = { x: 0, v: 0, away: 0, wait: 0, yaw: 0, near: 0, off: new THREE.Vector3(), group: seat, exit, rec, tape }, h = new THREE.Vector3(), d = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), sat = { x: 0, z: 0, yaw: 0 };
-  const put = () => { Object.assign(sat, round.stand(st.x, AWAY, true)); seat.position.set(sat.x + Math.sin(sat.yaw) * st.away, 0, sat.z + Math.cos(sat.yaw) * st.away); seat.rotation.y = sat.yaw; };
+  const put = () => { Object.assign(sat, round.stand(st.x, AWAY)); seat.position.set(sat.x + Math.sin(sat.yaw) * st.away, 0, sat.z + Math.cos(sat.yaw) * st.away); seat.rotation.y = sat.yaw; };
   st.to = x => { const was = st.x; st.x = round.wrap(x); put(); for (const w of wheels) w.rotation.z -= (x - was) / .029; return st.x; };
   /* the next wall, at once */
-  st.wall = n => { st.v = 0; st.away = 0; const i = round.wallAt(st.x); return st.to(round.walls[(i + n + 4) % 4]); };
+  st.wall = n => { st.v = 0; st.away = 0; const i = round.wallAt(st.x); return st.to(round.walls[(i + n + round.walls.length) % round.walls.length]); };
   /* where the head is now becomes the place on the seat, facing the wall */
   st.sit = (rig, camera) => { h.copy(camera.position); d.set(0, 0, -1).applyQuaternion(camera.quaternion); st.near = -(Math.hypot(d.x, d.z) > .2 ? Math.atan2(-d.x, -d.z) : 0); h.applyAxisAngle(UP, st.near); st.off.set(-h.x, EYE - h.y, -h.z); st.away = 0; st.v = 0; };
   /* push: -1 … 1, how hard it is sent along; it starts and stops gently. In a corner the seat turns smoothly under you, but the room turns by small steps: nobody gets dizzy */
