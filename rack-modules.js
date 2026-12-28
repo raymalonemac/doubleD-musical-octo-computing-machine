@@ -16,6 +16,7 @@ import * as CORE from './beat-core.js';
 import { tape } from './recorder.js';
 import { makeKeys } from './rack-keys.js';
 import { make2600 } from './rack-2600.js';
+import { makeNebule } from './rack-nebule.js';
 import { makeTwo, casesOf } from './rack-two.js';
 import { SCALES, ROOTS, makeSeed, resolve } from './bass-pattern.js';
 const P = Math.PI, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), SANS = '"Avenir Next", "Helvetica Neue", Arial, sans-serif';
@@ -503,7 +504,7 @@ for (const [id, wide] of [['tresses', 60.96], ['shimmers', 71.12], ['leeloo', 17
 const BOXP = i => [13 + (i % 8) * 15.4, i < 8 ? 17 : 53]; MODULES.boite = { w: 160, h: 70, tone: 'graphite', title: 'BOÎTE DE SCÈNE', at: [66, 65.5, 4], col: '#5fa8ff', scr: [6, 28, 122, 14], ctl: [], jacks: [...Array.from({ length: 16 }, (_, i) => ['i' + i, 'in', ...BOXP(i), '']), ['clk0', 'out', 146, 24, 'CLOCK'], ['rst0', 'out', 146, 52, 'RESET']], say: () => '',
   make(ac, k, X) { const h = X.hub(), g = [h.clk, h.rst].map(o => { const q = gainOf(ac, 1); o.connect(q); return q; }); return { in: {}, out: { clk0: g[0], rst0: g[1] }, set() {}, hush() {}, stop() { h.clk.disconnect(g[0]); h.rst.disconnect(g[1]); } }; },
   draw(g, W, H, m) { clear(g, W, H); const u = m.free ? m.free() : []; for (let i = 0; i < 16; i++) if (!u[i]) word(g, String(i + 1), (BOXP(i)[0] - 6) / 122 * W, i < 8 ? H * .3 : H * .76, H * .36, '#9cc9ff', 'center'); } }; MODULES.boite2 = { ...MODULES.boite }; MODULES.boite3 = { ...MODULES.boite }; MODULES.boite4 = { ...MODULES.boite };
-export const SECOND = ['ruban', 'sirene', 'eperon', 'boreal', 'tandem', 'maree', 'deuxmille', 'boite2']; Object.assign(MODULES, makeKeys({ part, eyeOf, clear, scope, word }), make2600({ part, eyeOf, clear, scope, word }));
+export const SECOND = ['ruban', 'sirene', 'eperon', 'boreal', 'tandem', 'nebule', 'deuxmille', 'boite2']; Object.assign(MODULES, makeKeys({ part, eyeOf, clear, scope, word }), make2600({ part, eyeOf, clear, scope, word }), makeNebule({ part, eyeOf, clear, scope, word }));
 /* the one great case, a gentle curve of seven faces from left to right; on each, three rows of sixty holes. The scope is in the very middle */
 export const ARC = [
   [['cadence', 'calcul', 'compresseur'], ['metro', 'harmonie', 'morphose'], ['euclide', 'melange', 'amis']],
@@ -524,7 +525,9 @@ export const JAM2 = [['billes', 't3', 'tresses', 'trig'], ['billes', 'x3', 'tres
 
 /* patches made before the three great machines were remade (Dec 26, 2026) are read as they were meant */
 const legacy303 = d => { if (!d || d.rack >= 4 || !d.k) return d; const k = JSON.parse(JSON.stringify(d.k)), B = { cut: .38, res: .72, env: .5, dec: .45, notes: .75, accs: .45, sli: .31, octv: .15, ...(k.bass || {}) }; if (k.bass || (d.c || []).some(w => /^bass\./.test(w[0] + w[1]) || /^bass\./.test(w[1]))) { B.cut = clamp(Math.log(70 * Math.pow(2, B.cut * 5.4) / 40) / Math.log(200), 0, 1); B.dec = clamp(((.03 + B.dec * B.dec * .9) / .3 - .05) / 1.45, 0, 1); B.bars = 0; B.vari = 0; delete B.acc; for (let i = 0; i < 16; i++) delete B['m' + i]; k.bass = B; } return { ...d, k }; };
-export const legacy = d => legacy303(older(d));
+/* patches made when a table of pads stood where Nébule is now: its line of notes and its cables go to Nébule's own line */
+const oldTable = d => { if (!d || !d.k || typeof d.k !== 'object' || !(Object.hasOwn(d.k, 'maree') || (d.c || []).some(w => Array.isArray(w) && w.some(x => /^maree\./.test(x))))) return d; const { maree: M = {}, ...k } = d.k, to = x => /^maree\./.test(x) ? 'nebule.' + ({ kit: 'l', syn: 'l' }[x.slice(6)] || x.slice(6)) : x; if (!k.nebule) { const N = k.nebule = {}; for (const q of ['run', 'vol', 'sc', 'tq', 'oc', 'le', 'sw', 'bpm']) if (typeof M[q] === 'number') N[q] = M[q]; for (let s = 0; s < 16; s++) { let r = -1; for (let i = 0; i < 8; i++) if ((M['w' + i] | 0) >> s & 1) r = i; N['s' + s] = r < 0 ? 0 : 1; N['n' + s] = Math.max(0, r) / 7; } } return { ...d, k, c: (d.c || []).map(w => Array.isArray(w) ? w.map(x => typeof x === 'string' ? to(x) : x) : w) }; };
+export const legacy = d => oldTable(legacy303(older(d)));
 const older = d => { if (!d || d.rack >= 3 || !d.k) return d; const k = JSON.parse(JSON.stringify(d.k)), M = MODULES, P = k.pulsation, F = k.fluide, L = k.lyre, on = (o, n) => o && typeof o[n] === 'number' && isFinite(o[n]);
   if (P) { const w = {}; [0x1111, 0x4a48, 0x1010, 0x5555].forEach((p, c) => { M.pulsation.lay(w, c, on(P, 'p' + c) ? P['p' + c] : p); delete P['p' + c]; }); Object.assign(P, w); const beat = 60 / bpmOf(on(P, 'bpm') ? P.bpm : .613); P.tm = clamp(Math.log(DIV[notch(on(P, 'tm') ? P.tm : 2 / 7, 7)][1] * beat / .004) / Math.log(600), 0, 1); if (on(P, 'dr')) P.dm = .5; if (on(P, 'lr')) { const hz = .1 * Math.pow(50000, P.lr); P.lw = hz < 4 ? 0 : hz < 100 ? 1 : 2; P.lr = clamp(Math.log(hz / [.02, .5, 20][P.lw]) / Math.log(250), 0, 1); } if (P.hold) { P.latch = 1; for (const c of [0, 1, 2, 3]) P['k' + c] = 1; } delete P.hold; }
   if (F) { if (on(F, 'eng')) F.eng = notch(F.eng, 5) / 11; if (on(F, 'oct')) F.oct = (notch(F.oct, 4) + 1) / 6; if (on(F, 'fx')) F.fx = clamp((F.fx * 48 - 6) / 36, 0, 1); if (on(F, 'fy')) F.fy = F.fy / 2; if (on(F, 'vib')) { F.hx = F.vib * .7; delete F.vib; } }
