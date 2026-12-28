@@ -189,7 +189,8 @@ const ALL = [
 ];
 /* one key for the whole patch. The chords are in the key of the line, the bass plays the root of the chord that is heard, chance climbs the same scale, strings, bells and drones are tuned to it: whatever is random, nothing is out of tune */
 const SCALE7 = [[0, 2, 3, 5, 7, 8, 10], [0, 2, 4, 5, 7, 9, 11], [0, 2, 3, 5, 7, 9, 10], [0, 1, 3, 5, 7, 8, 10], [0, 2, 3, 5, 7, 8, 11]], WAY = [[0, 4, 5, 3], [0, 5, 3, 4], [0, 3, 0, 4], [0, 6, 5, 4], [1, 4, 0, 0], [0, 2, 3, 5]];
-export const octaves = (w, S) => { for (const [m, c, n] of [['shimmers', 'pitch', 60], ['tresses', 'pitch', 96], ['leeloo', 'coarse', 60]]) if (S[m + '.' + c] !== undefined && w.some(q => q.endsWith('>' + m + '.voct'))) S[m + '.' + c] = .5 + Math.round((S[m + '.' + c] - .5) * n / 12) * 12 / n; };
+/* strings, voices and bells stand whole octaves away from what they are told to play, never a tritone */
+export const octaves = (w, k) => { for (const [m, c, n] of [['shimmers', 'pitch', 60], ['tresses', 'pitch', 96], ['leeloo', 'coarse', 60]]) if (k[m] && k[m][c] !== undefined && w.some(q => q.endsWith('>' + m + '.voct'))) k[m][c] = .5 + Math.round((k[m][c] - .5) * n / 12) * 12 / n; };
 const inKey = (w, S) => {
   const has = r => w.some(q => r.test(q)), harm = has(/^harmonie\.n/), line = S['nebule.tq'] !== undefined, K = Math.round((line ? S['nebule.tq'] : S['harmonie.rt'] ?? 0) * 11), mode = Math.round((harm ? S['harmonie.sc'] ?? .25 : line ? S['nebule.sc'] : .25) * 4);   /* 0 penta, 1 minor, 2 major, 3 dorian, 4 oriental */
   if (harm) { const sc = S['harmonie.sc'] = [0, 0, .25, .5, 1][mode]; S['harmonie.rt'] = K / 11;
@@ -199,9 +200,10 @@ const inKey = (w, S) => {
   if (S['melody.n'] && K) S['melody.n'] = S['melody.n'].map((_, i, a) => a[(i - K + 12) % 12]);
   if (has(/^arpenteur/)) { const c = Math.round((S['arpenteur.c0'] ?? .2) * 7); S['arpenteur.c3'] = has(/^metro\.cv>arpenteur/) ? 0 : K / 11; S['arpenteur.c0'] = (has(/^metro\.cv>arpenteur/) ? 6 : mode === 2 ? { 0: 1, 2: 3, 5: 3 }[c] ?? c : { 1: 0, 3: 2, 7: 5 }[c] ?? c) / 7; }
   if (has(/^lyre\.out/)) [0, 7.05, 12.04, 19, 11.96, 19.04, 24, 31.05].forEach((n, i) => { S['lyre.t' + i] = (15 + (K > 7 ? K - 12 : K) + n) / 72; });
-  if (S['boreal.vol']) S['boreal.vol'] = Math.min(1, S['boreal.vol'] * 1.35);   /* it sat too far behind */
-  if (mode === 4) S['bass.scale'] ??= 1; octaves(w, S);
+  if (S['boreal.vol']) S['boreal.vol'] = Math.min(1, S['boreal.vol'] * 1.35);   /* they sat too far behind */
+  for (const [m, x] of [['tandem', 1.35], ['lyre', 1.4]]) if (S[m + '.vol'] && !w.includes(m + '.l>mix.i1')) S[m + '.vol'] = Math.min(1, S[m + '.vol'] * x);
+  if (mode === 4) S['bass.scale'] ??= 1;
 };
 /* the parts are put together: each cable once, the sounds one after the other, the last word to the last. Each machine starts at the loudness that sits well with the drums */
 const LOUD = { deuxmille: .72, boreal: .88, sirene: .86, leeloo: .5, tresses: .5, ruban: .68 };
-export const more = P => ALL.map(([name, bpm, ...L]) => { const w = [...new Set((C + 'mix.clk ' + L.map(q => q[0]).join(' ')).trim().split(/\s+/))], level = {}; for (const q of w) { const m = /^(\w+)\..*>mix\.i(\d+)$/.exec(q); if (m && LOUD[m[1]]) level['mix.v' + m[2]] = LOUD[m[1]]; } const S = Object.assign(level, ...L.map(q => q[1])); inKey(w, S); return P(name, bpm, w.join(' '), S); });
+export const more = P => ALL.map(([name, bpm, ...L]) => { const w = [...new Set((C + 'mix.clk ' + L.map(q => q[0]).join(' ')).trim().split(/\s+/))], level = {}; for (const q of w) { const m = /^(\w+)\..*>mix\.i(\d+)$/.exec(q); if (m && LOUD[m[1]]) level['mix.v' + m[2]] = LOUD[m[1]]; } const S = Object.assign(level, ...L.map(q => q[1])); inKey(w, S); const e = P(name, bpm, w.join(' '), S); octaves(w, e.d.k); return e; });
