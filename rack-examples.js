@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------------
-   ONE HUNDRED AND SEVENTY-EIGHT PATCHES TO GO THROUGH (Dec 25 to 27, 2026), one at each press of the
+   ONE HUNDRED AND SEVENTY-SIX PATCHES TO GO THROUGH (Dec 25 to 27, 2026), one at each press of the
    key EXEMPLE. Each is written short:
 
      P(name, beats a minute, 'from.jack>to.jack …', { 'module.control': value })
@@ -39,7 +39,6 @@ const LEVEL = {
   "Insectes la nuit": { 0: .34, 3: .62, 4: .26 },
   "Berceuse": { 0: .53, 3: .7, 4: .7 },
   "Drone cosmique": { 0: .34, 3: .61, 4: .61 },
-  "Gamelan": { 0: .44, 3: .44, 4: .44, 5: .44 },
   "Funk cassé": { 0: .73, 1: .73, 3: .51, 4: .35 },
   "Bataille de lasers": { 1: .92, 3: .64, 4: .64 },
   "Dinosaures en rythme": { 0: .76, 1: .63, 3: 1, 4: 1 },
@@ -61,7 +60,6 @@ const LEVEL = {
   "Mémoire de machine": { 1: .92, 3: .92, 4: .64 },
   "Le vent dans les câbles": { 3: .89, 4: .89, 5: .62 },
   "Quatre amis en marche": { 1: .73, 3: .73 },
-  "Fluide lunaire": { 3: .83, 4: .83 },
   "Cumbia robotique": { 0: .93, 1: .93, 3: .77 },
   "Tempête magnétique": { 0: .74, 3: .74, 4: .41 },
   "Boîte à musique cassée": { 3: .88, 4: .88, 5: .61 },
@@ -231,8 +229,6 @@ export const EXAMPLES = [
     { 'melody.n': MAJOR, 'melody.dens': .5, 'melody.vary': .15, 'duo.p0': .57, 'duo.s0': .08, 'env.a': .22, 'env.d': .6, 'env.s': .1, 'env.r': .7, 'echo.time': 3 / 7, 'echo.fb': .5, 'echo.wet': .45, 'shimmers.damp': .75, 'shimmers.bright': .3, 'shimmers.pitch': .4, 'mix.p3': .15, 'mix.p4': .85, 'mix.r3': .5, 'mix.r4': .5, 'mix.v0': .55 }),
   P('Drone cosmique', 60, SEQ + 'duo.a>trio.in eight.e4>trio.cvin eight.e6>trio.gapin trio.all>mix.i3 duo.b>dfilt.i0 eight.e5>dfilt.v0 dfilt.m>shift.in shift.up>mix.i4 poly.x>vcf.in eight.e3>vcf.cvin vcf.out>mix.i0 duo.a>scope.i0 poly.y>scope.i1',
     { 'duo.p0': .2857, 'duo.p1': .3694, 'duo.s0': .8, 'duo.s1': .6, 'duo.f1': .54, 'trio.cut': .45, 'trio.res': .55, 'trio.cv': .35, 'eight.rate': .3, 'eight.shape': .5, 'shift.hz': .53, 'shift.fb': .5, 'shift.wet': .5, 'poly.pitch': .5, 'poly.n': .26, 'poly.roll': .2, 'vcf.cut': .4, 'vcf.cv': .3, 'mix.r3': .6, 'mix.r4': .7, 'mix.v0': .4, 'mix.rv': .8 }),
-  P('Gamelan', 104, SEQ + BALL + DIV + 'billes.t1>leeloo.gate billes.x1>leeloo.voct billes.t3>shimmers.strum billes.x3>shimmers.voct leeloo.l>mix.i3 leeloo.r>mix.i4 shimmers.odd>mix.i5 div.d16>tresses.trig tresses.out>mix.i0',
-    { 'leeloo.strike': .85, 'leeloo.mallet': .35, 'leeloo.geom': .62, 'leeloo.bright': .6, 'leeloo.damp': .65, 'leeloo.space': .45, 'leeloo.coarse': .4, 'billes.dv': .5, 'billes.len': 6 / 7, 'billes.st': .85, 'shimmers.struct': .72, 'shimmers.bright': .55, 'shimmers.damp': .55, 'tresses.eng': 20, 'tresses.pitch': .2, 'tresses.harm': .7, 'tresses.morph': .85, 'mix.r5': .4 }),
   P('Funk cassé', 98, RIDE + LOW + 'bass.out>mix.i0 beat.mix>mix.i1 bass.gate>env.gate noise.noise>vca.in env.out>vca.cvin vca.out>vcf.in bass.cv>vcf.voct vcf.out>mix.i4 bass.acco>tresses.trig bass.cv>tresses.voct tresses.out>mix.i3',
     { 'bass.key': 90125, 'bass.cut': .34, 'bass.res': .6, 'bass.env': .7, 'bass.dec': .25, 'bass.octv': .35, 'bass.scale': .25, 'beat.0': 'X..x..X...x..X..', 'beat.1': '....X..x.x..X..x', 'beat.4': 'xxx.x.xxx.x.xxx.', 'beat.5': '..........x.....', 'beat.swing': .45, 'env.a': 0, 'env.d': .2, 'env.s': 0, 'vcf.cut': .6, 'vcf.res': .75, 'tresses.eng': 14, 'tresses.pitch': .5, 'mix.v4': .35, 'mix.v3': .5, 'mix.d3': .35 }),
   P('Bataille de lasers', 126, RIDE + DICE + 'dice.o2>env.gate env.out>vco.fmin vco.saw>vca.in env.out>vca.cvin vca.out>shift.in noise.sh>shift.cv dice.o1>noise.trg shift.up>mix.i3 shift.dn>mix.i4 beat.mix>mix.i1',
@@ -265,7 +261,6 @@ export const EXAMPLES = [
   P('Mémoire de machine', 128, SEQ + REG + KIT + 'registre.cv>tresses.voct registre.p>tresses.trig tresses.out>echelle.in lfo.tri>echelle.cvin echelle.lp>mix.i3 registre.n>shimmers.strum registre.cv>shimmers.voct shimmers.odd>mix.i4', { 'registre.lock': .9, 'registre.len': 1, 'registre.rg': .45, 'tresses.eng': 9, 'tresses.pitch': .4, 'echelle.cut': .45, 'echelle.res': .5, 'lfo.rate': .16, 'euclide.0': [4, 16, 0], 'euclide.1': [5, 16, 3], 'euclide.2': [7, 16, 2], 'mix.d3': .4, 'mix.r4': .6, 'mix.v4': .5 }),
   P('Le vent dans les câbles', 60, SEQ + 'noise.noise>bandes.in eight.e4>bandes.cv bandes.odd>mix.i3 bandes.even>mix.i4 noise.noise>deuxpics.in eight.e6>deuxpics.cvin deuxpics.out>mix.i5', { 'noise.col': .6, 'bandes.b': [.1, .1, .3, .6, .7, .5, .4, .2, .1, 0], 'eight.rate': .45, 'eight.shape': .5, 'deuxpics.cu': .4, 'deuxpics.re': .85, 'deuxpics.ga': .3, 'deuxpics.cv': .35, 'mix.p3': 0, 'mix.p4': 1, 'mix.r5': .8, 'mix.v5': .5, 'mix.rv': .8 }),
   P('Quatre amis en marche', 110, SEQ + DIV + 'div.d4>amis.trg vco.saw>qvca.i0 duo.a>qvca.i1 duo.b>qvca.i2 poly.x>qvca.i3 amis.o0>qvca.c0 amis.o1>qvca.c1 amis.o2>qvca.c2 amis.o3>qvca.c3 seq.cv>vco.voct seq.cv>duo.v0 qvca.mix>mix.i3 div.d4>tambours.g0 tambours.o0>mix.i1', { 'amis.cy': 0, 'amis.te': .36, 'amis.it': .8, 'amis.fo': .05, 'seq.s': [0, 0, 0, 0, 5, 5, 7, 7], 'duo.p0': .4286, 'duo.p1': .5119, 'poly.pitch': .667, 'mix.r3': .5, 'mix.d3': .4 }),
-  P('Fluide lunaire', 72, SEQ + SONG + 'melody.cv>fluide.voct melody.gate>fluide.gin eight.e4>fluide.cv fluide.l>mix.i3 fluide.r>mix.i4', { 'fluide.f': 1, 'fluide.latch': 1, 'fluide.fx': .5, 'fluide.fy': .7, 'fluide.eng': .4, 'fluide.gl': .6, 'fluide.sp': .8, 'fluide.vib': .3, 'melody.n': PENTA, 'melody.dens': .3, 'melody.oct': .5, 'eight.rate': .4, 'eight.shape': .5, 'mix.p3': .1, 'mix.p4': .9, 'mix.r3': .6, 'mix.r4': .6, 'mix.rv': .8 }),
   P('Cumbia robotique', 94, RIDE + LOW + 'bass.out>mix.i0 beat.mix>mix.i1 dice.o1>tresses.trig ' + DICE + 'registre.cv>tresses.voct seq.clko>registre.clk tresses.out>mix.i3', { 'bass.key': 777, 'bass.notes': .5, 'bass.cut': .3, 'bass.res': .4, 'beat.0': 'X...X...X...X...', 'beat.4': 'x.xxx.xxx.xxx.xx', 'beat.3': '..x..x....x..x..', 'beat.1': '....x.......x...', 'tresses.eng': 19, 'tresses.pitch': .55, 'registre.lock': .96, 'dice.c1': .6, 'mix.d3': .4, 'mix.v3': .6 }),
   P('Tempête magnétique', 132, SEQ + PUL + GRO + 'pulsation.out>mix.i0 gronde.out>echelle.in pulsation.y>echelle.cvin echelle.bp>mix.i3 pulsation.d0>compresseur.side echelle.hp>compresseur.in compresseur.out>mix.i4', { 'pulsation.p0': 'x...x...x...x..x', 'pulsation.p2': '....x.......x...', 'pulsation.p3': 'x.xxx.xxx.xxx.xx', 'pulsation.dr': .6, 'pulsation.ch': .3, 'gronde.alg': 5 / 7, 'gronde.q0': 15, 'gronde.q2': 10, 'echelle.cut': .5, 'echelle.res': .6, 'echelle.cv': .3, 'compresseur.th': .15, 'compresseur.ra': .8, 'mix.v4': .4, 'mix.d3': .35 }),
   P('Boîte à musique cassée', 88, SEQ + BALL + 'billes.t1>leeloo.gate billes.x1>harmonie.voct harmonie.q>leeloo.voct leeloo.l>nuages.in nuages.l>mix.i3 nuages.r>mix.i4 billes.t3>shimmers.strum harmonie.q>shimmers.voct shimmers.even>mix.i5', { 'harmonie.sc': .25, 'harmonie.rt': .27, 'leeloo.strike': .8, 'leeloo.geom': .7, 'leeloo.coarse': .6, 'leeloo.damp': .55, 'billes.jt': .35, 'nuages.ta': .3, 'nuages.we': .5, 'nuages.ha': .75, 'shimmers.pitch': .6, 'mix.p3': .1, 'mix.p4': .9, 'mix.r3': .5, 'mix.r4': .5, 'mix.v5': .5 }),
