@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------------------
    WHERE EACH MODULE COMES FROM (Dec 28, 2026), for the « i » of each: the real
-   instrument it is a clone of (C), that gave it its idea (I), or that it only
+   instrument that gave it its idea (I), or that it only
    resembles, for what everybody makes (L). [ how, name, maker, page ].
    Every page was looked at on that day. The names belong to their makers; what
    is drawn and heard here is our own.
@@ -13,10 +13,10 @@ export const ORIGINS = {
   env: ["L", "A-140 ADSR", "Doepfer", D + "a140.htm"],
   lfo: ["L", "A-145 LFO", "Doepfer", D + "a145.htm"],
   noise: ["L", "A-118 Noise / Random", "Doepfer", D + "a118.htm"],
-  billes: ["C", "Marbles", "Mutable Instruments", U + "marbles/"],
-  tresses: ["C", "Plaits", "Mutable Instruments", U + "plaits/"],
-  shimmers: ["C", "Rings", "Mutable Instruments", U + "rings/"],
-  leeloo: ["C", "Elements", "Mutable Instruments", U + "elements/"],
+  billes: ["I", "Marbles", "Mutable Instruments", U + "marbles/"],
+  tresses: ["I", "Plaits", "Mutable Instruments", U + "plaits/"],
+  shimmers: ["I", "Rings", "Mutable Instruments", U + "rings/"],
+  leeloo: ["I", "Elements", "Mutable Instruments", U + "elements/"],
   seq: ["L", "A-155 Sequencer", "Doepfer", D + "a155.htm"],
   out: ["L", "Outs", "Intellijel", I + "outs/"],
   melody: ["I", "meloDICER", "Vermona", "https://www.thomann.co.uk/vermona_modular_melodicer.htm"],
@@ -44,8 +44,8 @@ export const ORIGINS = {
   midi: ["L", "A-190-1 MIDI to CV", "Doepfer", D + "a190.htm"],
   hits: ["L", "A-164 Manual Gate", "Doepfer", D + "a164.htm"],
   tubes: ["L", "A-197-1 Analog Meter", "Doepfer", D + "a197.htm"],
-  bass: ["C", "TB-303", "Roland", W + "Roland_TB-303"],
-  beat: ["C", "TR-1000", "Roland", "https://www.roland.com/ca/products/tr-1000/"],
+  bass: ["I", "TB-303", "Roland", W + "Roland_TB-303"],
+  beat: ["I", "TR-1000", "Roland", "https://www.roland.com/ca/products/tr-1000/"],
   cadence: ["I", "Pamela’s PRO Workout", "ALM Busy Circuits", "https://busycircuits.com/pages/alm034"],
   calcul: ["I", "MATHS", "Make Noise", M + "maths/"],
   compresseur: ["L", "Jellysquasher", "Intellijel", I + "jellysquasher/"],
@@ -68,10 +68,10 @@ export const ORIGINS = {
   essaim: ["L", "Plaits, swarm model", "Mutable Instruments", U + "plaits/"],
   piano: ["L", "A-173 Micro Keyboard", "Doepfer", D + "A1731.htm"],
   oiseau: ["L", "Thunder", "Buchla", W + "Buchla_Thunder"],
-  fluide: ["C", "Flux", "SOMA", "https://somasynths.com/flux/"],
-  lyre: ["C", "Lyra-8", "SOMA", "https://somasynths.com/lyra-organismic-synthesizer/"],
-  pulsation: ["C", "Pulsar-23", "SOMA", "https://somasynths.com/pulsar-23/"],
-  gronde: ["C", "Rumble of Ancient Times (ROAT)", "SOMA", "https://somasynths.com/roat/"],
+  fluide: ["I", "Flux", "SOMA", "https://somasynths.com/flux/"],
+  lyre: ["I", "Lyra-8", "SOMA", "https://somasynths.com/lyra-organismic-synthesizer/"],
+  pulsation: ["I", "Pulsar-23", "SOMA", "https://somasynths.com/pulsar-23/"],
+  gronde: ["I", "Rumble of Ancient Times (ROAT)", "SOMA", "https://somasynths.com/roat/"],
   scene: ["L", "Lighting console", "—", W + "Lighting_control_console"],
   mix: ["L", "16-channel mixing console", "—", W + "Mixing_console"],
   boite: ["L", "Stage box and snake", "—", W + "Snake_(audio)"],
@@ -83,8 +83,8 @@ export const ORIGINS = {
   eperon: ["I", "Pro-One", "Sequential Circuits", W + "Sequential_Circuits_Pro-One"],
   boreal: ["L", "Nord Lead", "Clavia", W + "Nord_Lead"],
   tandem: ["L", "Pro Soloist", "ARP", W + "ARP_Pro_Soloist"],
-  deuxmille: ["C", "2600", "ARP", W + "ARP_2600"],
-  nebule: ["C", "Nébule", "Ray Malone", "https://raymalonemac.github.io/nebule/"],
+  deuxmille: ["I", "2600", "ARP", W + "ARP_2600"],
+  nebule: ["I", "Nébule", "Ray Malone", "https://raymalonemac.github.io/nebule/"],
   trime: ["L", "STO", "Make Noise", M + "sto/"],
   gemeaux: ["I", "DPO", "Make Noise", M + "dpo/"],
   mousse: ["L", "Optomix", "Make Noise", M + "optomix/"],
@@ -286,4 +286,4 @@ export const ORIGINS = {
   sablier: ["L", "Triple Sloth", "Nonlinearcircuits", "https://modulargrid.net/e/nonlinearcircuits-triple-sloth"],
   fenetre: ["L", "A-161 Clock Sequencer", "Doepfer", D + "a161.htm"],
 };
-export const HOW = { C: 'Clone de', I: 'Inspiré de', L: 'Dans l’esprit de' };
+export const HOW = { I: 'Inspiré de', L: 'Dans l’esprit de' };
