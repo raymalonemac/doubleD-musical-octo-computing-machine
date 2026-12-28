@@ -6,6 +6,7 @@
    is drawn and heard here is our own.
    --------------------------------------------------------------------------- */
 const D = 'https://doepfer.de/', M = 'https://www.makenoisemusic.com/modules/', I = 'https://intellijel.com/shop/eurorack/', U = 'https://pichenettes.github.io/mutable-instruments-documentation/modules/', W = 'https://en.wikipedia.org/wiki/';
+import { ORIGINS_C } from './rack-origins-c.js';
 export const ORIGINS = {
   vco: ["L", "A-110-1 VCO", "Doepfer", D + "a110.htm"],
   vcf: ["L", "A-120 low pass", "Doepfer", D + "a120.htm"],
@@ -286,4 +287,5 @@ export const ORIGINS = {
   sablier: ["L", "Triple Sloth", "Nonlinearcircuits", "https://modulargrid.net/e/nonlinearcircuits-triple-sloth"],
   fenetre: ["L", "A-161 Clock Sequencer", "Doepfer", D + "a161.htm"],
 };
+for (const [id, q] of Object.entries(ORIGINS_C)) ORIGINS[id] ??= ['I', q.name, q.maker, q.url];
 export const HOW = { I: 'Inspiré de', L: 'Dans l’esprit de' };
