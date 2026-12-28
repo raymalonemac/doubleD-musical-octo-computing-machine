@@ -1,19 +1,20 @@
 /* ---------------------------------------------------------------------------
-   SEVENTY-FOUR PATCHES TO GO THROUGH (Dec 25 and 26, 2026), one at each press of the
+   ONE HUNDRED AND SEVENTY-FOUR PATCHES TO GO THROUGH (Dec 25 and 26, 2026), one at each press of the
    key EXEMPLE. Each is written short:
 
      P(name, beats a minute, 'from.jack>to.jack …', { 'module.control': value })
 
    In the values, 'seq.s' is eight notes in semitones from the middle, 'seq.g'
    which of them sound, 'melody.n' the weight of the twelve notes, 'beat.0' to
-   'beat.5' the lanes (kick, snare, clap, rim, hat, open) as sixteen letters.
+   'beat.9' the lanes (kick, snare, clap, rim, hat, open, toms, cymbals) as sixteen letters.
    The mixer always goes to the loudspeakers.
    --------------------------------------------------------------------------- */
+import { more } from './rack-examples2.js';
 const MINOR = [1, 0, .3, .8, 0, .5, 0, .9, 0, 0, .7, 0], PENTA = [1, 0, 0, .8, 0, .6, 0, 1, 0, 0, .8, 0], MAJOR = [1, 0, .5, 0, .9, .2, 0, 1, 0, .6, 0, .2], WHOLE = [1, 0, .7, 0, .8, 0, .6, 0, .7, 0, .5, 0];
-const P = (name, bpm, wires, set = {}) => {
+export const P = (name, bpm, wires, set = {}) => {
   const k = {}, put = (m, c, v) => { (k[m] ??= {})[c] = v; }, b = Math.log(bpm / 40) / Math.log(6); for (const m of ['seq', 'bass', 'beat', 'billes', 'pulsation', 'gronde']) put(m, 'bpm', b);
   let lanes = false; for (const [a, v] of Object.entries(set)) { const [m, c] = a.split('.'); if (a === 'seq.s') v.forEach((n, i) => put(m, 's' + i, (n + 12) / 24)); else if (a === 'seq.g') [...v].forEach((x, i) => put(m, 'g' + i, x === 'x' ? 1 : 0)); else if (a === 'melody.n') v.forEach((n, i) => put(m, 'n' + i, n)); else if (m === 'beat' && /^\d$/.test(c)) { lanes = true; [...v].forEach((x, i) => put(m, 'b' + c + '_' + i, x === 'X' ? 2 : x === 'x' ? 1 : 0)); } else put(m, c, v); }
-  if (lanes) for (let d = 0; d < 6; d++) if (!(('b' + d + '_0') in k.beat)) for (let i = 0; i < 16; i++) put('beat', 'b' + d + '_' + i, 0);
+  if (lanes) for (let d = 0; d < 10; d++) if (!(('b' + d + '_0') in k.beat)) for (let i = 0; i < 16; i++) put('beat', 'b' + d + '_' + i, 0);
   for (const [m, c] of [['bass', 'run'], ['beat', 'run'], ['pulsation', 'run'], ['gronde', 'seq']]) if (wires.includes(m + '.')) put(m, c, 1);
   for (const [a, v] of Object.entries(set)) if (a === 'metro.s') { delete k.metro.s; v.forEach((n, i) => put('metro', 's' + i, (n + 12) / 24)); } else if (a === 'metro.c') { delete k.metro.c; v.forEach((n, i) => put('metro', 'c' + i, n / 4)); } else if (a === 'bandes.b') { delete k.bandes.b; v.forEach((n, i) => put('bandes', 'b' + i, n)); } else if (/^pulsation\.p\d$/.test(a)) put('pulsation', a.slice(10), [...v].reduce((m, x, i) => m | (x === 'x' ? 1 << i : 0), 0)); else if (/^euclide\.\d$/.test(a)) { delete k.euclide[a[8]]; v.forEach((n, i) => put('euclide', 'flr'[i] + a[8], [n / 16, (n - 2) / 14, n / 15][i])); }   /* they are off until a patch wants them */
   return { name, d: { rack: 2, k, c: (wires + ' mix.l>out.l mix.r>out.r').trim().split(/\s+/).map(w => w.split('>')) } };
@@ -124,4 +125,5 @@ export const EXAMPLES = [
   P('Deux machines amoureuses', 126, SEQ + PUL + GRO + LOW + 'pulsation.out>mix.i0 bass.out>mix.i1 gronde.out>vcf.in bass.cv>vcf.voct pulsation.lfo>vcf.cvin vcf.out>gate.in bass.gate>gate.trg gate.out>mix.i3', { 'pulsation.p0': 'x...x...x...x...', 'pulsation.p1': '', 'pulsation.p2': '....x.......x...', 'pulsation.p3': '..x...x...x..xx.', 'pulsation.lr': .06, 'bass.key': 1984, 'bass.cut': .3, 'bass.res': .75, 'gronde.q0': 15, 'gronde.q1': 5, 'vcf.cut': .45, 'vcf.res': .5, 'vcf.cv': .3, 'gate.dec': .3, 'mix.v3': .5, 'mix.d3': .4, 'mix.pump': .35 }),
   P('Retour à la maison', 80, SEQ + CHO + REG + 'morphose.mix>echelle.in echelle.lp>mix.i3 registre.cv>harmonie.voct harmonie.q>shimmers.voct registre.p>shimmers.strum shimmers.odd>echo.in seq.clko>echo.clk echo.l>mix.i4 echo.r>mix.i5', { ...PAD, 'harmonie.sc': .25, 'harmonie.pr': 0, 'echelle.cut': .45, 'echelle.res': .2, 'registre.lock': .88, 'registre.rg': .5, 'shimmers.pitch': .6, 'shimmers.damp': .7, 'echo.wet': .4, 'echo.fb': .5, 'mix.p4': .1, 'mix.p5': .9, 'mix.v3': .7, 'mix.v4': .5, 'mix.v5': .5, 'mix.r3': .6, 'mix.r4': .5, 'mix.r5': .5 }),
   P('Feu d’artifice', 144, SEQ + BALL + PUL + KIT.replace('tambours.mix>mix.i1 ', '') + 'tambours.mix>compresseur.in compresseur.out>mix.i1 pulsation.out>mix.i0 billes.t1>tresses.trig billes.x1>tresses.voct tresses.out>pluie.in seq.clko>pluie.clk pluie.l>mix.i3 pluie.r>mix.i4 billes.t3>leeloo.gate billes.x3>leeloo.voct leeloo.l>mix.i5', { 'euclide.0': [4, 16, 0], 'euclide.1': [3, 16, 4], 'euclide.2': [9, 16, 0], 'pulsation.p0': '', 'pulsation.p1': 'x..x..x...x..x..', 'pulsation.p2': '', 'pulsation.p3': '..x...x...x...x.', 'tresses.eng': 18, 'tresses.pitch': .65, 'leeloo.geom': .65, 'leeloo.coarse': .65, 'pluie.fb': .5, 'mix.r5': .6, 'mix.v5': .45, 'mix.pump': .4 }),
+  ...more(P),
 ];
