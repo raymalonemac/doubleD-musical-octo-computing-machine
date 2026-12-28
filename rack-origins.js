@@ -84,6 +84,7 @@ export const ORIGINS = {
   eperon: ["I", "Pro-One", "Sequential Circuits", W + "Sequential_Circuits_Pro-One"],
   boreal: ["L", "Nord Lead", "Clavia", W + "Nord_Lead"],
   tandem: ["L", "Pro Soloist", "ARP", W + "ARP_Pro_Soloist"],
+  doyenne: ["I", "Matriarch", "Moog", "https://www.moogmusic.com/synthesizers/matriarch/"],
   deuxmille: ["I", "2600", "ARP", W + "ARP_2600"],
   nebule: ["I", "Nébule", "Ray Malone", "https://raymalonemac.github.io/nebule/"],
   trime: ["L", "STO", "Make Noise", M + "sto/"],
