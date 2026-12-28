@@ -176,5 +176,5 @@ const ALL = [
 ['Le grand départ', 128, kit('LINN', { k: 'X...X...X...X...', s: '....X.......X...', h: 'x.xxx.xxx.xxx.xx', x: 'X...............', t: '.............x.x' }), notes([-12, -12, 0, -12, -5, -12, 0, -9], 'xxxxxxxx', .45), mono('eperon', 'seq', 'seq', 0, { ...FAT, cu: .3 }), chords('boreal', 'gates', 3, SUPER, { sc: .25, pr: .4 }, 16), gates('x.....x...x.....', .7), line('7..5..4.2..4..5.', 'min', 0, .75), v('sirene', 'line', 'line', 5, { ...KEYSY, s: .6, vol: .45 }), lyre(7, { vol: .25 }), mix({ d3: .3, r3: .4, r4: .4, d5: .4, d6: .4, pump: .4 })],
 ];
 /* the parts are put together: each cable once, the sounds one after the other, the last word to the last. Each machine starts at the loudness that sits well with the drums */
-const LOUD = { boreal: .88, sirene: .86, leeloo: .5, ruban: .68 };
+const LOUD = { boreal: .88, sirene: .86, leeloo: .5, tresses: .5, ruban: .68 };
 export const more = P => ALL.map(([name, bpm, ...L]) => { const w = [...new Set((C + 'mix.clk ' + L.map(q => q[0]).join(' ')).trim().split(/\s+/))], level = {}; for (const q of w) { const m = /^(\w+)\..*>mix\.i(\d+)$/.exec(q); if (m && LOUD[m[1]]) level['mix.v' + m[2]] = LOUD[m[1]]; } return P(name, bpm, w.join(' '), Object.assign(level, ...L.map(q => q[1]))); });
