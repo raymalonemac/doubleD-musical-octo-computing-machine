@@ -20,7 +20,7 @@ registerProcessor('rack-tape', class extends AudioWorkletProcessor {
   process(I) { if (this.dead) return false; const L = I[0][0], R = I[0][1] || L, n = 128;
     if (this.on) { if (currentFrame !== this.next) this.lost += currentFrame - this.next; this.next = currentFrame + n; if (!this.b) { this.b = this.pool.pop() || new Float32Array(N * 2); this.i = 0; } const b = this.b; let i = this.i * 2; if (L) for (let k = 0; k < n; k++) { b[i++] = L[k]; b[i++] = R[k]; } else for (let k = 0; k < n * 2; k++) b[i++] = 0; if ((this.i += n) >= N) this.push(); }
     /* late: how far the sound is behind the clock on the wall, the best of each second */
-    const late = Date.now() - this.w0 - (currentFrame - this.f0) / sampleRate * 1000; if (late < this.best) this.best = late; if (++this.w >= sampleRate / n) { this.w = 0; if (this.base !== null) { const d = this.best - this.base; if (d > 4 && d < 5000) this.port.postMessage({ late: d }); } this.base = this.best; this.best = 1e9; }
+    const late = Date.now() - this.w0 - (currentFrame - this.f0) / sampleRate * 1000; if (late < this.best) this.best = late; if (++this.w >= sampleRate / n) { this.w = 0; if (this.base !== null) { const d = this.best - this.base; if (d > 12 && d < 5000) this.port.postMessage({ late: d }); } this.base = this.best; this.best = 1e9; }
     return true; } });`;
 const HAND = `
 let H = null, acc = null, name = '', bytes = 0, sr = 48000, mem = null, dir = null, port = null, part = 1, stem = '', names = [], chain = Promise.resolve();
