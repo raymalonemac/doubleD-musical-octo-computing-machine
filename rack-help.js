@@ -574,6 +574,7 @@ bass/k:LIGHTS=Lance ou arrête les lumières de la pièce.|Starts or stops the l
 bass/k:BARS=La longueur de la ligne : 1, 4, 8 ou 16 mesures.|The length of the line: 1, 4, 8 or 16 bars.
 bass/k:WAVEFORM=Dent de scie, ou carré.|Sawtooth, or square.
 bass/k:SCALE=Passe à la gamme d’avant ou d’après.|Goes to the previous or next scale.
+bass/k:LINE=Dix lignes toutes faites, note pour note ; FREE rend la main au hasard.|Ten ready-made lines, note for note; FREE gives the line back to chance.
 bass/k:TOUCHES=Choisissent la note de départ, cadenas ouvert.|They choose the root note, with the lock open.
 bass/k:BACK=Revient à la ligne d’avant.|Goes back to the line before.
 bass/k:NEXT=Repart vers la ligne d’après.|Goes on to the next line.
